@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#
+# Deploy script for SSH hosting (e.g. cPanel / EA).
+# Usage: ./scripts/deploy.sh   or   bash scripts/deploy.sh
+#
+
+set -e
+
+# PHP binary used by your host (ea-php82 = PHP 8.2; change if needed: ea-php81, ea-php80, etc.)
+PHP="/usr/local/bin/ea-php82"
+
+# Ensure we're in the project root (directory containing artisan)
+cd "$(dirname "$0")/.."
+
+echo "==> Deploy: pulling latest code..."
+git pull
+
+echo "==> Deploy: clearing and rebuilding Laravel caches..."
+"$PHP" artisan config:clear
+"$PHP" artisan config:cache
+
+"$PHP" artisan route:clear
+"$PHP" artisan route:cache
+
+"$PHP" artisan view:clear
+"$PHP" artisan view:cache
+
+"$PHP" artisan cache:clear
+"$PHP" artisan optimize
+
+echo "==> Deploy: done."
