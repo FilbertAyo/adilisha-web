@@ -117,6 +117,10 @@ Route::prefix('programs')->group(function () {
     Route::get('/stem-labs', function () {
         return view('landing.programs.stem-labs');
     })->name('programs.stem-labs');
+    
+    Route::get('/stem-clubs', function () {
+        return view('landing.programs.stem-clubs');
+    })->name('programs.stem-clubs');
 });
 
 Route::prefix('impact')->group(function () {

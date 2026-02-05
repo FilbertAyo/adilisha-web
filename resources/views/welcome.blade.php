@@ -2,9 +2,7 @@
     
     @include('partials.hero')
     @include('partials.actions')
-  @include('partials.story')
-
-
+    @include('partials.story')
 
   <!-- <section class="ftco-section bg-primary">
     <div class="container">

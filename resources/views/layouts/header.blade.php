@@ -37,7 +37,8 @@
             What We Do
           </a>
           <div class="dropdown-menu" aria-labelledby="dropdown-what">
-            <a class="dropdown-item" href="{{ route('programs.stem-labs') }}">STEM Clubs</a>
+            <a class="dropdown-item" href="{{ route('programs.stem-clubs') }}">STEM Clubs</a>
+            <a class="dropdown-item" href="{{ route('programs.stem-labs') }}">STEM Labs</a>
            
          </div>
         </li>
