@@ -28,4 +28,7 @@ echo "==> Deploy: clearing and rebuilding Laravel caches..."
 "$PHP" artisan cache:clear
 "$PHP" artisan optimize
 
+echo "==> Deploy: syncing front-end assets to public_html..."
+cp -R ~/adilisha-web/public/front-end/* ~/public_html/front-end/
+
 echo "==> Deploy: done."
