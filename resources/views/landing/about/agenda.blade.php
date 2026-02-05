@@ -79,11 +79,11 @@
                             Our Approach
                         </h3>
 
-                        <p class="text-justify">
+                        <p class="text-justify" style="font-size: 1.25rem;">
                             Building STEM clubs and labs will foster problem-solving skills, creativity, and innovation in students, giving them the tools to contribute to national development and global challenges.
 
                         </p>
-                        <p class="text-justify">
+                        <p class="text-justify" style="font-size: 1.25rem;">
                             Investment in STEM education will uplift entire communities by preparing youth for careers in high-demand fields.
                         </p>
 
@@ -95,69 +95,7 @@
         </div>
     </section>
 
-    <!-- <section class="ftco-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 ftco-animate">
 
-                    <h2 class="mb-4 text-center">The 25-Year Plan: Phases for Sustainable Impact</h2>
-
-                    <div class="row mt-5">
-
-                      
-                        <div class="col-md-4 mb-4">
-                            <div class="services p-4 h-100 bg-white shadow-sm rounded">
-                                <div class="icon mb-3 text-primary">
-                                    <i class="bi bi-1-circle fs-1"></i>
-                                </div>
-                                <h3 class="mb-3">Phase 1 (2024-2026)</h3>
-                                <h4 class="mb-3">Pilot 100 Schools</h4>
-                                <ul class="list-unstyled text-justify">
-                                    <li class="mb-2">Establish STEM clubs in 100 schools across diverse regions to test and refine the model.</li>
-                                    <li class="mb-2">Train 100 teachers as STEM leaders.</li>
-                                    <li class="mb-2">Monitor and evaluate impact to scale effectively.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                      
-                        <div class="col-md-4 mb-4">
-                            <div class="services p-4 h-100 bg-white shadow-sm rounded">
-                                <div class="icon mb-3 text-primary">
-                                    <i class="bi bi-2-circle fs-1"></i>
-                                </div>
-                                <h3 class="mb-3">Phase 2 (2027-2030)</h3>
-                                <h4 class="mb-3">Scale Regionally</h4>
-                                <ul class="list-unstyled text-justify">
-                                    <li class="mb-2">Expand STEM clubs to 1,000 schools, targeting underserved areas.</li>
-                                    <li class="mb-2">Form partnerships with tech companies and local governments to support lab development.</li>
-                                    <li class="mb-2">Begin small-scale STEM lab introductions.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    
-                        <div class="col-md-4 mb-4">
-                            <div class="services p-4 h-100 bg-white shadow-sm rounded">
-                                <div class="icon mb-3 text-primary">
-                                    <i class="bi bi-3-circle fs-1"></i>
-                                </div>
-                                <h3 class="mb-3">Phase 3 (2030-2049)</h3>
-                                <h4 class="mb-3">STEM Labs in Every School</h4>
-                                <ul class="list-unstyled text-justify">
-                                    <li class="mb-2">Build fully equipped STEM labs in all 3,904 government schools.</li>
-                                    <li class="mb-2">Establish sustainable lab maintenance models with local community involvement.</li>
-                                    <li class="mb-2">Focus on gender inclusion by ensuring 50% of participants are girls.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <section class="ftco-section bg-light">
         <div class="container">
@@ -171,7 +109,7 @@
                         <div class="col-md-6 mb-4">
                             <div class="services p-4 h-100 bg-white shadow-sm rounded">
                                 <h3 class="mb-3 text-primary">By 2030 (STEM Clubs)</h3>
-                                <ul class="list-unstyled text-justify">
+                                <ul class="list-unstyled text-justify" style="font-size: 1.25rem;">
                                     <li class="mb-2"><strong>3 million students</strong> (50% girls) engaged in STEM learning.</li>
                                     <li class="mb-2"><strong>100,000 students</strong> prepared to pursue higher education and careers in STEM fields.</li>
                                     <li class="mb-2">Reduction in dropout rates for girls due to increased engagement and leadership opportunities.</li>
@@ -183,7 +121,7 @@
                         <div class="col-md-6 mb-4">
                             <div class="services p-4 h-100 bg-white shadow-sm rounded">
                                 <h3 class="mb-3 text-primary">By 2049 (STEM Labs)</h3>
-                                <ul class="list-unstyled text-justify">
+                                <ul class="list-unstyled text-justify" style="font-size: 1.25rem;">
                                     <li class="mb-2">Fully equipped labs in <strong>3,904 schools</strong>.</li>
                                     <li class="mb-2">Tanzania positioned as a <strong>STEM innovation hub</strong> in East Africa.</li>
                                     <li class="mb-2"><strong>5 million graduates</strong> equipped with skills for the digital economy and STEM careers.</li>

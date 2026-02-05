@@ -121,6 +121,14 @@ Route::prefix('programs')->group(function () {
     Route::get('/stem-clubs', function () {
         return view('landing.programs.stem-clubs');
     })->name('programs.stem-clubs');
+    
+    Route::get('/mentorship', function () {
+        return view('landing.programs.mentorship');
+    })->name('programs.mentorship');
+    
+    Route::get('/teacher-capacity', function () {
+        return view('landing.programs.teacher-capacity');
+    })->name('programs.teacher-capacity');
 });
 
 Route::prefix('impact')->group(function () {

@@ -29,18 +29,18 @@
       <div class="col-md-6 pl-md-5 ftco-animate">
         <h2 class="mb-4">Who We Are</h2>
 
-        <p>
+        <p style="font-size: 1.25rem; line-height: 1.6;">
           Adilisha Child and Youth Development Organization is a Tanzania-based NGO
           dedicated to empowering children and youth—especially girls—through
           inclusive STEM education and leadership development.
         </p>
 
-        <p>
+        <p style="font-size: 1.25rem; line-height: 1.6;">
           We work closely with schools, teachers, and communities to deliver hands-on,
           practical learning experiences that spark curiosity, confidence, and innovation.
         </p>
 
-        <p class="text-primary font-weight-bold mb-0">
+        <p class="text-primary font-weight-bold mb-0" style="font-size: 1.25rem; line-height: 1.6;">
           From early exposure to advanced STEM skills, we focus on long-term impact.
         </p>
       </div>
@@ -62,31 +62,31 @@
             What We Do and Why It Matters
           </h3>
 
-          <p style="line-height: 1.8;" class="text-justify">
+          <p style="font-size: 1.25rem; line-height: 1.8;" class="text-justify">
             Many children in underserved communities lack access to quality STEM education,
             limiting their ability to participate in the digital economy. Girls are
             disproportionately affected due to cultural, economic, and systemic barriers.
           </p>
 
-          <p style="line-height: 1.8;" class="text-justify">
+          <p style="font-size: 1.25rem; line-height: 1.8;" class="text-justify">
             Adilisha addresses these challenges by introducing STEM learning early, using
             practical tools, experiments, and project-based approaches that make science
             and technology relatable and engaging.
           </p>
 
-          <p style="line-height: 1.8;" class="text-justify">
+          <p style="font-size: 1.25rem; line-height: 1.8;" class="text-justify">
             Through flagship initiatives such as <strong>VUTAMDOGO</strong> and
             <strong>CHOMOZA</strong>, we create safe and supportive learning environments
             where students can explore, experiment, and build confidence in their abilities.
           </p>
 
-          <p style="line-height: 1.8;" class="text-justify">
+          <p style="font-size: 1.25rem; line-height: 1.8;" class="text-justify">
             Our approach goes beyond students. We support teachers with training,
             curriculum support, and resources, and we actively involve parents and
             communities to ensure sustainability and ownership.
           </p>
 
-          <p class="mb-0" style="line-height: 1.8;" class="text-justify">
+          <p class="mb-0 text-justify" style="font-size: 1.25rem; line-height: 1.8;">
             By combining education, mentorship, and community collaboration, Adilisha
             is building a generation of problem-solvers, innovators, and leaders prepared
             for the future.

@@ -39,11 +39,10 @@
           <div class="dropdown-menu" aria-labelledby="dropdown-what">
             <a class="dropdown-item" href="{{ route('programs.stem-clubs') }}">STEM Clubs</a>
             <a class="dropdown-item" href="{{ route('programs.stem-labs') }}">STEM Labs</a>
-           
+            <a class="dropdown-item" href="{{ route('programs.mentorship') }}">Mentorship & Coaching</a>
+            <a class="dropdown-item" href="{{ route('programs.teacher-capacity') }}">Capacity Building</a>
          </div>
         </li>
-
-       
 
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="javascript:void(0)"
