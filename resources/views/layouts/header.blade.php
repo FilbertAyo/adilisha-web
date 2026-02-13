@@ -37,10 +37,10 @@
             What We Do
           </a>
           <div class="dropdown-menu" aria-labelledby="dropdown-what">
-            <a class="dropdown-item" href="{{ route('programs.stem-clubs') }}">STEM Clubs</a>
-            <a class="dropdown-item" href="{{ route('programs.stem-labs') }}">STEM Labs</a>
-            <a class="dropdown-item" href="{{ route('programs.mentorship') }}">Mentorship & Coaching</a>
-            <a class="dropdown-item" href="{{ route('programs.teacher-capacity') }}">Capacity Building</a>
+            <a class="dropdown-item" href="{{ route('programs.stem-clubs') }}">In School STEM Clubs</a>
+            <a class="dropdown-item" href="{{ route('programs.stem-labs') }}">Building STEM Labs</a>
+            <a class="dropdown-item" href="{{ route('programs.mentorship') }}">Teachers Training</a>
+            <a class="dropdown-item" href="{{ route('programs.teacher-capacity') }}">The STEM Podcast</a>
          </div>
         </li>
 
