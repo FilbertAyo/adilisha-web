@@ -178,15 +178,7 @@
             @endif
             
             <!-- Tags -->
-            <!-- @if($workshop->tags->count() > 0)
-              <div class="tag-widget post-tag-container mb-5 mt-5">
-                <div class="tagcloud">
-                  @foreach($workshop->tags as $tag)
-                    <a href="{{ route('workshops', ['tag' => $tag->slug]) }}" class="tag-cloud-link">{{ $tag->name }}</a>
-                  @endforeach
-                </div>
-              </div>
-            @endif -->
+         
 
           </div> <!-- .col-md-8 -->
           
@@ -237,16 +229,7 @@
               </div>
             @endif
 
-            @if($workshop->tags->count() > 0)
-              <div class="sidebar-box ftco-animate">
-                <h3>Workshop Tags</h3>
-                <ul class="categories">
-                  @foreach($workshop->tags as $tag)
-                    <li><a href="{{ route('workshops', ['tag' => $tag->slug]) }}">{{ $tag->name }}</a></li>
-                  @endforeach
-                </ul>
-              </div>
-            @endif
+       
           </div>
 
         </div>

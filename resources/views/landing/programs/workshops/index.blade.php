@@ -31,43 +31,7 @@
               </a>
             </div>
             
-            <!-- Advanced Filters -->
-            <div class="card">
-              <div class="card-body p-3">
-                <form method="GET" action="{{ route('events') }}" class="row align-items-end g-3">
-                  @if(request('status'))
-                    <input type="hidden" name="status" value="{{ request('status') }}">
-                  @endif
-                  
-                  <div class="col-md-3">
-                    <label for="from_date" class="form-label small mb-1">From Date</label>
-                    <input type="date" name="from_date" id="from_date" class="form-control form-control-sm" 
-                           value="{{ request('from_date') }}">
-                  </div>
-                  
-                  <div class="col-md-3">
-                    <label for="to_date" class="form-label small mb-1">To Date</label>
-                    <input type="date" name="to_date" id="to_date" class="form-control form-control-sm" 
-                           value="{{ request('to_date') }}">
-                  </div>
-                  
-                  <div class="col-md-4">
-                    <label for="search" class="form-label small mb-1">Search</label>
-                    <input type="text" name="search" id="search" class="form-control form-control-sm" 
-                           placeholder="Search workshops..." value="{{ request('search') }}">
-                  </div>
-                  
-                  <div class="col-md-2">
-                    <button type="submit" class="btn btn-sm btn-primary w-100 mb-1">
-                      <i class="fa fa-filter"></i> Filter
-                    </button>
-                    <a href="{{ route('events') }}" class="btn btn-sm btn-dark w-100">
-                      <i class="fa fa-refresh"></i> Clear
-                    </a>
-                  </div>
-                </form>
-              </div>
-            </div>
+        
           </div>
         </div>
 
@@ -120,24 +84,6 @@
                     <p>{{ Str::limit($workshop->overview, 120) }}</p>
                   @endif
                   
-                  @if($workshop->total_participants > 0)
-                    <div class="mb-2">
-                      <small class="text-muted">
-                        <strong>{{ $workshop->total_participants }}</strong> participants 
-                        @if($workshop->girls_participation > 0)
-                          | <span class="text-success">{{ $workshop->girls_participation_percentage }}% girls</span>
-                        @endif
-                      </small>
-                    </div>
-                  @endif
-                  
-                  @if($workshop->tags->count() > 0)
-                    <div class="mb-3">
-                      @foreach($workshop->tags as $tag)
-                        <span class="badge badge-secondary">{{ $tag->name }}</span>
-                      @endforeach
-                    </div>
-                  @endif
                   
                   <p><a href="{{ route('events.show', $workshop->slug) }}">View Details <i class="ion-ios-arrow-forward"></i></a></p>
                 </div>
