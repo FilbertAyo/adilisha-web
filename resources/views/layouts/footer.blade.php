@@ -32,7 +32,6 @@
         </div>
       </div>
 
- 
 
       <!-- NGOsource Certification -->
 <div class="col-md-4">

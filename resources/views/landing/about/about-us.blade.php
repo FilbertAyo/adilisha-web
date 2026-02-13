@@ -29,18 +29,18 @@
       <div class="col-md-6 pl-md-5 ftco-animate">
         <h2 class="mb-4">Who We Are</h2>
 
-        <p style="font-size: 1.25rem; line-height: 1.6;">
+        <p style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
           Adilisha Child and Youth Development Organization is a Tanzania-based NGO
           dedicated to empowering children and youth—especially girls—through
           inclusive STEM education and leadership development.
         </p>
 
-        <p style="font-size: 1.25rem; line-height: 1.6;">
+        <p style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
           We work closely with schools, teachers, and communities to deliver hands-on,
           practical learning experiences that spark curiosity, confidence, and innovation.
         </p>
 
-        <p class="text-primary font-weight-bold mb-0" style="font-size: 1.25rem; line-height: 1.6;">
+        <p class="text-primary font-weight-bold mb-0" style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
           From early exposure to advanced STEM skills, we focus on long-term impact.
         </p>
       </div>
@@ -50,11 +50,11 @@
 </section>
 
 
-<section class="ftco-section mb-5">
+<section class="ftco-section">
   <div class="container">
 
-    <div class="row justify-content-center">
-      <div class="col-md-10 ftco-animate">
+    <div class="row">
+      <div class="col-md-12 ftco-animate">
 
         <div class="bg-light p-5" style="border-radius: 10px; border-left: 5px solid #0d78b8;">
 
