@@ -178,7 +178,7 @@
             @endif
             
             <!-- Tags -->
-            @if($workshop->tags->count() > 0)
+            <!-- @if($workshop->tags->count() > 0)
               <div class="tag-widget post-tag-container mb-5 mt-5">
                 <div class="tagcloud">
                   @foreach($workshop->tags as $tag)
@@ -186,7 +186,7 @@
                   @endforeach
                 </div>
               </div>
-            @endif
+            @endif -->
 
           </div> <!-- .col-md-8 -->
           
