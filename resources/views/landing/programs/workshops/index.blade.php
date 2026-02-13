@@ -84,7 +84,6 @@
                     <p>{{ Str::limit($workshop->overview, 120) }}</p>
                   @endif
                   
-                  
                   <p><a href="{{ route('events.show', $workshop->slug) }}">View Details <i class="ion-ios-arrow-forward"></i></a></p>
                 </div>
               </div>

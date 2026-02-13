@@ -1,6 +1,6 @@
 <nav class="pc-sidebar">
   <div class="navbar-wrapper">
-    <a href="{{ route('dashboard') }}" class="text-primary">
+    <a href="{{ url('/') }}" class="text-primary">
       <img src="{{ asset('front-end/images/logo/logo-dark.png') }}"
            class="img-fluid logo-lg"
            alt="Adilisha"

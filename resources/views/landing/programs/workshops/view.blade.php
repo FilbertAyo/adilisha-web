@@ -177,9 +177,7 @@
               </div>
             @endif
             
-            <!-- Tags -->
-         
-
+       
           </div> <!-- .col-md-8 -->
           
           <!-- Sidebar -->
