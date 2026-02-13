@@ -32,52 +32,30 @@
         </div>
       </div>
 
-      <!-- Recent Blogs -->
-      <div class="col-md-4">
-        <div class="ftco-footer-widget mb-4">
-          <h2 class="ftco-heading-2">Recent Blog</h2>
+ 
 
-          @forelse($recentBlogs as $blog)
-            <div class="block-21 mb-4 d-flex">
-              <a href="{{ route('blog.show', $blog->slug) }}" class="blog-img mr-4"
-                 style="background-image: url('{{ $blog->featured_image ? asset('storage/' . $blog->featured_image) : asset('front-end/images/image_1.jpg') }}');"></a>
-              <div class="text">
-                <h3 class="heading">
-                  <a href="{{ route('blog.show', $blog->slug) }}">
-                    {{ \Illuminate\Support\Str::limit($blog->title, 50) }}
-                  </a>
-                </h3>
-                <div class="meta">
-                  <div>
-                    <a href="#"><span class="icon-calendar"></span> {{ $blog->published_at->format('M Y') }}</a>
-                  </div>
-                  <div>
-                    <a href="#"><span class="icon-person"></span> {{ $blog->author_name }}</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          @empty
-            <div class="block-21 mb-4 d-flex">
-              <a class="blog-img mr-4"
-                 style="background-image: url('{{ asset('front-end/images/image_1.jpg') }}');"></a>
-              <div class="text">
-                <h3 class="heading">
-                  <a href="#">
-                    No recent blog posts
-                  </a>
-                </h3>
-                <div class="meta">
-                  <div>
-                    <a href="#"><span class="icon-calendar"></span> -</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          @endforelse
+      <!-- NGOsource Certification -->
+<div class="col-md-4">
+  <div class="ftco-footer-widget mb-4">
+    <h2 class="ftco-heading-2">Certification</h2>
 
-        </div>
-      </div>
+    <a href="https://www.ngosource.org/about-equivalency-determination-on-file-badge"
+       target="_blank"
+       rel="noopener">
+
+      <img src="{{ asset('front-end/images/NGOsource.png') }}"
+           alt="NGOsource Equivalency Determination Certified Badge"
+           class="img-fluid"
+           style="max-width: 180px; margin-top: 15px;">
+    </a>
+
+    <p style="margin-top:15px; font-size:14px;">
+      NGOsource Equivalency Determination Certified<br>
+      Valid through 31 December 2026
+    </p>
+  </div>
+</div>
+
 
       <!-- Quick Links -->
       <div class="col-md-2">
