@@ -7,7 +7,7 @@
         <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
           <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
             <span class="mr-2"><a href="{{ route('home') }}">Home</a></span>
-            <span class="mr-2"><a href="{{ route('impact.stories') }}">Success Stories</a></span>
+            <span class="mr-2"><a href="{{ route('impact.stories') }}">Impact Stories</a></span>
             <span>{{ $story->name }}</span>
           </p>
           <h2 class="mb-3 bread text-white" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">{{ $story->title }}</h2>

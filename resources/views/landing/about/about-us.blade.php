@@ -14,7 +14,7 @@
       </div>
     </div>
 
-    <section class="ftco-section">
+   <section class="ftco-section">
   <div class="container">
     <div class="row d-flex align-items-center">
 

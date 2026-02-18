@@ -7,10 +7,10 @@
         <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
           <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
             <span class="mr-2"><a href="{{ route('home') }}">Home</a></span>
-            <span class="mr-2"><a href="#">Impact</a></span>
+            <span class="mr-2"><a href="#">About</a></span>
             <span>Our Impact</span>
           </p>
-          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Success Stories</h1>
+          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Impact Stories</h1>
         </div>
       </div>
     </div>
@@ -18,13 +18,7 @@
 
   <section class="ftco-section">
     <div class="container">
-      <div class="row justify-content-center mb-5 pb-3">
-        <div class="col-md-7 heading-section ftco-animate text-center">
-          <h2 class="mb-4">Inspiring Stories of Change</h2>
-       
-        </div>
-      </div>
-
+      
       <div class="row">
         @forelse($stories as $story)
           <div class="col-md-6 col-lg-4 d-flex mb-4 ftco-animate">
@@ -55,7 +49,7 @@
           </div>
         @empty
           <div class="col-12 text-center">
-            <p>No success stories available at the moment.</p>
+            <p>Coming soon...</p>
           </div>
         @endforelse
       </div>

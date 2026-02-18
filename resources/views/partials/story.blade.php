@@ -7,7 +7,7 @@
       </div>
     </div>
 
-    <div class="row">
+    <!-- <div class="row">
       @forelse($stories as $story)
         <div class="col-md-6 col-lg-4 d-flex mb-4 ftco-animate">
           <div class="blog-entry align-self-stretch">
@@ -40,7 +40,7 @@
           <p>No success stories available at the moment.</p>
         </div>
       @endforelse
-    </div>
+    </div> -->
 
   </div>
 </section>

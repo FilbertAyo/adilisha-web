@@ -8,7 +8,7 @@
           <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
             <span class="mr-2"><a href="{{ route('home') }}">Home</a></span>
             <span class="mr-2"><a href="#">Resources</a></span>
-            <span>Reports</span>
+            <span>Publications</span>
           </p>
           <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Reports & Documents</h1>
         </div>
@@ -16,68 +16,7 @@
     </div>
   </div>
 
-  <section class="ftco-section">
-    <div class="container">
-      <div class="row justify-content-center mb-5 pb-3">
-        <div class="col-md-7 heading-section ftco-animate text-center">
-          <h2 class="mb-4">Transparency & Accountability</h2>
-          <p>
-            Access our annual reports, financial statements, impact assessments, and 
-            strategic documents. We believe in transparency and accountability to our 
-            beneficiaries, donors, and partners.
-          </p>
-        </div>
-      </div>
 
-      <!-- Search and Filter Section -->
-      <div class="row justify-content-center mb-4">
-        <div class="col-md-10">
-          <form action="{{ route('reports.index') }}" method="GET" class="search-filter-form" style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
-            <div class="row">
-              <div class="col-md-5 mb-3 mb-md-0">
-                <div class="input-group">
-                  <input type="text" 
-                         class="form-control" 
-                         name="search" 
-                         placeholder="Search reports by title or keyword..." 
-                         value="{{ request('search') }}"
-                         style="border-radius: 5px 0 0 5px; border: 1px solid #ddd; padding: 10px 15px;">
-                  <button class="btn btn-primary" type="submit" style="border-radius: 0 5px 5px 0; padding: 10px 20px;">
-                    <i class="icon-search"></i> Search
-                  </button>
-                </div>
-              </div>
-              <div class="col-md-3 mb-3 mb-md-0">
-                <select class="form-control" name="category" onchange="this.form.submit()" style="border-radius: 5px; border: 1px solid #ddd; padding: 10px 15px; height: auto;">
-                  <option value="">All Categories</option>
-                  <option value="annual" {{ request('category') == 'annual' ? 'selected' : '' }}>Annual Reports</option>
-                  <option value="program" {{ request('category') == 'program' ? 'selected' : '' }}>Program Reports</option>
-                  <option value="financial" {{ request('category') == 'financial' ? 'selected' : '' }}>Financial Reports</option>
-                  <option value="impact" {{ request('category') == 'impact' ? 'selected' : '' }}>Impact Assessments</option>
-                  <option value="strategic" {{ request('category') == 'strategic' ? 'selected' : '' }}>Strategic Documents</option>
-                </select>
-              </div>
-              <div class="col-md-2 mb-3 mb-md-0">
-                <select class="form-control" name="year" onchange="this.form.submit()" style="border-radius: 5px; border: 1px solid #ddd; padding: 10px 15px; height: auto;">
-                  <option value="">All Years</option>
-                  @foreach($years as $year)
-                    <option value="{{ $year }}" {{ request('year') == $year ? 'selected' : '' }}>{{ $year }}</option>
-                  @endforeach
-                </select>
-              </div>
-              <div class="col-md-2">
-                @if(request()->hasAny(['search', 'category', 'year']))
-                  <a href="{{ route('reports.index') }}" class="btn btn-secondary w-100" style="border-radius: 5px; padding: 10px;">
-                    <i class="icon-close mr-1"></i>Clear
-                  </a>
-                @endif
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="ftco-section pt-0">
     <div class="container">
@@ -158,7 +97,7 @@
           </div>
         @endif
       @else
-        <div class="row">
+        <div class="row mt-3">
           <div class="col-md-12 text-center">
             <div class="alert alert-info">
               <i class="icon-info-circle mr-2"></i>

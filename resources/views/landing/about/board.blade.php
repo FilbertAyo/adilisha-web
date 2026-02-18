@@ -23,12 +23,7 @@
 
     <section class="ftco-section bg-light">
       <div class="container">
-        <div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-8 heading-section ftco-animate text-center">
-            <h2 class="mb-4">Board of Directors</h2>
-          </div>
-        </div>
-
+       
         <div class="row">
           @forelse($boards as $board)
             <div class="col-lg-4 col-md-6 d-flex mb-4 ftco-animate">

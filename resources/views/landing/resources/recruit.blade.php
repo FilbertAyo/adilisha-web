@@ -35,27 +35,7 @@
                 </p>
               </div>
 
-              <div class="row mt-5">
-                <div class="col-md-6 mb-4 ftco-animate">
-                  <div class="media block-6 d-flex services p-4 d-block" style="background: #f8f9fa; border-radius: 10px; height: 100%;">
-                    <div class="media-body">
-                      <h3 class="heading mb-3">Stay Updated</h3>
-                      <p>Follow us on social media or subscribe to our newsletter to receive notifications when new positions become available.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-md-6 mb-4 ftco-animate">
-                  <div class="media block-6 d-flex services p-4 d-block" style="background: #f8f9fa; border-radius: 10px; height: 100%;">
-                    <div class="media-body">
-                      <h3 class="heading mb-3">Volunteer Opportunities</h3>
-                      <p>Interested in volunteering? We welcome volunteers throughout the year. Please contact us directly for volunteer opportunities.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-          
+        
             </div>
           </div>
         </div>
