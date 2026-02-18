@@ -18,47 +18,7 @@
 
   @include('partials.photos')
 
-  <section class="ftco-section bg-light">
-  <div class="container">
-
-    <div class="row justify-content-center mb-4">
-      <div class="col-md-8 text-center ftco-animate">
-        <h2 class="mb-4">Gallery Categories</h2>
-        @if($categoryId)
-          <p class="mb-0">
-            <a href="{{ route('resources.gallery') }}" class="btn btn-sm btn-outline-primary">
-              <i class="icon-arrow-left mr-1"></i> View All Categories
-            </a>
-          </p>
-        @endif
-      </div>
-    </div>
-
-    <div class="row">
-      @foreach($categories as $category)
-        <div class="col-md-4 ftco-animate mb-4">
-          <div class="card h-100 shadow-sm">
-            <div class="card-body">
-              <h5 class="card-title">
-                <a href="{{ route('resources.gallery', ['category' => $category->id]) }}" class="text-dark">
-                  {{ $category->name }}
-                </a>
-              </h5>
-              <p class="card-text">
-                {{ $category->description ?? '' }}
-              </p>
-            </div>
-            <div class="card-footer bg-transparent border-0">
-              <a href="{{ route('resources.gallery', ['category' => $category->id]) }}" class="btn btn-primary btn-sm">
-                View Album ({{ $categoryCounts[$category->id] ?? 0 }} {{ ($categoryCounts[$category->id] ?? 0) == 1 ? 'photo' : 'photos' }})
-              </a>
-            </div>
-          </div>
-        </div>
-      @endforeach
-    </div>
-  </div>
-</section>
+ 
 
   <section class="ftco-section bg-primary text-white">
     <div class="container">
