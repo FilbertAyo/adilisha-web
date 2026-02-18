@@ -10,7 +10,7 @@
             <span class="mr-2"><a href="#">Resources</a></span>
             <span>Gallery</span>
           </p>
-          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Photo Gallery</h1>
+          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">   Our Journey in Pictures</h1>
         </div>
       </div>
     </div>
