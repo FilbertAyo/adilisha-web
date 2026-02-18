@@ -18,31 +18,6 @@
 
   @include('partials.photos')
 
- 
 
-  <section class="ftco-section bg-primary text-white">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 text-center ftco-animate">
-          <h3 class="mb-4 text-white">Want More Photos?</h3>
-          <p>
-            Follow us on social media for daily updates and behind-the-scenes moments from 
-            our STEM programs and community activities.
-          </p>
-          <div class="mt-4">
-            <a href="https://www.instagram.com/adilishatz/" target="_blank" class="btn btn-danger btn-lg px-4 py-3 mr-2 mb-2">
-              <i class="icon-instagram mr-2"></i>Instagram
-            </a>
-            <a href="https://www.tiktok.com/@adilishastemlab" target="_blank" class="btn btn-dark btn-lg px-4 py-3 mr-2 mb-2">
-              <i class="icon-tiktok mr-2"></i>TikTok
-            </a>
-            <a href="https://www.linkedin.com/company/78853309/admin/dashboard/" target="_blank" class="btn btn-primary btn-lg px-4 py-3 mb-2">
-              <i class="icon-linkedin mr-2"></i>LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </x-landing-layout>
