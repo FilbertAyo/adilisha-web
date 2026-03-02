@@ -5,7 +5,7 @@
       <div class="container">
         <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
           <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
-             <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>Resources</span></p>
+             <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>Join us</span> <span>Career Opportunities</span></p>
             <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Career Opportunities</h1>
           </div>
         </div>
@@ -23,7 +23,7 @@
 
         <!-- Employment Types -->
         <div class="row">
-          <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+          <div class="col-md-6 d-flex align-self-stretch ftco-animate">
             <div class="media block-6 d-flex services p-4 py-4 d-block">
               <div class="icon d-flex mb-3"><span class="flaticon-charity"></span></div>
               <div class="media-body pl-4">
@@ -33,19 +33,9 @@
             </div>      
           </div>
 
-          <div class="col-md-4 d-flex align-self-stretch ftco-animate">
-            <div class="media block-6 d-flex services p-4 py-4 d-block">
-            <div class="icon d-flex mb-3">
-            <span class="icon-clock-o text-primary" style="font-size: 50px;"></span>
-          </div>
-              <div class="media-body pl-4">
-                <h3 class="heading">Part-Time Positions</h3>
-                <p>Part-time opportunities are available for individuals who wish to contribute to our mission while maintaining flexibility. Ideal for professionals, students, or those seeking to transition into the NGO sector while balancing other commitments.</p>
-              </div>
-            </div>      
-          </div>
+ 
 
-          <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+          <div class="col-md-6 d-flex align-self-stretch ftco-animate">
             <div class="media block-6 d-flex services p-4 py-4 d-block">
             <div class="icon d-flex mb-3"><span class="flaticon-donation-1"></span></div>
               <div class="media-body pl-4">
@@ -116,89 +106,15 @@
       </div>
     </section>
 
-    <!-- Benefits & Policies Section -->
-    <section class="ftco-section">
-      <div class="container">
-        <div class="row mb-5 pb-3">
-          <div class="col-md-12 heading-section ftco-animate">
-            <h2>Benefits & Compensation</h2>
-          </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6 ftco-animate">
-            <div class="mb-4">
-              <h4 class="mb-3">For Full-Time Employees</h4>
-              <ul class="list-unstyled">
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Competitive salary packages</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Health insurance coverage</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Professional development opportunities</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Paid annual leave</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Training and capacity building programs</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Retirement savings plan</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Flexible working arrangements (where applicable)</li>
-              </ul>
-            </div>
+   
 
-            <div class="mb-4">
-              <h4 class="mb-3">For Part-Time Employees</h4>
-              <ul class="list-unstyled">
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Pro-rated compensation</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Access to training programs</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Flexible scheduling</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Professional development opportunities</li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 class="mb-3">For Volunteers</h4>
-              <ul class="list-unstyled">
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Valuable work experience</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Training and skill development</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Certificate of participation</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Networking opportunities</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Transportation allowance (where applicable)</li>
-                <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Meal allowances during events</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-md-6 ftco-animate">
-            <h3 class="heading mb-4">Our Policies</h3>
-            <div class="mb-4">
-              <h4 class="mb-3">Equal Opportunity Policy</h4>
-              <p>Adilisha is committed to providing equal employment opportunities to all qualified individuals regardless of gender, age, religion, disability, ethnic origin, or any other protected characteristic. We actively promote gender equality and encourage applications from women, who are underrepresented in STEM fields.</p>
-            </div>
-
-            <div class="mb-4">
-              <h4 class="mb-3">Recruitment Process</h4>
-              <p>Our recruitment process includes application review, interviews, reference checks, and background verification. We value transparency and will communicate clearly about timelines and expectations at each stage of the process.</p>
-            </div>
-
-            <div class="mb-4">
-              <h4 class="mb-3">Workplace Culture</h4>
-              <p>We foster an inclusive, collaborative, and supportive work environment where every team member's contribution is valued. We encourage innovation, continuous learning, and work-life balance.</p>
-            </div>
-
-            <div class="mb-4">
-              <h4 class="mb-3">Code of Conduct</h4>
-              <p>All employees and volunteers are expected to adhere to our code of conduct, which emphasizes integrity, respect, professionalism, and commitment to our mission. This includes maintaining confidentiality, treating all stakeholders with dignity, and upholding the highest ethical standards.</p>
-            </div>
-
-            <div>
-              <h4 class="mb-3">Professional Development</h4>
-              <p>We invest in our team's growth through regular training, workshops, conferences, and opportunities to attend relevant professional development programs. We believe in building capacity from within.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- How to Apply Section -->
     <section class="ftco-section-3">
       <div class="overlay"></div>
       <div class="container">
-        <div class="row mb-5 pb-3">
-          <div class="col-md-12 heading-section heading-section-white ftco-animate">
+        <div class="row mb-2 pb-3">
+          <div class="col-md-12 heading-section heading-section-white ftco-animate text-center">
             <h2>How to Apply</h2>
           </div>
         </div>
