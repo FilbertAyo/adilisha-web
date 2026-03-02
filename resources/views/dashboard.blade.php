@@ -106,6 +106,21 @@
                     </div>
                 </div>
 
+                    <div class="col-md-4 col-xl-2">
+                        <div class="card border-0 shadow-sm mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <p class="text-muted mb-1 small">Total Views</p>
+                                        <h4 class="mb-0">{{ $stats['total_views'] }}</h4>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 </div>
 
 

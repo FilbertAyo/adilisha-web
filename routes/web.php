@@ -141,6 +141,7 @@ Route::get('/dashboard', function () {
         'workshops_completed' => \App\Models\Workshop::completed()->count(),
         'stories_total' => \App\Models\Story::count(),
         'stories_published' => \App\Models\Story::published()->count(),
+        'total_views' => \App\Models\PageView::count(),
     ];
 
     // Recent items
