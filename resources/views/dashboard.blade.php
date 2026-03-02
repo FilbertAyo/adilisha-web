@@ -106,6 +106,7 @@
                     </div>
                 </div>
 
+                //add the total number of views all time upto current
                     <div class="col-md-4 col-xl-2">
                         <div class="card border-0 shadow-sm mb-3">
                             <div class="card-body">
@@ -115,7 +116,9 @@
                                         <h4 class="mb-0">{{ $stats['total_views'] }}</h4>
                                     </div>
                                 </div>
-                                
+                                <div class="avatar-lg bg-light-primary rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-eye text-primary" style="font-size: 24px;"></i>
+                                </div>
                             </div>
                         </div>
                     </div>

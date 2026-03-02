@@ -11,11 +11,7 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
 
 Route::get('/', function () {
-    // Cache homepage data for 30 minutes
-    $featuredGalleries = \Illuminate\Support\Facades\Cache::remember('home.galleries', 1800, function () {
-        return \App\Models\Gallery::with('category')->active()->ordered()->take(8)->get();
-    });
-    
+    // Cache homepage data for 30 minutes (no gallery – homepage does not display it)
     $recentBlogs = \Illuminate\Support\Facades\Cache::remember('home.blogs', 1800, function () {
         return \App\Models\Blog::with('user')->published()->latest('published_at')->take(3)->get();
     });
@@ -31,7 +27,7 @@ Route::get('/', function () {
         'keywords' => 'STEM education Tanzania, girls in STEM, youth empowerment, VUTAMDOGO, CHOMOZA, technology education, child development NGO',
     ];
     
-    return view('welcome', compact('featuredGalleries', 'recentBlogs', 'stories', 'seoMeta'));
+    return view('welcome', compact('recentBlogs', 'stories', 'seoMeta'));
 })->name('home');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
