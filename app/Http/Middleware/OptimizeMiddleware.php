@@ -17,12 +17,12 @@ class OptimizeMiddleware
 
         // Add caching headers for static assets
         if ($this->isStaticAsset($request)) {
-            $response->header('Cache-Control', 'public, max-age=31536000'); // 1 year
+            $response->headers->set('Cache-Control', 'public, max-age=31536000'); // 1 year
         }
 
         // Add compression headers
         if (!$response->headers->has('Content-Encoding')) {
-            $response->header('Vary', 'Accept-Encoding');
+            $response->headers->set('Vary', 'Accept-Encoding');
         }
 
         // Security headers

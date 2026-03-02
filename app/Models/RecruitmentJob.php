@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\RecruitmentApplication;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
+
+class RecruitmentJob extends Model
+{
+    protected $fillable = [
+        'title',
+        'slug',
+        'location',
+        'employment_type',
+        'description',
+        'deadline',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'deadline' => 'date',
+        'is_active' => 'boolean',
+    ];
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function (self $job) {
+            $job->applications()->get()->each->delete();
+        });
+
+        static::creating(function (self $job) {
+            if (empty($job->slug)) {
+                $job->slug = Str::slug($job->title);
+            }
+        });
+
+        static::updating(function (self $job) {
+            if ($job->isDirty('title') && empty($job->slug)) {
+                $job->slug = Str::slug($job->title);
+            }
+        });
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(RecruitmentApplication::class);
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+}
+

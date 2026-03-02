@@ -12,7 +12,7 @@
 
     <link rel="icon" href="{{ asset('images/logo/favicon.png') }}" type="image/x-icon">
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
         id="main-font-link">
     <link rel="stylesheet" href="{{ asset('admin/fonts/tabler-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/fonts/feather.css') }}">

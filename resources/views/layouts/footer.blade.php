@@ -7,7 +7,7 @@
       <!-- About Adilisha -->
       <div class="col-md-3">
         <div class="ftco-footer-widget mb-4">
-          <h2 class="ftco-heading-2">About Adilisha</h2>
+          <h2 class="ftco-heading-2">Adilisha</h2>
           <p>
             Adilisha empowers youth, especially girls, to thrive in STEM through hands-on learning and leadership.
           </p>
@@ -61,9 +61,9 @@
         <div class="ftco-footer-widget mb-4 ml-md-4">
           <h2 class="ftco-heading-2">Quick Links</h2>
           <ul class="list-unstyled">
-          <li><a href="https://adilishastemlabs.com/" target="_blank" rel="noopener" class="py-2 d-block">STEM Labs</a></li>
-            <li><a href="{{ route('about-us') }}" class="py-2 d-block">About Us</a></li>
-            <li><a href="{{ route('impact.stories') }}" class="py-2 d-block">Impact</a></li> 
+          <li><a href="https://adilishastemlabs.com/" target="_blank" rel="noopener" class="py-2 d-block text-underline">STEM Labs</a></li>
+            <li><a href="{{ route('about-us') }}" class="py-2 d-block text-underline">About Us</a></li>
+            <li><a href="{{ route('partnership') }}" class="py-2 d-block text-underline">Partner with Us</a></li> 
           </ul>
         </div>
       </div>
@@ -93,6 +93,7 @@
                   <span class="text">info@adilisha.or.tz</span>
                 </a>
               </li>
+              
              
             </ul>
           </div>

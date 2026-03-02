@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+<nav class="navbar navbar-expand-lg ftco_navbar ftco-navbar-light" id="ftco-navbar">
   <div class="container">
 
     <a class="navbar-brand" href="{{ route('home') }}">
@@ -58,7 +58,6 @@
             <a class="dropdown-item" href="{{ route('events') }}">STEM Workshops & Events</a>
             <a class="dropdown-item" href="{{ route('resources.gallery') }}">Gallery</a>
             <a class="dropdown-item" href="{{ route('resources.reports') }}">Publications</a>
-            <a class="dropdown-item" href="{{ route('partnership') }}">Partner With Us</a>
             <a class="dropdown-item" href="{{ route('contact') }}">Contact Us</a>
           </div>
         </li>

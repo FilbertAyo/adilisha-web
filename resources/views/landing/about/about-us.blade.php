@@ -16,19 +16,14 @@
 
    <section class="ftco-section">
   <div class="container">
+    <div class="row mb-5 pb-3">
+      <div class="col-md-12 heading-section ftco-animate">
+        <h2 class="text-primary">Who We Are</h2>
+      </div>
+    </div>
     <div class="row d-flex align-items-center">
 
-      <!-- Image -->
-      <div class="col-md-6 ftco-animate">
-        <div class="img img-about align-self-stretch rounded"
-             style="background-image: url(front-end/images/about_img.jpg); width: 100%; height: 100%; min-height: 420px;">
-        </div>
-      </div>
-
-      <!-- Intro Content -->
-      <div class="col-md-6 pl-md-5 ftco-animate">
-        <h2 class="mb-4">Who We Are</h2>
-
+    <div class="col-md-6 pl-md-5 ftco-animate">
         <p style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
           Adilisha Child and Youth Development Organization is a Tanzania-based NGO
           dedicated to empowering children and youth—especially girls—through
@@ -44,6 +39,16 @@
           From early exposure to advanced STEM skills, we focus on long-term impact.
         </p>
       </div>
+
+      <!-- Image -->
+      <div class="col-md-6 ftco-animate">
+        <div class="img img-about align-self-stretch rounded"
+             style="background-image: url(front-end/images/about_img.jpg); width: 100%; height: 100%; min-height: 420px;">
+        </div>
+      </div>
+
+      <!-- Intro Content -->
+    
 
     </div>
   </div>

@@ -11,18 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('feedback', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email');
-            $table->string('from')->nullable(); // Location/city
-            $table->string('position')->nullable();
-            $table->integer('rating')->default(5); // 1-5 stars
-            $table->text('message');
-            $table->boolean('active')->default(false); // Inactive by default until approved
-            $table->integer('order')->default(0);
-            $table->timestamps();
-        });
+        Schema::dropIfExists('feedback');
     }
 
     /**
@@ -30,6 +19,18 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('feedback');
+        Schema::create('feedback', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email');
+            $table->string('from')->nullable();
+            $table->string('position')->nullable();
+            $table->integer('rating')->default(5);
+            $table->text('message');
+            $table->boolean('active')->default(false);
+            $table->integer('order')->default(0);
+            $table->timestamps();
+        });
     }
 };
+

@@ -27,19 +27,10 @@
 
         <!-- About -->
         <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-info-circle"></i></span>
-            <span class="pc-mtext">About</span>
-            <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
+          <a href="{{ route('admin.team.index') }}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-users"></i></span>
+            <span class="pc-mtext">Team</span>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-item">
-              <a href="{{ route('admin.team.index') }}" class="pc-link">
-                <span class="pc-micon"><i class="ti ti-users"></i></span>
-                <span class="pc-mtext">Team</span>
-              </a>
-            </li>
-          </ul>
         </li>
 
         <!-- Resources -->
@@ -89,11 +80,26 @@
               </a>
             </li>
 
-            <li class="pc-item">
-              <a href="{{ route('admin.feedback.index') }}" class="pc-link">
-                <span class="pc-micon"><i class="ti ti-message-dots"></i></span>
-                <span class="pc-mtext">Feedback</span>
+            <li class="pc-item pc-hasmenu">
+              <a href="#!" class="pc-link">
+                <span class="pc-micon"><i class="ti ti-briefcase"></i></span>
+                <span class="pc-mtext">Recruitment</span>
+                <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
               </a>
+              <ul class="pc-submenu">
+                <li class="pc-item">
+                  <a href="{{ route('admin.recruitment.jobs.index') }}" class="pc-link">
+                    <span class="pc-micon"><i class="ti ti-briefcase"></i></span>
+                    <span class="pc-mtext">Jobs</span>
+                  </a>
+                </li>
+                <li class="pc-item">
+                  <a href="{{ route('admin.recruitment.applications.index') }}" class="pc-link">
+                    <span class="pc-micon"><i class="ti ti-file-text"></i></span>
+                    <span class="pc-mtext">Applications</span>
+                  </a>
+                </li>
+              </ul>
             </li>
 
           </ul>
@@ -101,19 +107,10 @@
 
         <!-- Impact -->
         <li class="pc-item pc-hasmenu">
-          <a href="#!" class="pc-link">
+          <a href="{{ route('admin.impact.stories.index') }}" class="pc-link">
             <span class="pc-micon"><i class="ti ti-trophy"></i></span>
             <span class="pc-mtext">Impact</span>
-            <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
           </a>
-          <ul class="pc-submenu">
-            <li class="pc-item">
-              <a href="{{ route('admin.impact.stories.index') }}" class="pc-link">
-                <span class="pc-micon"><i class="ti ti-heart"></i></span>
-                <span class="pc-mtext">Success Stories</span>
-              </a>
-            </li>
-          </ul>
         </li>
 
         <!-- Settings -->

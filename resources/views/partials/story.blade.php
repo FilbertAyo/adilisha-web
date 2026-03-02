@@ -1,9 +1,8 @@
 <section class="ftco-section">
   <div class="container">
-    <div class="row justify-content-center mb-5 pb-3">
-      <div class="col-md-7 heading-section ftco-animate text-center">
-        <h2 class="mb-4">Our Impact</h2>
-       
+    <div class="row mb-5 pb-3">
+      <div class="col-md-12 heading-section ftco-animate">
+        <h2 class='text-secondary'>Our Impact</h2>
       </div>
     </div>
 

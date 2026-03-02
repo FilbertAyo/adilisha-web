@@ -78,9 +78,12 @@ Route::prefix('resources')->group(function () {
         return view('landing.resources.carrier');
     })->name('resources.carrier');
     
-    Route::get('/recruit', function () {
-        return view('landing.resources.recruit');
-    })->name('resources.recruit');
+    Route::get('/recruit', [\App\Http\Controllers\Landing\RecruitmentController::class, 'index'])
+        ->name('resources.recruit');
+    Route::get('/recruit/{job:slug}', [\App\Http\Controllers\Landing\RecruitmentController::class, 'show'])
+        ->name('resources.recruit.show');
+    Route::post('/recruit/{job:slug}/apply', [\App\Http\Controllers\Landing\RecruitmentController::class, 'apply'])
+        ->name('resources.recruit.apply');
     
     Route::get('/gallery', function () {
         $categoryId = request('category');
@@ -134,9 +137,6 @@ Route::prefix('programs')->group(function () {
 Route::prefix('impact')->group(function () {
     Route::get('/stories', [\App\Http\Controllers\StoryController::class, 'index'])->name('impact.stories');
     Route::get('/stories/{id}', [\App\Http\Controllers\StoryController::class, 'show'])->name('impact.stories.show');
-    
-    Route::get('/feedback', [\App\Http\Controllers\Landing\FeedbackController::class, 'index'])->name('impact.feedback');
-    Route::post('/feedback', [\App\Http\Controllers\Landing\FeedbackController::class, 'store'])->name('impact.feedback.store');
 });
 
 Route::get('/dashboard', function () {
@@ -149,8 +149,6 @@ Route::get('/dashboard', function () {
         'team_total' => \App\Models\Team::count(),
         'team_active' => \App\Models\Team::active()->count(),
         'users_total' => \App\Models\User::count(),
-        'feedback_total' => \App\Models\Feedback::count(),
-        'feedback_active' => \App\Models\Feedback::active()->count(),
         'reports_total' => \App\Models\Report::count(),
         'workshops_total' => \App\Models\Workshop::count(),
         'workshops_upcoming' => \App\Models\Workshop::upcoming()->count(),
@@ -164,12 +162,8 @@ Route::get('/dashboard', function () {
         ->orderBy('created_at', 'desc')
         ->take(5)
         ->get();
-    
-    $recentFeedback = \App\Models\Feedback::orderBy('created_at', 'desc')
-        ->take(5)
-        ->get();
 
-    return view('dashboard', compact('stats', 'recentBlogs', 'recentFeedback'));
+    return view('dashboard', compact('stats', 'recentBlogs'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -199,13 +193,26 @@ Route::middleware('auth')->group(function () {
         
         // Admin Reports Management
         Route::resource('reports', \App\Http\Controllers\Admin\ReportController::class);
+
+        // Admin Recruitment Management
+        Route::prefix('recruitment')->name('recruitment.')->group(function () {
+            Route::resource('jobs', \App\Http\Controllers\Admin\RecruitmentJobController::class);
+
+            Route::get('applications', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'index'])
+                ->name('applications.index');
+            Route::get('applications/{application}', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'show'])
+                ->name('applications.show');
+            Route::get('applications/{application}/download-cv', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'downloadCv'])
+                ->name('applications.download-cv');
+            Route::get('applications/{application}/view-cv', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'viewCv'])
+                ->name('applications.view-cv');
+            Route::patch('applications/{application}/status', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'updateStatus'])
+                ->name('applications.status');
+            Route::delete('applications/{application}', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'destroy'])
+                ->name('applications.destroy');
+        });
         
         // Admin Feedback Management
-        Route::get('feedback', [\App\Http\Controllers\Admin\FeedbackController::class, 'index'])->name('feedback.index');
-        Route::put('feedback/{feedback}', [\App\Http\Controllers\Admin\FeedbackController::class, 'update'])->name('feedback.update');
-        Route::post('feedback/{feedback}/toggle-active', [\App\Http\Controllers\Admin\FeedbackController::class, 'toggleActive'])->name('feedback.toggle-active');
-        Route::delete('feedback/{feedback}', [\App\Http\Controllers\Admin\FeedbackController::class, 'destroy'])->name('feedback.destroy');
-        
         // Admin Workshops Management
         Route::resource('workshops', \App\Http\Controllers\Admin\WorkshopController::class);
         Route::post('workshops/{workshop}/toggle-active', [\App\Http\Controllers\Admin\WorkshopController::class, 'toggleActive'])->name('workshops.toggle-active');

@@ -14,10 +14,10 @@
 
     <section class="ftco-section">
       <div class="container">
-        <div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section ftco-animate text-center">
-            <h2 class="mb-4">Join Our Mission</h2>
-            <p>Adilisha Child and Youth Development Organization offers diverse career opportunities for passionate individuals committed to empowering Tanzanian youth through STEM education. We welcome dedicated professionals, educators, and volunteers who share our vision of creating equal opportunities in technology and innovation.</p>
+        <div class="row mb-5 pb-3">
+          <div class="col-md-12 heading-section ftco-animate">
+            <h2>Join Our Mission</h2>
+            <p class="mt-3">Adilisha Child and Youth Development Organization offers diverse career opportunities for passionate individuals committed to empowering Tanzanian youth through STEM education. We welcome dedicated professionals, educators, and volunteers who share our vision of creating equal opportunities in technology and innovation.</p>
           </div>
         </div>
 
@@ -61,9 +61,9 @@
     <!-- Available Positions Section -->
     <section class="ftco-section bg-light">
       <div class="container">
-        <div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section ftco-animate text-center">
-            <h2 class="mb-4">Types of Opportunities</h2>
+        <div class="row mb-5 pb-3">
+          <div class="col-md-12 heading-section ftco-animate">
+            <h2>Types of Opportunities</h2>
           </div>
         </div>
 
@@ -119,9 +119,13 @@
     <!-- Benefits & Policies Section -->
     <section class="ftco-section">
       <div class="container">
+        <div class="row mb-5 pb-3">
+          <div class="col-md-12 heading-section ftco-animate">
+            <h2>Benefits & Compensation</h2>
+          </div>
+        </div>
         <div class="row">
           <div class="col-md-6 ftco-animate">
-            <h2 class="mb-4">Benefits & Compensation</h2>
             <div class="mb-4">
               <h4 class="mb-3">For Full-Time Employees</h4>
               <ul class="list-unstyled">
@@ -159,8 +163,7 @@
           </div>
 
           <div class="col-md-6 ftco-animate">
-            <h2 class="mb-4">Our Policies</h2>
-            
+            <h3 class="heading mb-4">Our Policies</h3>
             <div class="mb-4">
               <h4 class="mb-3">Equal Opportunity Policy</h4>
               <p>Adilisha is committed to providing equal employment opportunities to all qualified individuals regardless of gender, age, religion, disability, ethnic origin, or any other protected characteristic. We actively promote gender equality and encourage applications from women, who are underrepresented in STEM fields.</p>
@@ -194,9 +197,13 @@
     <section class="ftco-section-3">
       <div class="overlay"></div>
       <div class="container">
+        <div class="row mb-5 pb-3">
+          <div class="col-md-12 heading-section heading-section-white ftco-animate">
+            <h2>How to Apply</h2>
+          </div>
+        </div>
         <div class="row justify-content-center">
           <div class="col-md-8 ftco-animate text-center">
-            <h2 class="mb-4" style="color: rgba(255,255,255,.9);">How to Apply</h2>
             <p class="mb-4" style="color: rgba(255,255,255,.9);">
               Interested in joining our team? Please check our recruitment portal for current openings or submit a general application. 
               We review applications on a rolling basis and will contact qualified candidates as positions become available.

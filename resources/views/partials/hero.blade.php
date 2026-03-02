@@ -2,18 +2,11 @@
       <div class="overlay"></div>
       <div class="container">
         <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
-          <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
-            <h1 class="mb-4" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Empowering Girls through access to Quality STEM Education</h1>
+          <div class="col-12 col-md-10 col-lg-9 mx-auto ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
+            <h1 class="mb-4 fw-bold" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Empowering <span class="text-primary">Girls</span> through Access to Quality <span class="text-primary">STEM</span> Education</h1>
 
-            <p>
-              <!-- Leave empty for now -->
-            </p>
-
-            <div class="d-flex justify-content-center">
-                <a href="{{ route('donations') }}" class="btn btn-primary px-4 py-3 mr-3" style="min-width: 150px;">
-                Donate
-                </a>
-                <a href="https://www.youtube.com/watch?v=-X1qxKWnlN0" class="btn btn-white btn-outline-white px-4 py-3 popup-vimeo" style="min-width: 150px;">
+            <div class="d-flex justify-content-center mt-3">
+                <a href="https://www.youtube.com/watch?v=-X1qxKWnlN0" class="btn btn-white btn-outline-white px-5 py-3 popup-vimeo" style="min-width: 150px;">
                   <span class="icon-play mr-2"></span>Watch Video
                 </a>
             </div>

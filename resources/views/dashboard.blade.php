@@ -97,25 +97,6 @@
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <p class="text-muted mb-1 small">Feedback</p>
-                                    <h4 class="mb-0">{{ $stats['feedback_total'] }}</h4>
-                                    <small class="text-info">
-                                        <i class="ti ti-message"></i> {{ $stats['feedback_active'] }} Active
-                                    </small>
-                                </div>
-                                <div class="avatar-lg bg-light-danger rounded-circle d-flex align-items-center justify-content-center">
-                                    <i class="ti ti-message-circle text-danger" style="font-size: 24px;"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4 col-xl-3">
-                    <div class="card border-0 shadow-sm mb-3">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
                                     <p class="text-muted mb-1 small">Reports</p>
                                     <h4 class="mb-0">{{ $stats['reports_total'] }}</h4>
                                 </div>
@@ -199,9 +180,6 @@
                                     </a>
                                 </div>
                                 <div class="col-md-6 col-xl-3 mb-3">
-                                    <a href="{{ route('admin.feedback.index') }}" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center">
-                                        <i class="ti ti-message-circle me-2"></i> View Feedback
-                                    </a>
                                 </div>
                             </div>
                         </div>

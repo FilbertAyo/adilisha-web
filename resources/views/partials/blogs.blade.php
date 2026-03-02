@@ -1,9 +1,9 @@
 <section class="ftco-section">
   <div class="container">
-    <div class="row justify-content-center mb-5 pb-3">
-      <div class="col-md-7 heading-section ftco-animate text-center">
-        <h2 class="mb-4">From Our Blog</h2>
-        <p>
+    <div class="row mb-5 pb-3">
+      <div class="col-md-12 heading-section ftco-animate">
+        <h2>From Our Blog</h2>
+        <p class="mt-3">
           Updates, stories, and insights from our STEM programs,
           community work, and Adilisha Agenda 2049 journey.
         </p>

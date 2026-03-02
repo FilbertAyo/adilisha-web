@@ -101,9 +101,6 @@ class SitemapController extends Controller
             );
         }
 
-        // Impact feedback
-        $xml .= $this->addUrl(route('impact.feedback'), now(), 'monthly', '0.6');
-
         $xml .= '</urlset>';
 
         return $xml;
