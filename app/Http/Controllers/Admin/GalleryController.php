@@ -77,9 +77,8 @@ class GalleryController extends Controller
      */
     public function index()
     {
-        $galleries = Gallery::with('category')->orderBy('order', 'asc')->orderBy('created_at', 'desc')->get();
-        $categories = \App\Models\GalleryCategory::active()->ordered()->get();
-        return view('admin.resources.gallery.index', compact('galleries', 'categories'));
+        $galleries = Gallery::orderBy('order', 'asc')->orderBy('created_at', 'desc')->get();
+        return view('admin.resources.gallery.index', compact('galleries'));
     }
 
     /**
@@ -89,7 +88,6 @@ class GalleryController extends Controller
     {
         $validated = $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
-            'category_id' => ['nullable', 'exists:gallery_categories,id'],
             'image' => ['required', 'image', 'mimes:jpeg,png,jpg,gif', 'max:5120'], // Allow up to 5MB upload, will compress
             'order' => ['required', 'integer', 'min:0'],
             'active' => ['nullable'],
@@ -111,7 +109,6 @@ class GalleryController extends Controller
             
             $gallery = Gallery::create([
                 'title' => $validated['title'] ?? null,
-                'category_id' => $validated['category_id'] ?? null,
                 'image_path' => $storagePath,
                 'order' => $validated['order'],
                 'active' => $request->has('active'),
@@ -137,14 +134,12 @@ class GalleryController extends Controller
     {
         $validated = $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
-            'category_id' => ['nullable', 'exists:gallery_categories,id'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:5120'],
             'order' => ['required', 'integer', 'min:0'],
             'active' => ['nullable'],
         ]);
 
         $gallery->title = $validated['title'] ?? null;
-        $gallery->category_id = $validated['category_id'] ?? null;
         $gallery->order = $validated['order'];
         $gallery->active = $request->has('active');
 

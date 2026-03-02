@@ -86,23 +86,9 @@ Route::prefix('resources')->group(function () {
         ->name('resources.recruit.apply');
     
     Route::get('/gallery', function () {
-        $categoryId = request('category');
-        $galleries = \App\Models\Gallery::with('category')->active()->ordered();
+        $galleries = \App\Models\Gallery::active()->ordered()->get();
         
-        if ($categoryId) {
-            $galleries = $galleries->category($categoryId);
-        }
-        
-        $galleries = $galleries->get();
-        $categories = \App\Models\GalleryCategory::active()->ordered()->get();
-        
-        // Get photo counts for each category
-        $categoryCounts = [];
-        foreach ($categories as $category) {
-            $categoryCounts[$category->id] = \App\Models\Gallery::active()->category($category->id)->count();
-        }
-        
-        return view('landing.resources.gallery', compact('galleries', 'categories', 'categoryCounts', 'categoryId'));
+        return view('landing.resources.gallery', compact('galleries'));
     })->name('resources.gallery');
     
     Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('resources.reports');
@@ -163,7 +149,33 @@ Route::get('/dashboard', function () {
         ->take(5)
         ->get();
 
-    return view('dashboard', compact('stats', 'recentBlogs'));
+    // Page views for the last 7 days (including today)
+    $startDate = \Carbon\Carbon::now()->subDays(6)->startOfDay();
+
+    $viewsRaw = \App\Models\PageView::selectRaw('DATE(created_at) as view_date, COUNT(*) as views_count')
+        ->where('created_at', '>=', $startDate)
+        ->groupBy('view_date')
+        ->orderBy('view_date')
+        ->pluck('views_count', 'view_date')
+        ->toArray();
+
+    $viewsLabels = [];
+    $viewsData = [];
+
+    for ($i = 0; $i < 7; $i++) {
+        $date = \Carbon\Carbon::now()->subDays(6 - $i);
+        $dateKey = $date->toDateString();
+
+        $viewsLabels[] = $date->format('D');
+        $viewsData[] = $viewsRaw[$dateKey] ?? 0;
+    }
+
+    return view('dashboard', [
+        'stats' => $stats,
+        'recentBlogs' => $recentBlogs,
+        'viewsLabels' => $viewsLabels,
+        'viewsData' => $viewsData,
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -183,10 +195,6 @@ Route::middleware('auth')->group(function () {
         // Admin Gallery Management
         Route::resource('gallery', \App\Http\Controllers\Admin\GalleryController::class)->except(['create', 'edit', 'show']);
         Route::post('gallery/{gallery}/deactivate', [\App\Http\Controllers\Admin\GalleryController::class, 'deactivate'])->name('gallery.deactivate');
-        
-        // Admin Gallery Category Management
-        Route::resource('gallery-category', \App\Http\Controllers\Admin\GalleryCategoryController::class)->except(['create', 'edit', 'show']);
-        Route::post('gallery-category/{galleryCategory}/deactivate', [\App\Http\Controllers\Admin\GalleryCategoryController::class, 'deactivate'])->name('gallery-category.deactivate');
         
         // Admin Blog Management
         Route::resource('blog', \App\Http\Controllers\Admin\BlogController::class);

@@ -11,7 +11,6 @@ class Gallery extends Model
 
     protected $fillable = [
         'title',
-        'category_id',
         'image_path',
         'order',
         'active',
@@ -38,19 +37,4 @@ class Gallery extends Model
         return $query->orderBy('order', 'asc');
     }
 
-    /**
-     * Scope a query to filter by category.
-     */
-    public function scopeCategory($query, $categoryId)
-    {
-        return $query->where('category_id', $categoryId);
-    }
-
-    /**
-     * Get the category that owns the gallery.
-     */
-    public function category()
-    {
-        return $this->belongsTo(GalleryCategory::class);
-    }
 }

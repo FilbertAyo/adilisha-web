@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('galleries', function (Blueprint $table) {
-            $table->foreignId('category_id')->nullable()->after('title')->constrained('gallery_categories')->onDelete('set null');
+            if (Schema::hasColumn('galleries', 'category_id')) {
+                $table->dropColumn('category_id');
+            }
         });
     }
 
@@ -22,8 +24,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('galleries', function (Blueprint $table) {
-            $table->dropForeign(['category_id']);
-            $table->dropColumn('category_id');
+            if (Schema::hasColumn('galleries', 'category_id')) {
+                // no-op: keep schema unchanged on rollback
+            }
         });
     }
 };

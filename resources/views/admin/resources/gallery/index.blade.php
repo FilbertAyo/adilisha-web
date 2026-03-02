@@ -20,7 +20,6 @@
                                     <th>Order</th>
                                     <th>Image</th>
                                     <th>Title</th>
-                                    <th>Category</th>
                                     <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
@@ -38,13 +37,6 @@
                                             @endif
                                         </td>
                                         <td>{{ $gallery->title ?? 'Untitled' }}</td>
-                                        <td>
-                                            @if($gallery->category)
-                                                <span class="badge bg-info">{{ $gallery->category->name }}</span>
-                                            @else
-                                                <span class="text-muted">—</span>
-                                            @endif
-                                        </td>
                                         <td>
                                             @if($gallery->active)
                                                 <span class="badge bg-success">Active</span>
@@ -97,16 +89,6 @@
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="mb-3">
-                            <label for="create_category_id" class="form-label">Category (Optional)</label>
-                            <select class="form-select" id="create_category_id" name="category_id">
-                                <option value="">— Select Category —</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="mb-3">
                             <label for="create_image" class="form-label">Image <span class="text-danger">*</span></label>
                             <input type="file" class="form-control" id="create_image" name="image" accept="image/*" required>
                             <small class="text-muted">Images will be automatically compressed to JPG format (max 400KB). Max upload size: 5MB</small>
@@ -151,16 +133,6 @@
                         <div class="mb-3">
                             <label for="edit_title" class="form-label">Title (Optional)</label>
                             <input type="text" class="form-control" id="edit_title" name="title">
-                            <div class="invalid-feedback"></div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="edit_category_id" class="form-label">Category (Optional)</label>
-                            <select class="form-select" id="edit_category_id" name="category_id">
-                                <option value="">— Select Category —</option>
-                                @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                                @endforeach
-                            </select>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="mb-3">
@@ -278,7 +250,6 @@
 
             document.getElementById('edit_gallery_id').value = gallery.id;
             document.getElementById('edit_title').value = gallery.title || '';
-            document.getElementById('edit_category_id').value = gallery.category_id || '';
             document.getElementById('edit_order').value = gallery.order;
             document.getElementById('edit_active').checked = gallery.active;
             

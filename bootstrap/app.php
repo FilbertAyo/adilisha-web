@@ -11,9 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Add optimization middleware for all web requests
+        // Add optimization and tracking middleware for all web requests
         $middleware->web(append: [
             \App\Http\Middleware\OptimizeMiddleware::class,
+            \App\Http\Middleware\TrackPageViews::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

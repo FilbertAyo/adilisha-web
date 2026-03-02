@@ -19,6 +19,13 @@
 
     <section class="ftco-section">
       <div class="container">
+        
+      @if(session('success'))
+                <div class="alert alert-success">
+                  {{ session('success') }}
+                </div>
+              @endif
+
         <div class="row">
           <div class="col-lg-12 ftco-animate mb-5">
             <div class="bg-light p-4" style="border-radius: 10px; border-left: 5px solid #0d78b8;">

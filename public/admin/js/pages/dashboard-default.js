@@ -7,6 +7,33 @@ document.addEventListener('DOMContentLoaded', function () {
 
 function floatchart() {
   (function () {
+    var defaultLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var defaultData = [31, 40, 28, 51, 42, 109, 100];
+
+    var visitorChartElement = document.querySelector('#visitor-chart');
+    var labels = defaultLabels;
+    var data = defaultData;
+
+    if (visitorChartElement) {
+      var labelsAttr = visitorChartElement.getAttribute('data-labels');
+      var dataAttr = visitorChartElement.getAttribute('data-data');
+
+      try {
+        var parsedLabels = JSON.parse(labelsAttr || '[]');
+        var parsedData = JSON.parse(dataAttr || '[]');
+
+        if (Array.isArray(parsedLabels) &&
+          Array.isArray(parsedData) &&
+          parsedLabels.length === parsedData.length &&
+          parsedLabels.length > 0) {
+          labels = parsedLabels;
+          data = parsedData;
+        }
+      } catch (e) {
+        // Fallback to defaults on parse error
+      }
+    }
+
     var options = {
       chart: {
         height: 450,
@@ -18,24 +45,24 @@ function floatchart() {
       dataLabels: {
         enabled: false
       },
-      colors: ['#072649', '#13c2c2'],
+      colors: ['#072649'],
       series: [{
         name: 'Page Views',
-        data: [31, 40, 28, 51, 42, 109, 100]
-      }, {
-        name: 'Sessions',
-        data: [11, 32, 45, 32, 34, 52, 41]
+        data: data
       }],
       stroke: {
         curve: 'smooth',
         width: 2
       },
       xaxis: {
-        categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        categories: labels,
       }
     };
-    var chart = new ApexCharts(document.querySelector('#visitor-chart'), options);
-    chart.render();
+
+    if (visitorChartElement && typeof ApexCharts !== 'undefined') {
+      var chart = new ApexCharts(visitorChartElement, options);
+      chart.render();
+    }
     var options1 = {
       chart: {
         height: 450,

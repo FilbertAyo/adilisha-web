@@ -1,6 +1,6 @@
 @php
-  // Check if we're on the gallery page (has categories variable) or welcome page (has featuredGalleries)
-  $isGalleryPage = isset($categories);
+  // Check if we're on the gallery page (has galleries only) or welcome page (has featuredGalleries)
+  $isGalleryPage = isset($galleries) && !isset($featuredGalleries);
   $isWelcomePage = isset($featuredGalleries);
   
   if ($isGalleryPage) {
@@ -23,20 +23,8 @@
         <div class="col-md-7 heading-section ftco-animate text-center">
     
           <p>
-            @if($isGalleryPage && isset($categoryId) && $categoryId)
-              @php
-                $selectedCategory = $categories->firstWhere('id', $categoryId);
-              @endphp
-              @if($selectedCategory && $selectedCategory->description)
-                {{ $selectedCategory->description }}
-              @else
-                Explore moments from our STEM programs, workshops, competitions, and community 
-                events that capture the spirit of learning, innovation, and empowerment.
-              @endif
-            @else
-              Explore moments from our STEM programs, workshops, competitions, and community 
-              events that capture the spirit of learning, innovation, and empowerment.
-            @endif
+            Explore moments from our STEM programs, workshops, competitions, and community 
+            events that capture the spirit of learning, innovation, and empowerment.
           </p>
          
         </div>
@@ -56,9 +44,7 @@
           @foreach($chunk as $gallery)
             <a href="{{ asset('storage/' . $gallery->image_path) }}" 
                class="gallery image-popup d-flex justify-content-center align-items-center img ftco-animate" 
-               style="background-image: url('{{ asset('storage/' . $gallery->image_path) }}');"
-            
-               loading="lazy">
+               style="background-image: url('{{ asset('storage/' . $gallery->image_path) }}');">
               <div class="icon d-flex justify-content-center align-items-center">
                 <span class="icon-search"></span>
               </div>

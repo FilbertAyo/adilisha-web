@@ -11,15 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('gallery_categories', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('category_id')->nullable()->constrained('gallery_categories')->onDelete('set null');
-            $table->string('name');
-            $table->text('description')->nullable();
-            $table->integer('order')->default(0);
-            $table->boolean('active')->default(true);
-            $table->timestamps();
-        });
+        Schema::dropIfExists('gallery_categories');
     }
 
     /**
@@ -27,6 +19,14 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('gallery_categories');
+        Schema::create('gallery_categories', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->text('description')->nullable();
+            $table->integer('order')->default(0);
+            $table->boolean('active')->default(true);
+            $table->timestamps();
+        });
     }
 };
+

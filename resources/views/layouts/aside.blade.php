@@ -20,8 +20,8 @@
 
         <li class="pc-item">
           <a href="{{ route('admin.workshops.index') }}" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-school"></i></span>
-            <span class="pc-mtext">Workshops</span>
+            <span class="pc-micon"><i class="ti ti-calendar"></i></span>
+            <span class="pc-mtext">Events</span>
           </a>
         </li>
 
@@ -45,25 +45,10 @@
 
             <!-- Gallery -->
             <li class="pc-item pc-hasmenu">
-              <a href="#!" class="pc-link">
+              <a href="{{ route('admin.gallery.index') }}" class="pc-link">
                 <span class="pc-micon"><i class="ti ti-photo"></i></span>
                 <span class="pc-mtext">Gallery</span>
-                <span class="pc-arrow"><i class="ti ti-chevron-right"></i></span>
               </a>
-              <ul class="pc-submenu">
-                <li class="pc-item">
-                  <a href="{{ route('admin.gallery.index') }}" class="pc-link">
-                    <span class="pc-micon"><i class="ti ti-camera"></i></span>
-                    <span class="pc-mtext">Photos</span>
-                  </a>
-                </li>
-                <li class="pc-item">
-                  <a href="{{ route('admin.gallery-category.index') }}" class="pc-link">
-                    <span class="pc-micon"><i class="ti ti-category"></i></span>
-                    <span class="pc-mtext">Categories</span>
-                  </a>
-                </li>
-              </ul>
             </li>
 
             <li class="pc-item">

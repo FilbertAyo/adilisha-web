@@ -14,7 +14,7 @@
             <!-- Statistics Cards -->
             <div class="row mb-4">
                 <!-- Blog Posts Statistics -->
-                <div class="col-md-6 col-xl-3">
+                <div class="col-md-6 col-xl-2">
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
@@ -34,7 +34,7 @@
                 </div>
 
                 <!-- Gallery Statistics -->
-                <div class="col-md-6 col-xl-3">
+                <div class="col-md-6 col-xl-2">
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
@@ -54,7 +54,7 @@
                 </div>
 
                 <!-- Team Members Statistics -->
-                <div class="col-md-6 col-xl-3">
+                <div class="col-md-6 col-xl-2">
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
@@ -72,11 +72,9 @@
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- Secondary Statistics Row -->
-            <div class="row mb-4">
-                <div class="col-md-4 col-xl-3">
+            
+          
+                <div class="col-md-4 col-xl-2">
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
@@ -92,7 +90,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-4 col-xl-3">
+                <div class="col-md-4 col-xl-2">
                     <div class="card border-0 shadow-sm mb-3">
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
@@ -108,10 +106,27 @@
                     </div>
                 </div>
 
-            </div>
+                </div>
+
+
 
             <!-- Recent Activity Section -->
             <div class="row">
+                <!-- Website Views (Last 7 Days) -->
+                <div class="col-md-12 col-xl-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-transparent border-0 pb-0 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0">Website Views (Last 7 Days)</h6>
+                            <small class="text-muted">Unique page loads per day</small>
+                        </div>
+                        <div class="card-body">
+                            <div id="visitor-chart"
+                                 data-labels='@json($viewsLabels ?? [])'
+                                 data-data='@json($viewsData ?? [])'></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Recent Blog Posts -->
                 <div class="col-md-12 col-xl-6 mb-4">
                     <div class="card border-0 shadow-sm">
