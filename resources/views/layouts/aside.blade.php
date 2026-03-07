@@ -26,7 +26,7 @@
         </li>
 
         <!-- About -->
-        <li class="pc-item pc-hasmenu">
+        <li class="pc-item">
           <a href="{{ route('admin.team.index') }}" class="pc-link">
             <span class="pc-micon"><i class="ti ti-users"></i></span>
             <span class="pc-mtext">Team</span>
@@ -44,7 +44,7 @@
           <ul class="pc-submenu">
 
             <!-- Gallery -->
-            <li class="pc-item pc-hasmenu">
+            <li class="pc-item">
               <a href="{{ route('admin.gallery.index') }}" class="pc-link">
                 <span class="pc-micon"><i class="ti ti-photo"></i></span>
                 <span class="pc-mtext">Gallery</span>
@@ -91,7 +91,7 @@
         </li>
 
         <!-- Impact -->
-        <li class="pc-item pc-hasmenu">
+        <li class="pc-item">
           <a href="{{ route('admin.impact.stories.index') }}" class="pc-link">
             <span class="pc-micon"><i class="ti ti-trophy"></i></span>
             <span class="pc-mtext">Impact</span>
