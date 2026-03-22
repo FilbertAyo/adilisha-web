@@ -17,8 +17,8 @@ class RecruitmentJobController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('location', 'like', "%{$search}%")
-                  ->orWhere('employment_type', 'like', "%{$search}%");
+                    ->orWhere('location', 'like', "%{$search}%")
+                    ->orWhere('employment_type', 'like', "%{$search}%");
             });
         }
 
@@ -31,7 +31,7 @@ class RecruitmentJobController extends Controller
             }
         }
 
-        $jobs = $query->orderByDesc('created_at')->paginate(15);
+        $jobs = $query->withCount('applications')->orderByDesc('created_at')->paginate(15);
 
         return view('admin.recruitment.jobs.index', compact('jobs'));
     }
@@ -57,7 +57,7 @@ class RecruitmentJobController extends Controller
             $validated['slug'] = Str::slug($validated['title']);
         }
 
-        $validated['is_active'] = (bool)($validated['is_active'] ?? false);
+        $validated['is_active'] = (bool) ($validated['is_active'] ?? false);
 
         $job = RecruitmentJob::create($validated);
 
@@ -69,7 +69,13 @@ class RecruitmentJobController extends Controller
     public function show(RecruitmentJob $job)
     {
         $job->loadCount('applications');
-        return view('admin.recruitment.jobs.show', compact('job'));
+        $applications = $job->applications()->orderByDesc('created_at')->limit(75)->get();
+        $statusCounts = $job->applications()
+            ->selectRaw('status, count(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+
+        return view('admin.recruitment.jobs.show', compact('job', 'applications', 'statusCounts'));
     }
 
     public function edit(RecruitmentJob $job)
@@ -81,7 +87,7 @@ class RecruitmentJobController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['nullable', 'string', 'max:255', 'unique:recruitment_jobs,slug,' . $job->id],
+            'slug' => ['nullable', 'string', 'max:255', 'unique:recruitment_jobs,slug,'.$job->id],
             'location' => ['nullable', 'string', 'max:255'],
             'employment_type' => ['nullable', 'string', 'max:255'],
             'deadline' => ['nullable', 'date'],
@@ -93,7 +99,13 @@ class RecruitmentJobController extends Controller
             $validated['slug'] = $job->slug;
         }
 
-        $validated['is_active'] = (bool)($validated['is_active'] ?? false);
+        $validated['is_active'] = (bool) ($validated['is_active'] ?? false);
+
+        if ($request->boolean('reopen_position')) {
+            $validated['position_filled_at'] = null;
+        } elseif ($request->boolean('mark_position_filled')) {
+            $validated['position_filled_at'] = now();
+        }
 
         $job->update($validated);
 
@@ -111,4 +123,3 @@ class RecruitmentJobController extends Controller
             ->with('success', 'Recruitment job deleted successfully.');
     }
 }
-

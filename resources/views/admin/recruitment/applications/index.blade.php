@@ -4,7 +4,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h5 class="mb-0">Recruitment Applications</h5>
-                    <p class="text-muted mb-0">View and manage job applications (CV + application letter)</p>
+                    <p class="text-muted mb-0">Pipeline: submitted → reviewed → shortlisted → interview → hired or rejected</p>
                 </div>
                 <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-secondary">
                     <i class="ti ti-briefcase me-1"></i> Jobs
@@ -50,7 +50,7 @@
                                 <option value="">All</option>
                                 @foreach($statuses as $status)
                                     <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>
-                                        {{ ucfirst($status) }}
+                                        {{ $statusLabels[$status] ?? ucfirst($status) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -95,7 +95,9 @@
                                         <td>{{ $application->name }}</td>
                                         <td>{{ $application->email }}</td>
                                         <td>
-                                            <span class="badge bg-info">{{ ucfirst($application->status) }}</span>
+                                            <span class="badge {{ \App\Models\RecruitmentApplication::statusBadgeClass($application->status) }}">
+                                                {{ $statusLabels[$application->status] ?? ucfirst($application->status) }}
+                                            </span>
                                         </td>
                                         <td>{{ $application->created_at?->format('M d, Y') }}</td>
                                         <td>
@@ -136,4 +138,3 @@
         </div>
     </div>
 </x-app-layout>
-

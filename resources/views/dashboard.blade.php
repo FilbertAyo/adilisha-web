@@ -106,7 +106,6 @@
                     </div>
                 </div>
 
-                //add the total number of views all time upto current
                     <div class="col-md-4 col-xl-2">
                         <div class="card border-0 shadow-sm mb-3">
                             <div class="card-body">
@@ -116,17 +115,168 @@
                                         <h4 class="mb-0">{{ $stats['total_views'] }}</h4>
                                     </div>
                                 </div>
-                                <div class="avatar-lg bg-light-primary rounded-circle d-flex align-items-center justify-content-center">
-                                    <i class="ti ti-eye text-primary" style="font-size: 24px;"></i>
-                                </div>
+                             
                             </div>
                         </div>
                     </div>
                 </div>
 
+            @if(($stats['recruitment_pending'] ?? 0) > 0)
+                <div class="mb-3">
+                    <div class="alert alert-primary alert-dismissible fade show d-flex align-items-center" role="alert">
+                        <i class="ti ti-bell fs-4 me-3 flex-shrink-0"></i>
+                        <div class="flex-grow-1">
+                            <strong>Recruitment</strong> — {{ $stats['recruitment_pending'] }} new
+                            {{ Str::plural('application', $stats['recruitment_pending']) }} awaiting review.
+                            <a href="{{ route('admin.recruitment.applications.index', ['status' => 'submitted']) }}"
+                                class="alert-link fw-semibold">Review queue</a>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
                 </div>
+            @endif
 
+            <!-- Recruitment overview (template: dashboard list + bc_alert) -->
+            <div class="row mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Open jobs</p>
+                                    <h4 class="mb-0">{{ $stats['recruitment_open_jobs'] ?? 0 }}</h4>
+                                    <small class="text-primary">
+                                        <i class="ti ti-briefcase"></i> Accepting applications
+                                    </small>
+                                </div>
+                                <div
+                                    class="avatar-lg bg-light-primary rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-briefcase text-primary" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Applications</p>
+                                    <h4 class="mb-0">{{ $stats['recruitment_applications_total'] ?? 0 }}</h4>
+                                    <small class="text-muted">All time</small>
+                                </div>
+                                <div
+                                    class="avatar-lg bg-light-info rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-file-text text-info" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Pending review</p>
+                                    <h4 class="mb-0">{{ $stats['recruitment_pending'] ?? 0 }}</h4>
+                                    <small class="text-warning">
+                                        <i class="ti ti-clock"></i> Submitted
+                                    </small>
+                                </div>
+                                <div
+                                    class="avatar-lg bg-light-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-hourglass-high text-warning" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Hired</p>
+                                    <h4 class="mb-0">{{ $stats['recruitment_hired'] ?? 0 }}</h4>
+                                    <small class="text-success">
+                                        <i class="ti ti-circle-check"></i> Total
+                                    </small>
+                                </div>
+                                <div
+                                    class="avatar-lg bg-light-success rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-user-check text-success" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-transparent border-0 pb-0">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <h6 class="mb-0">Recruitment notifications</h6>
+                                    <small class="text-muted">Latest applications &amp; pipeline updates</small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-sm btn-light-primary">
+                                        <i class="ti ti-briefcase me-1"></i> Jobs
+                                    </a>
+                                    <a href="{{ route('admin.recruitment.applications.index') }}"
+                                        class="btn btn-sm btn-primary">
+                                        <i class="ti ti-list me-1"></i> All applications
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body pt-3">
+                            <div class="list-group list-group-flush">
+                                @forelse($recentRecruitmentApplications ?? [] as $recApp)
+                                    <a href="{{ route('admin.recruitment.applications.show', $recApp) }}"
+                                        class="list-group-item list-group-item-action px-0 border-0 border-bottom">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-shrink-0">
+                                                <div
+                                                    class="avtar avtar-s rounded-circle text-primary bg-light-primary d-flex align-items-center justify-content-center"
+                                                    style="width: 40px; height: 40px;">
+                                                    <i class="ti ti-file-text"></i>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3 overflow-hidden">
+                                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                                    <h6 class="mb-1 text-truncate">{{ $recApp->name }}</h6>
+                                                    <span class="text-muted small text-nowrap flex-shrink-0">
+                                                        {{ $recApp->created_at?->diffForHumans() }}
+                                                    </span>
+                                                </div>
+                                                <p class="mb-1 small text-muted text-truncate">
+                                                    {{ $recApp->job?->title ?? 'Job' }}
+                                                </p>
+                                                <span
+                                                    class="badge {{ \App\Models\RecruitmentApplication::statusBadgeClass($recApp->status) }}">
+                                                    {{ \App\Models\RecruitmentApplication::statusLabels()[$recApp->status] ?? ucfirst($recApp->status) }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <div class="text-center text-muted py-4">
+                                        <i class="ti ti-inbox fs-1 d-block mb-2 opacity-50"></i>
+                                        <p class="mb-2">No applications yet.</p>
+                                        <a href="{{ route('admin.recruitment.jobs.index') }}"
+                                            class="btn btn-sm btn-outline-primary">Manage job postings</a>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <!-- Recent Activity Section -->
             <div class="row">
@@ -213,6 +363,14 @@
                                     </a>
                                 </div>
                                 <div class="col-md-6 col-xl-3 mb-3">
+                                    <a href="{{ route('admin.recruitment.applications.index') }}" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center">
+                                        <i class="ti ti-file-text me-2"></i> Applications
+                                    </a>
+                                </div>
+                                <div class="col-md-6 col-xl-3 mb-3">
+                                    <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center">
+                                        <i class="ti ti-briefcase me-2"></i> Job postings
+                                    </a>
                                 </div>
                             </div>
                         </div>

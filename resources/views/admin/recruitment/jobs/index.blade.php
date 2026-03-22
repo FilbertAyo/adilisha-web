@@ -59,9 +59,10 @@
                                     <th>Title</th>
                                     <th style="width: 18%;">Location</th>
                                     <th style="width: 16%;">Type</th>
-                                    <th style="width: 14%;">Deadline</th>
-                                    <th style="width: 10%;">Active</th>
-                                    <th style="width: 16%;">Actions</th>
+                                    <th style="width: 12%;">Deadline</th>
+                                    <th style="width: 8%;">Active</th>
+                                    <th style="width: 10%;">Filled</th>
+                                    <th style="width: 14%;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -81,6 +82,13 @@
                                                 <span class="badge bg-success">Yes</span>
                                             @else
                                                 <span class="badge bg-secondary">No</span>
+                                            @endif
+                                        </td>
+                                        <td>
+                                            @if($job->position_filled_at)
+                                                <span class="badge bg-warning text-dark" title="{{ $job->position_filled_at->format('M d, Y') }}">Yes</span>
+                                            @else
+                                                <span class="badge bg-light text-dark border">Open</span>
                                             @endif
                                         </td>
                                         <td>
@@ -104,7 +112,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center">No jobs found</td>
+                                        <td colspan="8" class="text-center">No jobs found</td>
                                     </tr>
                                 @endforelse
                             </tbody>

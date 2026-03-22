@@ -88,13 +88,35 @@
                             @enderror
                         </div>
 
-                        <div class="form-check mb-4">
+                        <div class="form-check mb-3">
                             <input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1"
                                    {{ old('is_active', $job->is_active) ? 'checked' : '' }}>
                             <label class="form-check-label" for="is_active">
                                 Active (visible on recruitment portal)
                             </label>
                         </div>
+
+                        @if($job->position_filled_at)
+                            <div class="alert alert-warning py-2 mb-3">
+                                <small class="d-block text-muted mb-1">Position marked filled</small>
+                                <strong>{{ $job->position_filled_at->format('M d, Y h:i A') }}</strong>
+                                <div class="form-check mt-2 mb-0">
+                                    <input class="form-check-input" type="checkbox" id="reopen_position" name="reopen_position" value="1"
+                                           {{ old('reopen_position') ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="reopen_position">
+                                        Reopen for applications (clear filled date)
+                                    </label>
+                                </div>
+                            </div>
+                        @else
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="mark_position_filled" name="mark_position_filled" value="1"
+                                       {{ old('mark_position_filled') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="mark_position_filled">
+                                    Mark position as filled (stop accepting new applications on the public recruitment portal)
+                                </label>
+                            </div>
+                        @endif
 
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-primary">

@@ -63,6 +63,13 @@
                 </div>
               @endif
 
+              @if($job->position_filled_at)
+                <div class="alert alert-warning mb-0">
+                  <strong>This position has been filled.</strong> We are no longer accepting applications for this role.
+                  <span class="d-block mt-2 mb-0"><a href="{{ route('resources.recruit') }}" class="text-primary font-weight-bold">Browse other openings</a></span>
+                </div>
+              @else
+
               <form action="{{ route('resources.recruit.apply', $job->slug) }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
@@ -109,6 +116,7 @@
                   <button type="submit" class="btn btn-primary px-4 py-3">Submit Application</button>
                 </div>
               </form>
+              @endif
             </div>
           </div>
         </div>

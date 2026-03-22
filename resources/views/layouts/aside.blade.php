@@ -65,7 +65,11 @@
               </a>
             </li>
 
-            <li class="pc-item pc-hasmenu">
+      
+          </ul>
+        </li>
+
+        <li class="pc-item pc-hasmenu">
               <a href="#!" class="pc-link">
                 <span class="pc-micon"><i class="ti ti-briefcase"></i></span>
                 <span class="pc-mtext">Recruitment</span>
@@ -84,11 +88,14 @@
                     <span class="pc-mtext">Applications</span>
                   </a>
                 </li>
+                <li class="pc-item">
+                  <a href="{{ route('admin.recruitment.applications.index', ['status' => 'hired']) }}" class="pc-link">
+                    <span class="pc-micon"><i class="ti ti-circle-check"></i></span>
+                    <span class="pc-mtext">Hires</span>
+                  </a>
+                </li>
               </ul>
             </li>
-
-          </ul>
-        </li>
 
         <!-- Impact -->
         <li class="pc-item">

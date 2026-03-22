@@ -12,6 +12,7 @@ class RecruitmentController extends Controller
     public function index()
     {
         $jobs = RecruitmentJob::active()
+            ->acceptingApplications()
             ->orderByDesc('created_at')
             ->get();
 
@@ -27,7 +28,7 @@ class RecruitmentController extends Controller
 
     public function apply(Request $request, RecruitmentJob $job)
     {
-        abort_unless($job->is_active, 404);
+        abort_unless($job->isAcceptingApplications(), 404);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -37,7 +38,7 @@ class RecruitmentController extends Controller
         ]);
 
         $cv = $request->file('cv');
-        $cvName = time() . '_' . $cv->getClientOriginalName();
+        $cvName = time().'_'.$cv->getClientOriginalName();
         $cvPath = $cv->storeAs('recruitment/cv', $cvName, 'public');
 
         RecruitmentApplication::create([
@@ -54,4 +55,3 @@ class RecruitmentController extends Controller
             ->with('success', 'Your application has been submitted successfully.');
     }
 }
-

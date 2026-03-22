@@ -15,18 +15,18 @@ Route::get('/', function () {
     $recentBlogs = \Illuminate\Support\Facades\Cache::remember('home.blogs', 1800, function () {
         return \App\Models\Blog::with('user')->published()->latest('published_at')->take(3)->get();
     });
-    
+
     $stories = \Illuminate\Support\Facades\Cache::remember('home.stories', 1800, function () {
         return \App\Models\Story::published()->ordered()->take(3)->get();
     });
-    
+
     // SEO data for homepage
     $seoMeta = [
-        'title' => config('app.name') . ' - Empowering Youth Through STEM Education in Tanzania',
+        'title' => config('app.name').' - Empowering Youth Through STEM Education in Tanzania',
         'description' => 'Join Adilisha in empowering children—especially girls—with practical STEM skills through our VUTAMDOGO and CHOMOZA programs. Building a gender-neutral future in technology.',
         'keywords' => 'STEM education Tanzania, girls in STEM, youth empowerment, VUTAMDOGO, CHOMOZA, technology education, child development NGO',
     ];
-    
+
     return view('welcome', compact('recentBlogs', 'stories', 'seoMeta'));
 })->name('home');
 
@@ -41,6 +41,7 @@ Route::get('/our-team', function () {
     $teams = \Illuminate\Support\Facades\Cache::remember('teams_active', 3600, function () {
         return \App\Models\Team::active()->teamMembers()->ordered()->get();
     });
+
     return view('landing.about.team', compact('teams'));
 })->name('our-team');
 
@@ -48,6 +49,7 @@ Route::get('/board-of-directors', function () {
     $boards = \Illuminate\Support\Facades\Cache::remember('boards_active', 3600, function () {
         return \App\Models\Team::active()->boardMembers()->ordered()->get();
     });
+
     return view('landing.about.board', compact('boards'));
 })->name('board-of-directors');
 
@@ -73,22 +75,22 @@ Route::prefix('resources')->group(function () {
     Route::get('/career-opportunities', function () {
         return view('landing.resources.carrier');
     })->name('resources.carrier');
-    
+
     Route::get('/recruit', [\App\Http\Controllers\Landing\RecruitmentController::class, 'index'])
         ->name('resources.recruit');
     Route::get('/recruit/{job:slug}', [\App\Http\Controllers\Landing\RecruitmentController::class, 'show'])
         ->name('resources.recruit.show');
     Route::post('/recruit/{job:slug}/apply', [\App\Http\Controllers\Landing\RecruitmentController::class, 'apply'])
         ->name('resources.recruit.apply');
-    
+
     Route::get('/gallery', function () {
         $galleries = \App\Models\Gallery::active()->ordered()->get();
-        
+
         return view('landing.resources.gallery', compact('galleries'));
     })->name('resources.gallery');
-    
+
     Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('resources.reports');
-    
+
     Route::get('/publications', function () {
         return view('landing.resources.publications');
     })->name('resources.publications');
@@ -102,15 +104,15 @@ Route::prefix('programs')->group(function () {
     Route::get('/stem-labs', function () {
         return view('landing.programs.stem-labs');
     })->name('programs.stem-labs');
-    
+
     Route::get('/stem-clubs', function () {
         return view('landing.programs.stem-clubs');
     })->name('programs.stem-clubs');
-    
+
     Route::get('/mentorship', function () {
         return view('landing.programs.mentorship');
     })->name('programs.mentorship');
-    
+
     Route::get('/teacher-capacity', function () {
         return view('landing.programs.teacher-capacity');
     })->name('programs.teacher-capacity');
@@ -138,12 +140,22 @@ Route::get('/dashboard', function () {
         'stories_total' => \App\Models\Story::count(),
         'stories_published' => \App\Models\Story::published()->count(),
         'total_views' => \App\Models\PageView::count(),
+        'recruitment_open_jobs' => \App\Models\RecruitmentJob::query()->active()->acceptingApplications()->count(),
+        'recruitment_applications_total' => \App\Models\RecruitmentApplication::count(),
+        'recruitment_pending' => \App\Models\RecruitmentApplication::query()->where('status', 'submitted')->count(),
+        'recruitment_hired' => \App\Models\RecruitmentApplication::query()->where('status', 'hired')->count(),
     ];
 
     // Recent items
     $recentBlogs = \App\Models\Blog::with('user')
         ->orderBy('created_at', 'desc')
         ->take(5)
+        ->get();
+
+    $recentRecruitmentApplications = \App\Models\RecruitmentApplication::query()
+        ->with('job')
+        ->orderByDesc('created_at')
+        ->limit(8)
         ->get();
 
     // Page views for the last 7 days (including today)
@@ -170,6 +182,7 @@ Route::get('/dashboard', function () {
     return view('dashboard', [
         'stats' => $stats,
         'recentBlogs' => $recentBlogs,
+        'recentRecruitmentApplications' => $recentRecruitmentApplications,
         'viewsLabels' => $viewsLabels,
         'viewsData' => $viewsData,
     ]);
@@ -179,23 +192,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    
+
     // Admin Users Management
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->except(['create', 'edit', 'show']);
         Route::post('users/{user}/deactivate', [\App\Http\Controllers\Admin\UserController::class, 'deactivate'])->name('users.deactivate');
-        
+
         // Admin Team Management
         Route::resource('team', \App\Http\Controllers\Admin\TeamController::class)->except(['create', 'edit', 'show']);
         Route::post('team/{team}/deactivate', [\App\Http\Controllers\Admin\TeamController::class, 'deactivate'])->name('team.deactivate');
-        
+
         // Admin Gallery Management
         Route::resource('gallery', \App\Http\Controllers\Admin\GalleryController::class)->except(['create', 'edit', 'show']);
         Route::post('gallery/{gallery}/deactivate', [\App\Http\Controllers\Admin\GalleryController::class, 'deactivate'])->name('gallery.deactivate');
-        
+
         // Admin Blog Management
         Route::resource('blog', \App\Http\Controllers\Admin\BlogController::class);
-        
+
         // Admin Reports Management
         Route::resource('reports', \App\Http\Controllers\Admin\ReportController::class);
 
@@ -213,31 +226,33 @@ Route::middleware('auth')->group(function () {
                 ->name('applications.view-cv');
             Route::patch('applications/{application}/status', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'updateStatus'])
                 ->name('applications.status');
+            Route::patch('applications/{application}/notes', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'updateNotes'])
+                ->name('applications.notes');
             Route::delete('applications/{application}', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'destroy'])
                 ->name('applications.destroy');
         });
-        
+
         // Admin Feedback Management
         // Admin Workshops Management
         Route::resource('workshops', \App\Http\Controllers\Admin\WorkshopController::class);
         Route::post('workshops/{workshop}/toggle-active', [\App\Http\Controllers\Admin\WorkshopController::class, 'toggleActive'])->name('workshops.toggle-active');
-        
+
         // Workshop Gallery Management
         Route::post('workshops/{workshop}/galleries', [\App\Http\Controllers\Admin\WorkshopGalleryController::class, 'store'])->name('workshops.galleries.store');
         Route::put('workshops/{workshop}/galleries/{gallery}', [\App\Http\Controllers\Admin\WorkshopGalleryController::class, 'update'])->name('workshops.galleries.update');
         Route::delete('workshops/{workshop}/galleries/{gallery}', [\App\Http\Controllers\Admin\WorkshopGalleryController::class, 'destroy'])->name('workshops.galleries.destroy');
-        
+
         // Workshop Testimonial Management
         Route::post('workshops/{workshop}/testimonials', [\App\Http\Controllers\Admin\WorkshopTestimonialController::class, 'store'])->name('workshops.testimonials.store');
         Route::put('workshops/{workshop}/testimonials/{testimonial}', [\App\Http\Controllers\Admin\WorkshopTestimonialController::class, 'update'])->name('workshops.testimonials.update');
         Route::delete('workshops/{workshop}/testimonials/{testimonial}', [\App\Http\Controllers\Admin\WorkshopTestimonialController::class, 'destroy'])->name('workshops.testimonials.destroy');
         Route::post('workshops/{workshop}/testimonials/{testimonial}/toggle-active', [\App\Http\Controllers\Admin\WorkshopTestimonialController::class, 'toggleActive'])->name('workshops.testimonials.toggle-active');
-        
+
         // Workshop Beneficiary Management
         Route::post('workshops/{workshop}/beneficiaries', [\App\Http\Controllers\Admin\WorkshopBeneficiaryController::class, 'store'])->name('workshops.beneficiaries.store');
         Route::put('workshops/{workshop}/beneficiaries/{beneficiary}', [\App\Http\Controllers\Admin\WorkshopBeneficiaryController::class, 'update'])->name('workshops.beneficiaries.update');
         Route::delete('workshops/{workshop}/beneficiaries/{beneficiary}', [\App\Http\Controllers\Admin\WorkshopBeneficiaryController::class, 'destroy'])->name('workshops.beneficiaries.destroy');
-        
+
         // Admin Stories Management
         Route::prefix('impact')->name('impact.')->group(function () {
             Route::resource('stories', \App\Http\Controllers\Admin\StoryController::class);

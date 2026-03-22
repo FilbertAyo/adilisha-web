@@ -30,6 +30,11 @@
                 </div>
             @endif
 
+            <div class="alert alert-light border mb-3">
+                <small class="text-muted d-block mb-1">Suggested pipeline</small>
+                <span class="small">Submitted → Reviewed → Shortlisted → Interview → <strong>Hired</strong> or <strong>Rejected</strong></span>
+            </div>
+
             <div class="card mb-3">
                 <div class="card-body">
                     <div class="row">
@@ -47,31 +52,52 @@
                         </div>
                     </div>
 
+                    @if($application->hired_at)
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <small class="text-muted d-block">Hired</small>
+                                <span class="badge bg-success">{{ $application->hired_at->format('M d, Y h:i A') }}</span>
+                            </div>
+                        </div>
+                    @endif
+
                     <hr>
 
                     <div class="row g-3 align-items-end">
                         <div class="col-md-8">
                             <form action="{{ route('admin.recruitment.applications.status', $application) }}" method="POST" class="row g-3 align-items-end">
-                        @csrf
-                        @method('PATCH')
-                        <div class="col-md-4">
-                            <label for="status" class="form-label small">Status</label>
-                            <select name="status" id="status" class="form-select @error('status') is-invalid @enderror">
-                                @foreach($statuses as $status)
-                                    <option value="{{ $status }}" {{ old('status', $application->status) === $status ? 'selected' : '' }}>
-                                        {{ ucfirst($status) }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('status')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="col-md-4">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="ti ti-device-floppy me-1"></i> Update Status
-                            </button>
-                        </div>
+                                @csrf
+                                @method('PATCH')
+                                <div class="col-md-5">
+                                    <label for="status" class="form-label small">Status</label>
+                                    <select name="status" id="status" class="form-select @error('status') is-invalid @enderror">
+                                        @foreach($statuses as $status)
+                                            <option value="{{ $status }}" {{ old('status', $application->status) === $status ? 'selected' : '' }}>
+                                                {{ $statusLabels[$status] ?? ucfirst($status) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('status')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-7">
+                                    <div id="hire-options" class="{{ old('status', $application->status) === 'hired' ? '' : 'd-none' }} mt-1">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="close_job_listing" id="close_job_listing" value="1"
+                                                   {{ old('close_job_listing') ? 'checked' : '' }}>
+                                            <label class="form-check-label small" for="close_job_listing">
+                                                Close job listing (mark position filled, deactivate listing)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="ti ti-device-floppy me-1"></i> Update Status
+                                    </button>
+                                </div>
                             </form>
                         </div>
 
@@ -89,9 +115,29 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card mb-3">
                 <div class="card-body">
-                    <h6 class="mb-3">Application Letter</h6>
+                    <h6 class="mb-3">Internal notes <span class="text-muted small fw-normal">(not visible to applicants)</span></h6>
+                    <form action="{{ route('admin.recruitment.applications.notes', $application) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <div class="mb-2">
+                            <textarea name="internal_notes" class="form-control @error('internal_notes') is-invalid @enderror" rows="4"
+                                      placeholder="Interview feedback, reference checks, salary discussion, etc.">{{ old('internal_notes', $application->internal_notes) }}</textarea>
+                            @error('internal_notes')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary btn-sm">
+                            <i class="ti ti-device-floppy me-1"></i> Save notes
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="mb-3">Application letter</h6>
                     <div style="white-space: pre-wrap;">{{ $application->cover_letter }}</div>
                 </div>
             </div>
@@ -113,5 +159,12 @@
             </div>
         </div>
     </div>
-</x-app-layout>
 
+    <script>
+        document.getElementById('status')?.addEventListener('change', function () {
+            var box = document.getElementById('hire-options');
+            if (!box) return;
+            box.classList.toggle('d-none', this.value !== 'hired');
+        });
+    </script>
+</x-app-layout>

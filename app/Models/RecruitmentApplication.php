@@ -15,7 +15,56 @@ class RecruitmentApplication extends Model
         'cover_letter',
         'cv_path',
         'status',
+        'hired_at',
+        'internal_notes',
     ];
+
+    /**
+     * Ordered pipeline for recruitment (admin + validation).
+     *
+     * @return list<string>
+     */
+    public static function pipelineStatuses(): array
+    {
+        return [
+            'submitted',
+            'reviewed',
+            'shortlisted',
+            'interview',
+            'hired',
+            'rejected',
+        ];
+    }
+
+    /**
+     * Human labels for select lists and display.
+     *
+     * @return array<string, string>
+     */
+    public static function statusLabels(): array
+    {
+        return [
+            'submitted' => 'Submitted',
+            'reviewed' => 'Reviewed',
+            'shortlisted' => 'Shortlisted',
+            'interview' => 'Interview',
+            'hired' => 'Hired',
+            'rejected' => 'Rejected',
+        ];
+    }
+
+    public static function statusBadgeClass(string $status): string
+    {
+        return match ($status) {
+            'submitted' => 'bg-secondary',
+            'reviewed' => 'bg-primary',
+            'shortlisted' => 'bg-info',
+            'interview' => 'bg-warning text-dark',
+            'hired' => 'bg-success',
+            'rejected' => 'bg-danger',
+            default => 'bg-secondary',
+        };
+    }
 
     protected static function boot()
     {
@@ -28,6 +77,13 @@ class RecruitmentApplication extends Model
         });
     }
 
+    protected function casts(): array
+    {
+        return [
+            'hired_at' => 'datetime',
+        ];
+    }
+
     public function job(): BelongsTo
     {
         return $this->belongsTo(RecruitmentJob::class, 'recruitment_job_id');
@@ -38,4 +94,3 @@ class RecruitmentApplication extends Model
         return Storage::url($this->cv_path);
     }
 }
-

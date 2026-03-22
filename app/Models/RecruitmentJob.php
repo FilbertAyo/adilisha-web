@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\RecruitmentApplication;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -17,11 +16,13 @@ class RecruitmentJob extends Model
         'description',
         'deadline',
         'is_active',
+        'position_filled_at',
     ];
 
     protected $casts = [
         'deadline' => 'date',
         'is_active' => 'boolean',
+        'position_filled_at' => 'datetime',
     ];
 
     protected static function boot()
@@ -54,5 +55,17 @@ class RecruitmentJob extends Model
     {
         return $query->where('is_active', true);
     }
-}
 
+    /**
+     * Jobs still open for applications on the public recruitment portal.
+     */
+    public function scopeAcceptingApplications($query)
+    {
+        return $query->whereNull('position_filled_at');
+    }
+
+    public function isAcceptingApplications(): bool
+    {
+        return $this->is_active && $this->position_filled_at === null;
+    }
+}
