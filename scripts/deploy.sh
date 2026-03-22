@@ -15,6 +15,9 @@ cd "$(dirname "$0")/.."
 echo "==> Deploy: pulling latest code..."
 git pull
 
+echo "==> Deploy: running database migrations..."
+"$PHP" artisan migrate --force
+
 echo "==> Deploy: clearing and rebuilding Laravel caches..."
 "$PHP" artisan config:clear
 "$PHP" artisan config:cache
