@@ -56,7 +56,7 @@ class RecruitmentApplicationController extends Controller
                 ->with('error', 'CV file not found in storage.');
         }
 
-        $path = storage_path('app/public/'.$application->cv_path);
+        $path = Storage::disk('public')->path($application->cv_path);
         $fileName = 'CV_'.$application->name.'_'.($application->job?->slug ?? 'job').'.pdf';
 
         return response()->download($path, $fileName);
