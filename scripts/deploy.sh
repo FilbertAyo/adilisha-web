@@ -8,12 +8,16 @@ set -e
 
 # PHP binary used by your host (ea-php82 = PHP 8.2; change if needed: ea-php81, ea-php80, etc.)
 PHP="/usr/local/bin/ea-php82"
+COMPOSER="${COMPOSER:-composer}"
 
 # Ensure we're in the project root (directory containing artisan)
 cd "$(dirname "$0")/.."
 
 echo "==> Deploy: pulling latest code..."
 git pull
+
+echo "==> Deploy: installing/updating PHP dependencies..."
+"$COMPOSER" install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
 echo "==> Deploy: clearing stale cache before migrations..."
 "$PHP" artisan optimize:clear
