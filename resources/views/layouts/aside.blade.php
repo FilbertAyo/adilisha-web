@@ -119,6 +119,12 @@
                 <span class="pc-mtext">Users</span>
               </a>
             </li>
+            <li class="pc-item">
+              <a href="https://www.adilisha.or.tz:2083/cpsess5215096473/frontend/jupiter/email_accounts/index.html#/list" class="pc-link" target="_blank" rel="noopener noreferrer">
+                <span class="pc-micon"><i class="ti ti-mail"></i></span>
+                <span class="pc-mtext">Emails config</span>
+              </a>
+            </li>
           </ul>
         </li>
 
