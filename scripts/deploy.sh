@@ -8,7 +8,16 @@ set -e
 
 # PHP binary used by your host (ea-php82 = PHP 8.2; change if needed: ea-php81, ea-php80, etc.)
 PHP="/usr/local/bin/ea-php82"
-COMPOSER="${COMPOSER:-composer}"
+
+# Force Composer to run with the same PHP binary used by Laravel CLI.
+if [ -x "/opt/cpanel/composer/bin/composer" ]; then
+  COMPOSER_BIN="/opt/cpanel/composer/bin/composer"
+elif command -v composer >/dev/null 2>&1; then
+  COMPOSER_BIN="$(command -v composer)"
+else
+  echo "Composer binary not found. Install Composer or set COMPOSER_BIN."
+  exit 1
+fi
 
 # Ensure we're in the project root (directory containing artisan)
 cd "$(dirname "$0")/.."
@@ -17,7 +26,7 @@ echo "==> Deploy: pulling latest code..."
 git pull
 
 echo "==> Deploy: installing/updating PHP dependencies..."
-"$COMPOSER" install --no-dev --prefer-dist --optimize-autoloader --no-interaction
+"$PHP" "$COMPOSER_BIN" install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 
 echo "==> Deploy: clearing stale cache before migrations..."
 "$PHP" artisan optimize:clear
