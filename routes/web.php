@@ -155,7 +155,7 @@ Route::get('/dashboard', function () {
     $recentRecruitmentApplications = \App\Models\RecruitmentApplication::query()
         ->with('job')
         ->orderByDesc('created_at')
-        ->limit(8)
+        ->limit(5)
         ->get();
 
     // Page views for the last 7 days (including today)
