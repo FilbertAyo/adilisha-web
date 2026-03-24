@@ -77,16 +77,20 @@
                             <thead>
                                 <tr>
                                     <th style="width: 6%;">ID</th>
-                                    <th style="width: 22%;">Job</th>
-                                    <th style="width: 18%;">Applicant</th>
-                                    <th style="width: 18%;">Email</th>
-                                    <th style="width: 12%;">Status</th>
-                                    <th style="width: 14%;">Submitted</th>
-                                    <th style="width: 10%;">Actions</th>
+                                    <th style="width: 20%;">Job</th>
+                                    <th style="width: 16%;">Applicant</th>
+                                    <th style="width: 16%;">Email</th>
+                                    <th style="width: 10%;">Status</th>
+                                    <th style="width: 11%;">Submitted</th>
+                                    <th style="width: 13%;">Last Review</th>
+                                    <th style="width: 8%;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($applications as $application)
+                                    @php
+                                        $lastReview = $latestReviewByApplication[$application->id] ?? null;
+                                    @endphp
                                     <tr>
                                         <td>{{ $application->id }}</td>
                                         <td>
@@ -100,6 +104,18 @@
                                             </span>
                                         </td>
                                         <td>{{ $application->created_at?->format('M d, Y') }}</td>
+                                        <td>
+                                            @if($lastReview)
+                                                <div class="small fw-semibold">
+                                                    {{ $lastReview->causer?->name ?? 'Unknown user' }}
+                                                </div>
+                                                <div class="small text-muted">
+                                                    {{ $lastReview->created_at?->diffForHumans() }}
+                                                </div>
+                                            @else
+                                                <span class="text-muted small">Not reviewed yet</span>
+                                            @endif
+                                        </td>
                                         <td>
                                             <div class="btn-group" role="group">
                                                 <a href="{{ route('admin.recruitment.applications.show', $application) }}" class="btn btn-sm btn-success" title="View">
@@ -121,7 +137,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center">No applications found</td>
+                                        <td colspan="8" class="text-center">No applications found</td>
                                     </tr>
                                 @endforelse
                             </tbody>

@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class RecruitmentJob extends Model
 {
+    use LogsActivity;
+
     protected $fillable = [
         'title',
         'slug',
@@ -67,5 +71,14 @@ class RecruitmentJob extends Model
     public function isAcceptingApplications(): bool
     {
         return $this->is_active && $this->position_filled_at === null;
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('admin')
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs();
     }
 }

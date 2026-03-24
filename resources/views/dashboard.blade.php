@@ -1,4 +1,27 @@
 <x-app-layout>
+    @if(($shortlistedApplications ?? collect())->isNotEmpty())
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+            @foreach($shortlistedApplications as $shortlistedApp)
+                <div class="toast hide shortlisted-toast mb-2" role="alert" aria-live="assertive" aria-atomic="true"
+                    data-bs-autohide="false">
+                    <div class="toast-header">
+                        <img src="{{ asset('front-end/images/logo/logo-dark.png') }}" class="img-fluid me-2"
+                            alt="Adilisha" style="width: 17px;">
+                        <strong class="me-auto">Application Shortlisted</strong>
+                        <small>{{ $shortlistedApp->updated_at?->diffForHumans() }}</small>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        <div class="fw-semibold">{{ $shortlistedApp->name }}</div>
+                        <div class="small text-muted mb-2">{{ $shortlistedApp->job?->title ?? 'Job' }}</div>
+                        <a href="{{ route('admin.recruitment.applications.show', $shortlistedApp) }}"
+                            class="btn btn-sm btn-light-primary">Open application</a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    @endif
+
     <div class="row">
         <div class="col-md-12 col-xl-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
@@ -215,7 +238,7 @@
             </div>
 
             <div class="row mb-4">
-                <div class="col-md-12">
+                <div class="col-md-12 col-xl-6">
                     <div class="card border-0 shadow-sm">
                         <div class="card-header bg-transparent border-0 pb-0">
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -270,6 +293,50 @@
                                         <p class="mb-2">No applications yet.</p>
                                         <a href="{{ route('admin.recruitment.jobs.index') }}"
                                             class="btn btn-sm btn-outline-primary">Manage job postings</a>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-xl-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-transparent border-0 pb-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0">Users activity</h6>
+                                <small class="text-muted">Online now and last login</small>
+                            </div>
+                            <a href="{{ route('admin.users.index') }}" class="btn btn-sm btn-link p-0">
+                                View users <i class="ti ti-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="card-body pt-3">
+                            <div class="list-group list-group-flush">
+                                @forelse($activeUsers ?? [] as $user)
+                                    <div class="list-group-item px-0 border-0 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="overflow-hidden">
+                                                <div class="fw-semibold text-truncate">{{ $user->name }}</div>
+                                                <div class="small text-muted text-truncate">{{ $user->email }}</div>
+                                            </div>
+                                            @if($user->is_online)
+                                                <span class="badge bg-success">Online</span>
+                                            @else
+                                                <span class="badge bg-secondary">Offline</span>
+                                            @endif
+                                        </div>
+                                        <div class="small text-muted mt-1">
+                                            Last login:
+                                            {{ $user->last_login_at ? $user->last_login_at->diffForHumans() : 'Never' }}
+                                            @if($user->last_seen_at)
+                                                <span class="ms-2">Seen: {{ $user->last_seen_at->diffForHumans() }}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @empty
+                                    <div class="text-center text-muted py-4">
+                                        <i class="ti ti-users fs-1 d-block mb-2 opacity-50"></i>
+                                        <p class="mb-0">No users to display.</p>
                                     </div>
                                 @endforelse
                             </div>
@@ -343,41 +410,46 @@
                 </div>
             </div>
 
-            <!-- Quick Actions -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-header bg-transparent border-0 pb-0">
-                            <h6 class="mb-0">Quick Actions</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-md-6 col-xl-3 mb-3">
-                                    <a href="{{ route('admin.blog.create') }}" class="btn btn-outline-info w-100 d-flex align-items-center justify-content-center">
-                                        <i class="ti ti-plus me-2"></i> Write Blog Post
-                                    </a>
-                                </div>
-                                <div class="col-md-6 col-xl-3 mb-3">
-                                    <a href="{{ route('admin.gallery.index') }}" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
-                                        <i class="ti ti-photo me-2"></i> Manage Gallery
-                                    </a>
-                                </div>
-                                <div class="col-md-6 col-xl-3 mb-3">
-                                    <a href="{{ route('admin.recruitment.applications.index') }}" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center">
-                                        <i class="ti ti-file-text me-2"></i> Applications
-                                    </a>
-                                </div>
-                                <div class="col-md-6 col-xl-3 mb-3">
-                                    <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center">
-                                        <i class="ti ti-briefcase me-2"></i> Job postings
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="dashboardShortcutsOffcanvas"
+        aria-labelledby="dashboardShortcutsOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="dashboardShortcutsOffcanvasLabel">Dashboard Shortcuts</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <p class="text-muted mb-3">Quick access to the actions you use most.</p>
+            <div class="d-grid gap-2">
+                <a href="{{ route('admin.blog.create') }}" class="btn btn-light-info text-start">
+                    <i class="ti ti-plus me-2"></i> Write Blog Post
+                </a>
+                <a href="{{ route('admin.gallery.index') }}" class="btn btn-light-success text-start">
+                    <i class="ti ti-photo me-2"></i> Manage Gallery
+                </a>
+                <a href="{{ route('admin.recruitment.applications.index') }}" class="btn btn-light-primary text-start">
+                    <i class="ti ti-file-text me-2"></i> Applications
+                </a>
+                <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-light-secondary text-start">
+                    <i class="ti ti-briefcase me-2"></i> Job Postings
+                </a>
+            </div>
+            <div class="text-end mt-3">
+                <button class="btn btn-light-danger btn-sm" data-bs-dismiss="offcanvas">Close</button>
+            </div>
+        </div>
+    </div>
+
+    @if(($shortlistedApplications ?? collect())->isNotEmpty())
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('.shortlisted-toast').forEach(function (el) {
+                    if (window.bootstrap && window.bootstrap.Toast) {
+                        new window.bootstrap.Toast(el).show();
+                    }
+                });
+            });
+        </script>
+    @endif
 </x-app-layout>

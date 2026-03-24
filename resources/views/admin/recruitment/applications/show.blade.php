@@ -142,6 +142,37 @@
                 </div>
             </div>
 
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="mb-3">Review history</h6>
+
+                    @forelse($reviewActivities as $activity)
+                        @php
+                            $changed = collect($activity->properties['attributes'] ?? [])
+                                ->only(['status', 'internal_notes', 'hired_at']);
+                        @endphp
+                        <div class="border rounded p-3 mb-2">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <strong>{{ $activity->causer?->name ?? 'Unknown user' }}</strong>
+                                    <span class="text-muted">updated this application</span>
+                                </div>
+                                <small class="text-muted">{{ $activity->created_at?->format('M d, Y h:i A') }}</small>
+                            </div>
+
+                            @if($changed->isNotEmpty())
+                                <div class="mt-2 small text-muted">
+                                    Changes:
+                                    {{ $changed->keys()->map(fn ($key) => str_replace('_', ' ', $key))->implode(', ') }}
+                                </div>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="text-muted mb-0">No review updates recorded yet.</p>
+                    @endforelse
+                </div>
+            </div>
+
             <div class="card mt-3">
                 <div class="card-body">
                     <h6 class="mb-3">CV (PDF)</h6>

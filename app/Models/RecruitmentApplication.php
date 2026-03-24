@@ -5,9 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class RecruitmentApplication extends Model
 {
+    use LogsActivity;
+
     protected $fillable = [
         'recruitment_job_id',
         'name',
@@ -92,5 +96,14 @@ class RecruitmentApplication extends Model
     public function getCvUrlAttribute(): string
     {
         return Storage::url($this->cv_path);
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->useLogName('admin')
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs();
     }
 }

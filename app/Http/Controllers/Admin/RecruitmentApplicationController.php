@@ -8,6 +8,7 @@ use App\Models\RecruitmentJob;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Spatie\Activitylog\Models\Activity;
 
 class RecruitmentApplicationController extends Controller
 {
@@ -35,8 +36,30 @@ class RecruitmentApplicationController extends Controller
         $jobs = RecruitmentJob::orderByDesc('created_at')->get(['id', 'title']);
         $statuses = RecruitmentApplication::pipelineStatuses();
         $statusLabels = RecruitmentApplication::statusLabels();
+        $latestReviewByApplication = [];
 
-        return view('admin.recruitment.applications.index', compact('applications', 'jobs', 'statuses', 'statusLabels'));
+        $applicationIds = $applications->getCollection()->pluck('id')->all();
+
+        if (! empty($applicationIds)) {
+            $latestActivities = Activity::query()
+                ->with('causer')
+                ->where('subject_type', RecruitmentApplication::class)
+                ->whereIn('subject_id', $applicationIds)
+                ->where('description', 'updated')
+                ->latest()
+                ->get()
+                ->unique('subject_id');
+
+            $latestReviewByApplication = $latestActivities->keyBy('subject_id');
+        }
+
+        return view('admin.recruitment.applications.index', compact(
+            'applications',
+            'jobs',
+            'statuses',
+            'statusLabels',
+            'latestReviewByApplication'
+        ));
     }
 
     public function show(RecruitmentApplication $application)
@@ -44,8 +67,21 @@ class RecruitmentApplicationController extends Controller
         $application->load('job');
         $statuses = RecruitmentApplication::pipelineStatuses();
         $statusLabels = RecruitmentApplication::statusLabels();
+        $reviewActivities = Activity::query()
+            ->with('causer')
+            ->where('subject_type', RecruitmentApplication::class)
+            ->where('subject_id', $application->id)
+            ->where('description', 'updated')
+            ->latest()
+            ->limit(20)
+            ->get();
 
-        return view('admin.recruitment.applications.show', compact('application', 'statuses', 'statusLabels'));
+        return view('admin.recruitment.applications.show', compact(
+            'application',
+            'statuses',
+            'statusLabels',
+            'reviewActivities'
+        ));
     }
 
     public function downloadCv(RecruitmentApplication $application)

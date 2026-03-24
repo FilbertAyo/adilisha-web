@@ -40,6 +40,14 @@
         <!-- [Mobile Media Block end] -->
         <div class="ms-auto">
             <ul class="list-unstyled">
+                @if(request()->routeIs('dashboard'))
+                    <li class="pc-h-item me-2">
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="offcanvas"
+                            data-bs-target="#dashboardShortcutsOffcanvas" aria-controls="dashboardShortcutsOffcanvas">
+                            <i class="ti ti-bolt me-1"></i> Shortcuts
+                        </button>
+                    </li>
+                @endif
                 <li class="dropdown pc-h-item">
                     <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown" href="#"
                         role="button" aria-haspopup="false" aria-expanded="false">

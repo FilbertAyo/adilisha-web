@@ -158,6 +158,13 @@ Route::get('/dashboard', function () {
         ->limit(5)
         ->get();
 
+    $shortlistedApplications = \App\Models\RecruitmentApplication::query()
+        ->with('job')
+        ->where('status', 'shortlisted')
+        ->orderByDesc('updated_at')
+        ->limit(3)
+        ->get();
+
     // Page views for the last 7 days (including today)
     $startDate = \Carbon\Carbon::now()->subDays(6)->startOfDay();
 
@@ -179,10 +186,43 @@ Route::get('/dashboard', function () {
         $viewsData[] = $viewsRaw[$dateKey] ?? 0;
     }
 
+    $sessionActivitySub = \Illuminate\Support\Facades\DB::table('sessions')
+        ->selectRaw('user_id, MAX(last_activity) as last_activity')
+        ->whereNotNull('user_id')
+        ->groupBy('user_id');
+
+    $activeUsers = \App\Models\User::query()
+        ->leftJoinSub($sessionActivitySub, 'session_activity', function ($join) {
+            $join->on('users.id', '=', 'session_activity.user_id');
+        })
+        ->select('users.id', 'users.name', 'users.email', 'users.last_login_at')
+        ->selectRaw('session_activity.last_activity as session_last_activity')
+        ->orderByDesc('session_last_activity')
+        ->orderByDesc('users.last_login_at')
+        ->limit(8)
+        ->get()
+        ->map(function ($user) {
+            $lastSeenAt = $user->session_last_activity
+                ? \Carbon\Carbon::createFromTimestamp((int) $user->session_last_activity)
+                : null;
+            $isOnline = $lastSeenAt && $lastSeenAt->greaterThanOrEqualTo(now()->subMinutes(5));
+
+            return (object) [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'is_online' => $isOnline,
+                'last_seen_at' => $lastSeenAt,
+                'last_login_at' => $user->last_login_at,
+            ];
+        });
+
     return view('dashboard', [
         'stats' => $stats,
         'recentBlogs' => $recentBlogs,
         'recentRecruitmentApplications' => $recentRecruitmentApplications,
+        'shortlistedApplications' => $shortlistedApplications,
+        'activeUsers' => $activeUsers,
         'viewsLabels' => $viewsLabels,
         'viewsData' => $viewsData,
     ]);
@@ -194,7 +234,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Admin Users Management
-    Route::prefix('admin')->name('admin.')->group(function () {
+    Route::prefix('admin')->name('admin.')->middleware(\App\Http\Middleware\TrackAdminActivity::class)->group(function () {
+        Route::get('activities', [\App\Http\Controllers\Admin\ActivityController::class, 'index'])->name('activities.index');
+
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->except(['create', 'edit', 'show']);
         Route::post('users/{user}/deactivate', [\App\Http\Controllers\Admin\UserController::class, 'deactivate'])->name('users.deactivate');
 
