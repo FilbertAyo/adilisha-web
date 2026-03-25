@@ -27,11 +27,11 @@
 
         @php
           $leadership = $teams
-            ->filter(fn($member) => in_array((int) $member->order_number, [1, 2], true))
-            ->sortBy('order_number')
+            ->filter(fn($member) => in_array((int) $member->order, [1, 2], true))
+            ->sortBy('order')
             ->values();
           $otherTeams = $teams
-            ->reject(fn($member) => in_array((int) $member->order_number, [1, 2], true))
+            ->reject(fn($member) => in_array((int) $member->order, [1, 2], true))
             ->values();
         @endphp
 
@@ -45,7 +45,7 @@
           @if($leadership->isNotEmpty())
             <div class="row justify-content-center">
               @foreach($leadership as $team)
-                <div class="col-lg-6 col-md-6 d-flex mb-4 ftco-animate">
+                <div class="col-lg-4 col-md-6 d-flex mb-4 ftco-animate">
                   <div class="staff w-100">
                     <div class="img mb-4" style="position: relative; overflow: hidden; aspect-ratio: 1/1; background-color: #f8f9fa;">
                       <img
