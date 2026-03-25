@@ -45,6 +45,8 @@
       <img src="{{ asset('front-end/images/NGOsource.png') }}"
            alt="NGOsource Equivalency Determination Certified Badge"
            class="img-fluid"
+           loading="lazy"
+           decoding="async"
            style="max-width: 180px; margin-top: 15px;">
     </a>
 

@@ -2,8 +2,8 @@
   <div class="container">
 
     <a class="navbar-brand" href="{{ route('home') }}">
-      <img src="{{ asset('front-end/images/logo/logo-light.png') }}" alt="Logo" class="logo logo-light">
-      <img src="{{ asset('front-end/images/logo/logo-dark.png') }}" alt="Logo" class="logo logo-dark">
+      <img src="{{ asset('front-end/images/logo/logo-light.png') }}" alt="Logo" class="logo logo-light" decoding="async" fetchpriority="high">
+      <img src="{{ asset('front-end/images/logo/logo-dark.png') }}" alt="Logo" class="logo logo-dark" decoding="async" fetchpriority="high">
     </a>
 
     <button class="navbar-toggler" type="button" data-toggle="collapse"
