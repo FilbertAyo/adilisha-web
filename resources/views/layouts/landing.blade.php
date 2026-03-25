@@ -19,6 +19,12 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('front-end/images/logo/favicon.svg') }}">
     <link rel="apple-touch-icon" href="{{ asset('front-end/images/logo/favicon.svg') }}">
 
+    @php
+        $routeName = request()->route()?->getName();
+        $usesMagnificPopup = in_array($routeName, ['home', 'resources.gallery'], true);
+        $usesAnimateNumber = $routeName === 'home';
+    @endphp
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,16 +32,10 @@
     <link rel="stylesheet" href="{{ asset('front-end/css/open-iconic-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('front-end/css/animate.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('front-end/css/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('front-end/css/owl.theme.default.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('front-end/css/magnific-popup.css') }}">
-
-    <link rel="stylesheet" href="{{ asset('front-end/css/aos.css') }}">
-
     <link rel="stylesheet" href="{{ asset('front-end/css/ionicons.min.css') }}">
-
-    <link rel="stylesheet" href="{{ asset('front-end/css/bootstrap-datepicker.css') }}">
-    <link rel="stylesheet" href="{{ asset('front-end/css/jquery.timepicker.css') }}">
+    @if ($usesMagnificPopup)
+        <link rel="stylesheet" href="{{ asset('front-end/css/magnific-popup.css') }}">
+    @endif
 
     <link rel="stylesheet" href="{{ asset('front-end/css/flaticon.css') }}">
     <link rel="stylesheet" href="{{ asset('front-end/css/icomoon.css') }}">
@@ -109,12 +109,12 @@
     <script defer src="{{ asset('front-end/js/jquery.easing.1.3.js') }}"></script>
     <script defer src="{{ asset('front-end/js/jquery.waypoints.min.js') }}"></script>
     <script defer src="{{ asset('front-end/js/jquery.stellar.min.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/owl.carousel.min.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/jquery.magnific-popup.min.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/aos.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/jquery.animateNumber.min.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/bootstrap-datepicker.js') }}"></script>
-    <script defer src="{{ asset('front-end/js/jquery.timepicker.min.js') }}"></script>
+    @if ($usesMagnificPopup)
+        <script defer src="{{ asset('front-end/js/jquery.magnific-popup.min.js') }}"></script>
+    @endif
+    @if ($usesAnimateNumber)
+        <script defer src="{{ asset('front-end/js/jquery.animateNumber.min.js') }}"></script>
+    @endif
     <script defer src="{{ asset('front-end/js/scrollax.min.js') }}"></script>
     <script defer src="{{ asset('front-end/js/main.js') }}"></script>
 

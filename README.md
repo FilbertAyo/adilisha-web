@@ -1,5 +1,0 @@
-STEM Labs and Virtual STEM Learning
-STEM Labs provide the infrastructure necessary for advanced, practical STEM education. Adilisha implements a three-tier model consisting of Physical STEM Labs, Mobile STEM Labs, and Virtual STEM Labs to ensure equitable access across diverse geographic and socioeconomic contexts. Physical STEM Labs offer fully equipped environments within schools to support hands-on learning in electronics, robotics, 
-coding, engineering, and applied sciences. Mobile STEM Labs extend these opportunities to rural and underserved schools through portable equipment and facilitated learning sessions. Virtual STEM Labs leverage digital platforms, simulations, and online content to enable continuous, scalable, and cost-effective learning beyond physical limitations, ensuring national reach and flexibility
-
-so i expect to say about Physical STEM Labs , Mobile and Virtual ...so just descriptive not long text

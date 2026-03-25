@@ -1,20 +1,24 @@
- AOS.init({
- 	duration: 800,
- 	easing: 'slide'
- });
+if (window.AOS) {
+	AOS.init({
+		duration: 800,
+		easing: 'slide'
+	});
+}
 
 (function($) {
 
 	"use strict";
 
-	$(window).stellar({
-    responsive: false,
-    parallaxBackgrounds: true,
-    parallaxElements: true,
-    horizontalScrolling: false,
-    hideDistantElements: false,
-    scrollProperty: 'scroll'
-  });
+	if ($.fn.stellar) {
+		$(window).stellar({
+	    responsive: false,
+	    parallaxBackgrounds: true,
+	    parallaxElements: true,
+	    horizontalScrolling: false,
+	    hideDistantElements: false,
+	    scrollProperty: 'scroll'
+	  });
+	}
 
 
 	var fullHeight = function() {
@@ -37,34 +41,38 @@
 	};
 	loader();
 
-	// Scrollax
-   $.Scrollax();
+  // Scrollax
+	if ($.Scrollax) {
+		$.Scrollax();
+	}
 
 	var carousel = function() {
-		$('.carousel-cause').owlCarousel({
-			autoplay: true,
-			center: true,
-			loop: true,
-			items:1,
-			margin: 30,
-			stagePadding:0,
-			nav: true,
-			navText: ['<span class="ion-ios-arrow-back">', '<span class="ion-ios-arrow-forward">'],
-			responsive:{
-				0:{
-					items: 1,
-					stagePadding: 0
-				},
-				600:{
-					items: 2,
-					stagePadding: 50
-				},
-				1000:{
-					items: 3,
-					stagePadding: 100
+		if ($.fn.owlCarousel && $('.carousel-cause').length) {
+			$('.carousel-cause').owlCarousel({
+				autoplay: true,
+				center: true,
+				loop: true,
+				items:1,
+				margin: 30,
+				stagePadding:0,
+				nav: true,
+				navText: ['<span class="ion-ios-arrow-back">', '<span class="ion-ios-arrow-forward">'],
+				responsive:{
+					0:{
+						items: 1,
+						stagePadding: 0
+					},
+					600:{
+						items: 2,
+						stagePadding: 50
+					},
+					1000:{
+						items: 3,
+						stagePadding: 100
+					}
 				}
-			}
-		});
+			});
+		}
 
 	};
 	carousel();
@@ -157,6 +165,10 @@
 	
 	var counter = function() {
 		
+		if (!$.fn.waypoint || !$.fn.animateNumber || !$('#section-counter').length) {
+			return;
+		}
+
 		$('#section-counter').waypoint( function( direction ) {
 
 			if( direction === 'down' && !$(this.element).hasClass('ftco-animated') ) {
@@ -182,6 +194,10 @@
 	counter();
 
 	var contentWayPoint = function() {
+		if (!$.fn.waypoint) {
+			return;
+		}
+
 		var i = 0;
 		$('.ftco-animate').waypoint( function( direction ) {
 
@@ -244,7 +260,8 @@
 
 
 	// magnific popup
-	$('.image-popup').magnificPopup({
+	if ($.fn.magnificPopup && $('.image-popup').length) {
+		$('.image-popup').magnificPopup({
     type: 'image',
     closeOnContentClick: true,
     closeBtnInside: false,
@@ -262,9 +279,11 @@
       enabled: true,
       duration: 300 // don't foget to change the duration also in CSS
     }
-  });
+	  });
+	}
 
-  $('.popup-youtube, .popup-vimeo, .popup-gmaps').magnificPopup({
+  if ($.fn.magnificPopup && $('.popup-youtube, .popup-vimeo, .popup-gmaps').length) {
+  	$('.popup-youtube, .popup-vimeo, .popup-gmaps').magnificPopup({
     disableOn: 700,
     type: 'iframe',
     mainClass: 'mfp-fade',
@@ -272,15 +291,20 @@
     preloader: false,
 
     fixedContentPos: false
-  });
+	  });
+	}
 
 
-  $('#appointment_date').datepicker({
-	  'format': 'm/d/yyyy',
-	  'autoclose': true
-	});
+  if ($.fn.datepicker && $('#appointment_date').length) {
+	  $('#appointment_date').datepicker({
+		  'format': 'm/d/yyyy',
+		  'autoclose': true
+		});
+	}
 
-	$('#appointment_time').timepicker();
+	if ($.fn.timepicker && $('#appointment_time').length) {
+		$('#appointment_time').timepicker();
+	}
 
 
 
