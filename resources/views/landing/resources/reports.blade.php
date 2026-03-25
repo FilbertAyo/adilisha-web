@@ -7,10 +7,10 @@
         <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
           <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
             <span class="mr-2"><a href="{{ route('home') }}">Home</a></span>
-            <span class="mr-2"><a href="#">Resources</a></span>
-            <span>Publications</span>
+            <span class="mr-2"><a href="#">Join us</a></span>
+            
           </p>
-          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Reports & Documents</h1>
+          <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Publications</h1>
         </div>
       </div>
     </div>
@@ -115,22 +115,5 @@
 
 
  
-  <section class="ftco-section bg-light">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-md-8 text-center ftco-animate">
-          <h3 class="mb-4">Need More Information?</h3>
-          <p>
-            Looking for specific data, reports, or research findings? We're happy to 
-            share additional documentation with partners, researchers, and stakeholders.
-          </p>
-          <a href="{{ route('contact') }}" class="btn btn-primary px-4 py-3 mt-3">
-            Request Documents
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </x-landing-layout>
 

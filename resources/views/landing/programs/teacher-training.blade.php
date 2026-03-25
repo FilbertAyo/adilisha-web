@@ -1,21 +1,18 @@
 <x-landing-layout>
 
-  <!-- Hero Section -->
+
   <div class="hero-wrap2" style="background-image: url('{{ asset('front-end/images/hero_bg.jpg') }}');" data-stellar-background-ratio="0.5">
-    <div class="overlay"></div>
-    <div class="container">
-      <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
-        <div class="col-md-10 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
-          <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
-            <span class="mr-2"><a href="{{ route('home') }}">Home</a></span>
-            <span class="mr-2"><a href="#">Programs</a></span>
-            <span>Teacher & School Leadership</span>
-          </p>
-          <h1 class="mb-4 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }" style="font-size: 4.5rem; font-weight: 700; letter-spacing: -0.02em;">Teacher and School Leadership Capacity Building</h1>
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
+          <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
+             <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>What We Do</span> </p>
+            <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Teacher Training</h1>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+
 
   <!-- Overview Section -->
   <section class="ftco-section py-5" style="padding-top: 100px !important; padding-bottom: 100px !important;">

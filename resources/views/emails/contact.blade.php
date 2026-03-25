@@ -17,7 +17,7 @@
         
         <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
             <strong>Message:</strong>
-            <div style="margin-top: 10px; padding: 15px; background-color: #f8f9fa; border-radius: 3px; white-space: pre-wrap;">{{ $message }}</div>
+            <div style="margin-top: 10px; padding: 15px; background-color: #f8f9fa; border-radius: 3px; white-space: pre-wrap;">{{ $body }}</div>
         </div>
     </div>
 

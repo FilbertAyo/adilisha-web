@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\Landing\ContactController;
+use App\Http\Controllers\Landing\PartnershipController;
+use App\Mail\ContactMail;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
 // SEO Routes
@@ -32,6 +35,27 @@ Route::get('/', function () {
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+// Temporary SMTP/mail pipeline check.
+// Only enabled for local/testing to avoid accidental email spam.
+Route::get('/test', function () {
+    abort_unless(app()->environment(['local', 'testing']), 404);
+
+    try {
+        $data = [
+            'name' => 'Test User',
+            'email' => 'filbertayo09@gmail.com',
+            'subject' => 'Test email',
+            'message' => 'This is a test email sent via GET /test.',
+        ];
+
+        Mail::to('filbertayo09@gmail.com')->send(new ContactMail($data));
+
+        return response('Test email sent to filbertayo09@gmail.com', 200);
+    } catch (\Throwable $e) {
+        return response('Mail error: '.$e->getMessage(), 500);
+    }
+})->name('test.email');
 
 Route::get('/about-us', function () {
     return view('landing.about.about-us');
@@ -63,9 +87,8 @@ Route::get('/blog/{slug}', [\App\Http\Controllers\Landing\BlogController::class,
 Route::get('/events', [\App\Http\Controllers\Landing\WorkshopController::class, 'index'])->name('events');
 Route::get('/events/{slug}', [\App\Http\Controllers\Landing\WorkshopController::class, 'show'])->name('events.show');
 
-Route::get('/partnership', function () {
-    return view('landing.partnership.index');
-})->name('partnership');
+Route::get('/partnership', [PartnershipController::class, 'index'])->name('partnership');
+Route::post('/partnership', [PartnershipController::class, 'store'])->name('partnership.store');
 
 Route::get('/donations', function () {
     return view('landing.donations.index');
@@ -100,22 +123,22 @@ Route::prefix('resources')->group(function () {
 Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
 Route::get('/reports/{report}/download', [\App\Http\Controllers\ReportController::class, 'download'])->name('reports.download');
 
-Route::prefix('programs')->group(function () {
+Route::prefix('what-we-do')->group(function () {
     Route::get('/stem-labs', function () {
         return view('landing.programs.stem-labs');
-    })->name('programs.stem-labs');
+    })->name('what-we-do.stem-labs');
 
     Route::get('/stem-clubs', function () {
         return view('landing.programs.stem-clubs');
-    })->name('programs.stem-clubs');
+    })->name('what-we-do.stem-clubs');
 
-    Route::get('/mentorship', function () {
-        return view('landing.programs.mentorship');
-    })->name('programs.mentorship');
+    Route::get('/stem-podcast', function () {
+        return view('landing.programs.stem-podcast');
+    })->name('what-we-do.stem-podcast');
 
-    Route::get('/teacher-capacity', function () {
-        return view('landing.programs.teacher-capacity');
-    })->name('programs.teacher-capacity');
+    Route::get('/teacher-training', function () {
+        return view('landing.programs.teacher-training');
+    })->name('what-we-do.teacher-training');
 });
 
 Route::prefix('impact')->group(function () {
@@ -144,6 +167,9 @@ Route::get('/dashboard', function () {
         'recruitment_applications_total' => \App\Models\RecruitmentApplication::count(),
         'recruitment_pending' => \App\Models\RecruitmentApplication::query()->where('status', 'submitted')->count(),
         'recruitment_hired' => \App\Models\RecruitmentApplication::query()->where('status', 'hired')->count(),
+        'partnership_proposals_total' => \App\Models\PartnershipProposal::count(),
+        'partnership_proposals_pending' => \App\Models\PartnershipProposal::query()->where('status', 'submitted')->count(),
+        'partnership_proposals_approved' => \App\Models\PartnershipProposal::query()->where('status', 'approved')->count(),
     ];
 
     // Recent items
@@ -163,6 +189,11 @@ Route::get('/dashboard', function () {
         ->where('status', 'shortlisted')
         ->orderByDesc('updated_at')
         ->limit(3)
+        ->get();
+
+    $recentPartnershipProposals = \App\Models\PartnershipProposal::query()
+        ->orderByDesc('created_at')
+        ->limit(5)
         ->get();
 
     // Page views for the last 7 days (including today)
@@ -222,6 +253,7 @@ Route::get('/dashboard', function () {
         'recentBlogs' => $recentBlogs,
         'recentRecruitmentApplications' => $recentRecruitmentApplications,
         'shortlistedApplications' => $shortlistedApplications,
+        'recentPartnershipProposals' => $recentPartnershipProposals,
         'activeUsers' => $activeUsers,
         'viewsLabels' => $viewsLabels,
         'viewsData' => $viewsData,
@@ -272,6 +304,23 @@ Route::middleware('auth')->group(function () {
                 ->name('applications.notes');
             Route::delete('applications/{application}', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'destroy'])
                 ->name('applications.destroy');
+        });
+
+        Route::prefix('partnership-proposals')->name('partnership-proposals.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'index'])
+                ->name('index');
+            Route::get('{proposal}', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'show'])
+                ->name('show');
+            Route::get('{proposal}/download-document', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'downloadDocument'])
+                ->name('download-document');
+            Route::get('{proposal}/view-document', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'viewDocument'])
+                ->name('view-document');
+            Route::patch('{proposal}/status', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'updateStatus'])
+                ->name('status');
+            Route::patch('{proposal}/notes', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'updateNotes'])
+                ->name('notes');
+            Route::delete('{proposal}', [\App\Http\Controllers\Admin\PartnershipProposalController::class, 'destroy'])
+                ->name('destroy');
         });
 
         // Admin Feedback Management

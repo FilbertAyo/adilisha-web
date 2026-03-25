@@ -97,6 +97,13 @@
               </ul>
             </li>
 
+        <li class="pc-item">
+          <a href="{{ route('admin.partnership-proposals.index') }}" class="pc-link">
+            <span class="pc-micon"><i class="ti ti-handshake"></i></span>
+            <span class="pc-mtext">Partnerships</span>
+          </a>
+        </li>
+
         <!-- Impact -->
         <li class="pc-item">
           <a href="{{ route('admin.impact.stories.index') }}" class="pc-link">

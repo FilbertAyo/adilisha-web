@@ -237,6 +237,77 @@
                 </div>
             </div>
 
+            @if(($stats['partnership_proposals_pending'] ?? 0) > 0)
+                <div class="mb-3">
+                    <div class="alert alert-warning alert-dismissible fade show d-flex align-items-center" role="alert">
+                        <i class="ti ti-bell fs-4 me-3 flex-shrink-0"></i>
+                        <div class="flex-grow-1">
+                            <strong>Partnerships</strong> —
+                            {{ $stats['partnership_proposals_pending'] }} new
+                            {{ Str::plural('proposal', $stats['partnership_proposals_pending']) }} waiting for review.
+                            <a href="{{ route('admin.partnership-proposals.index', ['status' => 'submitted']) }}"
+                               class="alert-link fw-semibold">Open queue</a>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+
+            <div class="row mb-4">
+                <div class="col-md-6 col-xl-4">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Partnership proposals</p>
+                                    <h4 class="mb-0">{{ $stats['partnership_proposals_total'] ?? 0 }}</h4>
+                                    <small class="text-muted">All submissions</small>
+                                </div>
+                                <div class="avatar-lg bg-light-primary rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-handshake text-primary" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Pending review</p>
+                                    <h4 class="mb-0">{{ $stats['partnership_proposals_pending'] ?? 0 }}</h4>
+                                    <small class="text-warning">
+                                        <i class="ti ti-clock"></i> Submitted
+                                    </small>
+                                </div>
+                                <div class="avatar-lg bg-light-warning rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-hourglass text-warning" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <p class="text-muted mb-1 small">Approved partnerships</p>
+                                    <h4 class="mb-0">{{ $stats['partnership_proposals_approved'] ?? 0 }}</h4>
+                                    <small class="text-success">
+                                        <i class="ti ti-circle-check"></i> Progressing
+                                    </small>
+                                </div>
+                                <div class="avatar-lg bg-light-success rounded-circle d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-rosette-discount-check text-success" style="font-size: 26px;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="row mb-4">
                 <div class="col-md-12 col-xl-6">
                     <div class="card border-0 shadow-sm">
@@ -343,6 +414,57 @@
                         </div>
                     </div>
                 </div>
+                <div class="col-md-12 col-xl-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-transparent border-0 pb-0">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <h6 class="mb-0">Partnership proposals</h6>
+                                    <small class="text-muted">Latest submissions from potential partners</small>
+                                </div>
+                                <a href="{{ route('admin.partnership-proposals.index') }}" class="btn btn-sm btn-primary">
+                                    <i class="ti ti-list me-1"></i> All proposals
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body pt-3">
+                            <div class="list-group list-group-flush">
+                                @forelse($recentPartnershipProposals ?? [] as $proposal)
+                                    <a href="{{ route('admin.partnership-proposals.show', $proposal) }}"
+                                       class="list-group-item list-group-item-action px-0 border-0 border-bottom">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-shrink-0">
+                                                <div class="avtar avtar-s rounded-circle text-warning bg-light-warning d-flex align-items-center justify-content-center"
+                                                     style="width: 40px; height: 40px;">
+                                                    <i class="ti ti-handshake"></i>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3 overflow-hidden">
+                                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                                    <h6 class="mb-1 text-truncate">{{ $proposal->full_name }}</h6>
+                                                    <span class="text-muted small text-nowrap flex-shrink-0">
+                                                        {{ $proposal->created_at?->diffForHumans() }}
+                                                    </span>
+                                                </div>
+                                                <p class="mb-1 small text-muted text-truncate">
+                                                    {{ $proposal->organization_name }}
+                                                </p>
+                                                <span class="badge {{ \App\Models\PartnershipProposal::statusBadgeClass($proposal->status) }}">
+                                                    {{ \App\Models\PartnershipProposal::statusLabels()[$proposal->status] ?? ucfirst($proposal->status) }}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <div class="text-center text-muted py-4">
+                                        <i class="ti ti-inbox fs-1 d-block mb-2 opacity-50"></i>
+                                        <p class="mb-0">No partnership proposals yet.</p>
+                                    </div>
+                                @endforelse
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Recent Activity Section -->
@@ -433,6 +555,9 @@
                 </a>
                 <a href="{{ route('admin.recruitment.jobs.index') }}" class="btn btn-light-secondary text-start">
                     <i class="ti ti-briefcase me-2"></i> Job Postings
+                </a>
+                <a href="{{ route('admin.partnership-proposals.index') }}" class="btn btn-light-warning text-start">
+                    <i class="ti ti-handshake me-2"></i> Partnership Proposals
                 </a>
             </div>
             <div class="text-end mt-3">

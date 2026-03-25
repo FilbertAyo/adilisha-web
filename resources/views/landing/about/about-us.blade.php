@@ -7,7 +7,7 @@
       <div class="container">
         <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
           <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
-             <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>About</span></p>
+             <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>Who We Are</span> </p>
             <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">About Us</h1>
           </div>
         </div>
@@ -16,17 +16,17 @@
 
    <section class="ftco-section">
   <div class="container">
-    <div class="row mb-5 pb-3">
+    <div class="row pb-3">
       <div class="col-md-12 heading-section ftco-animate">
-        <h2 class="text-primary">Who We Are</h2>
+        <h2 class="text-secondary">Who We Are</h2>
       </div>
     </div>
     <div class="row d-flex align-items-center">
 
-    <div class="col-md-6 pl-md-5 ftco-animate">
+    <div class="col-md-6 ftco-animate mb-3">
         <p style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
           Adilisha Child and Youth Development Organization is a Tanzania-based NGO
-          dedicated to empowering children and youth—especially girls—through
+          dedicated to empowering children and youth especially girls through
           inclusive STEM education and leadership development.
         </p>
 
@@ -47,9 +47,7 @@
         </div>
       </div>
 
-      <!-- Intro Content -->
-    
-
+     
     </div>
   </div>
 </section>

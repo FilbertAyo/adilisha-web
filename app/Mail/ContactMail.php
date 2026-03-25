@@ -44,7 +44,9 @@ class ContactMail extends Mailable
                 'name' => $this->data['name'],
                 'email' => $this->data['email'],
                 'subject' => $this->data['subject'] ?? 'No Subject',
-                'message' => $this->data['message'],
+                // Avoid using `$message` in mail views; Laravel reserves that variable
+                // for the underlying `Illuminate\Mail\Message` instance.
+                'body' => $this->data['message'],
             ],
         );
     }

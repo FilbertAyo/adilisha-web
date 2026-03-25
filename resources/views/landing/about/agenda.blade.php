@@ -1,11 +1,11 @@
 <x-landing-layout>
 
-    <div class="hero-wrap2" style="background-image: url('{{ asset('front-end/images/hero_bg.jpg') }}');" data-stellar-background-ratio="0.5">
+    <div class="hero-wrap2" style="background-image: url({{ asset('front-end/images/hero_bg.jpg') }});" data-stellar-background-ratio="0.5">
         <div class="overlay"></div>
         <div class="container">
             <div class="row no-gutters slider-text align-items-center justify-content-center" data-scrollax-parent="true">
                 <div class="col-md-7 ftco-animate text-center" data-scrollax=" properties: { translateY: '70%' }">
-                    <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>About</span></p>
+                    <p class="breadcrumbs" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }"><span class="mr-2"><a href="{{ route('home') }}">Home</a></span> <span>Who We Are</span> </p>
                     <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Adilisha Agenda 2049</h1>
                </div>
             </div>
@@ -24,16 +24,16 @@
                 <!-- Image -->
                 <div class="col-md-6 ftco-animate">
                     <div class="img img-about align-self-stretch rounded"
-                        style="background-image: url('{{ asset('front-end/images/agenda3.jpg') }}'); width: 100%; height: 100%; min-height: 420px;">
+                        style="background-image: url({{ asset('front-end/images/agenda3.jpg') }}); width: 100%; height: 100%; min-height: 420px;">
                     </div>
                 </div>
 
                 <!-- Vision and Goal Content -->
                 <div class="col-md-6 pl-md-5 ftco-animate">
-                    <h1 class="mb-3 text-dark" >Vision and Goal</h3>
+                    <h1 class="mb-3 text-dark" >Vision and Goal</h1>
                     <p class="lead text-justify">
                         Empowering young Tanzanians especially girls—by expanding STEM access. By 2049, our goal is STEM clubs and labs in all 3,904 government secondary schools, shaping the future workforce and tackling poverty, gender inequality, and tech advancement.
-
+                    </p>
                     
                     <p class="font-weight-bold text-primary text-justify"  style="font-size: 1.4rem; font-weight: 300; line-height: 1.6;">
                         Equip all government secondary schools with fully functioning STEM clubs by 2030 and STEM labs by 2049.
@@ -60,7 +60,7 @@
                 <!-- Image -->
                 <div class="col-md-4 ftco-animate">
                     <div class="img img-about align-self-stretch rounded"
-                        style="background-image: url('{{ asset('front-end/images/agenda-stats.png') }}'); width: 100%; height: 100%; min-height: 420px;">
+                        style="background-image: url({{ asset('front-end/images/agenda-stats.png') }}); width: 100%; height: 100%; min-height: 420px;">
                     </div>
                 </div>
             </div>
