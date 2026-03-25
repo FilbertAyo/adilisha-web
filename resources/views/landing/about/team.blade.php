@@ -25,50 +25,109 @@
       <div class="container">
      
 
-        <div class="row">
-          @forelse($teams as $team)
-            <div class="col-lg-4 col-md-6 d-flex mb-4 ftco-animate">
-              <div class="staff w-100">
-                <div class="img mb-4" style="position: relative; overflow: hidden; aspect-ratio: 1/1; background-color: #f8f9fa;">
-                  <img 
-                    src="{{ $team->profile_image ? asset('storage/' . $team->profile_image) : asset('front-end/images/person_1.jpg') }}" 
-                    alt="{{ $team->name }}"
-                    loading="lazy"
-                    data-fallback="{{ asset('front-end/images/person_1.jpg') }}"
-                    class="team-profile-img"
-                    style="width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0;"
-                  >
-                </div>
-                <div class="info text-center">
-                  <h3><a href="#">{{ $team->name }}</a></h3>
-                  <span class="position">{{ $team->position }}</span>
-                  @if($team->description)
-                    <div class="text mt-3">
-                      <p>{{ $team->description }}</p>
-                    </div>
-                  @endif
-                  @if($team->instagram || $team->linkedin || $team->email)
-                    <div class="mt-3">
-                      @if($team->email)
-                        <a href="mailto:{{ $team->email }}" class="mx-2" title="Email"><span class="icon-envelope"></span></a>
-                      @endif
-                      @if($team->instagram)
-                        <a href="{{ str_starts_with($team->instagram, 'http') ? $team->instagram : 'https://instagram.com/' . ltrim($team->instagram, '@') }}" target="_blank" class="mx-2" title="Instagram"><span class="icon-instagram"></span></a>
-                      @endif
-                      @if($team->linkedin)
-                        <a href="{{ str_starts_with($team->linkedin, 'http') ? $team->linkedin : 'https://linkedin.com/in/' . $team->linkedin }}" target="_blank" class="mx-2" title="LinkedIn"><span class="icon-linkedin"></span></a>
-                      @endif
-                    </div>
-                  @endif
-                </div>
-              </div>
-            </div>
-          @empty
+        @php
+          $leadership = $teams
+            ->filter(fn($member) => in_array((int) $member->order_number, [1, 2], true))
+            ->sortBy('order_number')
+            ->values();
+          $otherTeams = $teams
+            ->reject(fn($member) => in_array((int) $member->order_number, [1, 2], true))
+            ->values();
+        @endphp
+
+        @if($teams->isEmpty())
+          <div class="row">
             <div class="col-12 text-center">
               <p class="text-muted">No team members available at the moment.</p>
             </div>
-          @endforelse
-        </div>
+          </div>
+        @else
+          @if($leadership->isNotEmpty())
+            <div class="row justify-content-center">
+              @foreach($leadership as $team)
+                <div class="col-lg-6 col-md-6 d-flex mb-4 ftco-animate">
+                  <div class="staff w-100">
+                    <div class="img mb-4" style="position: relative; overflow: hidden; aspect-ratio: 1/1; background-color: #f8f9fa;">
+                      <img
+                        src="{{ $team->profile_image ? asset('storage/' . $team->profile_image) : asset('front-end/images/person_1.jpg') }}"
+                        alt="{{ $team->name }}"
+                        loading="lazy"
+                        data-fallback="{{ asset('front-end/images/person_1.jpg') }}"
+                        class="team-profile-img"
+                        style="width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0;"
+                      >
+                    </div>
+                    <div class="info text-center">
+                      <h3><a href="#">{{ $team->name }}</a></h3>
+                      <span class="position">{{ $team->position }}</span>
+                      @if($team->description)
+                        <div class="text mt-3">
+                          <p>{{ $team->description }}</p>
+                        </div>
+                      @endif
+                      @if($team->instagram || $team->linkedin || $team->email)
+                        <div class="mt-3">
+                          @if($team->email)
+                            <a href="mailto:{{ $team->email }}" class="mx-2" title="Email"><span class="icon-envelope"></span></a>
+                          @endif
+                          @if($team->instagram)
+                            <a href="{{ str_starts_with($team->instagram, 'http') ? $team->instagram : 'https://instagram.com/' . ltrim($team->instagram, '@') }}" target="_blank" class="mx-2" title="Instagram"><span class="icon-instagram"></span></a>
+                          @endif
+                          @if($team->linkedin)
+                            <a href="{{ str_starts_with($team->linkedin, 'http') ? $team->linkedin : 'https://linkedin.com/in/' . $team->linkedin }}" target="_blank" class="mx-2" title="LinkedIn"><span class="icon-linkedin"></span></a>
+                          @endif
+                        </div>
+                      @endif
+                    </div>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+          @endif
+
+          @if($otherTeams->isNotEmpty())
+            <div class="row">
+              @foreach($otherTeams as $team)
+                <div class="col-lg-4 col-md-6 d-flex mb-4 ftco-animate">
+                  <div class="staff w-100">
+                    <div class="img mb-4" style="position: relative; overflow: hidden; aspect-ratio: 1/1; background-color: #f8f9fa;">
+                      <img
+                        src="{{ $team->profile_image ? asset('storage/' . $team->profile_image) : asset('front-end/images/person_1.jpg') }}"
+                        alt="{{ $team->name }}"
+                        loading="lazy"
+                        data-fallback="{{ asset('front-end/images/person_1.jpg') }}"
+                        class="team-profile-img"
+                        style="width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0;"
+                      >
+                    </div>
+                    <div class="info text-center">
+                      <h3><a href="#">{{ $team->name }}</a></h3>
+                      <span class="position">{{ $team->position }}</span>
+                      @if($team->description)
+                        <div class="text mt-3">
+                          <p>{{ $team->description }}</p>
+                        </div>
+                      @endif
+                      @if($team->instagram || $team->linkedin || $team->email)
+                        <div class="mt-3">
+                          @if($team->email)
+                            <a href="mailto:{{ $team->email }}" class="mx-2" title="Email"><span class="icon-envelope"></span></a>
+                          @endif
+                          @if($team->instagram)
+                            <a href="{{ str_starts_with($team->instagram, 'http') ? $team->instagram : 'https://instagram.com/' . ltrim($team->instagram, '@') }}" target="_blank" class="mx-2" title="Instagram"><span class="icon-instagram"></span></a>
+                          @endif
+                          @if($team->linkedin)
+                            <a href="{{ str_starts_with($team->linkedin, 'http') ? $team->linkedin : 'https://linkedin.com/in/' . $team->linkedin }}" target="_blank" class="mx-2" title="LinkedIn"><span class="icon-linkedin"></span></a>
+                          @endif
+                        </div>
+                      @endif
+                    </div>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+          @endif
+        @endif
       </div>
     </section>
 		
