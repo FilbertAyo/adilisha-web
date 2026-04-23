@@ -16,6 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\OptimizeMiddleware::class,
             \App\Http\Middleware\TrackPageViews::class,
         ]);
+
+        $middleware->alias([
+            'interview.session' => \App\Http\Middleware\EnsureInterviewSessionAccess::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

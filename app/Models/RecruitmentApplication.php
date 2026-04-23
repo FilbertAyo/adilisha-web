@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -91,6 +92,11 @@ class RecruitmentApplication extends Model
     public function job(): BelongsTo
     {
         return $this->belongsTo(RecruitmentJob::class, 'recruitment_job_id');
+    }
+
+    public function interviewInvites(): HasMany
+    {
+        return $this->hasMany(InterviewInvite::class, 'recruitment_application_id');
     }
 
     public function getCvUrlAttribute(): string

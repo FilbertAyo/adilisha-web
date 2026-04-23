@@ -260,6 +260,22 @@ Route::get('/dashboard', function () {
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::get('/interview/demo', function () {
+    return redirect()->route('home')
+        ->with('info', 'Interview demo route has been replaced by secure magic-link interview access.');
+})->name('interviews.demo');
+
+Route::get('/interviews/access/{token}', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'magic'])
+    ->name('interviews.magic');
+Route::middleware('interview.session')->prefix('interviews/session/{session}')->group(function () {
+    Route::get('/take', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'take'])->name('interviews.take');
+    Route::post('/start', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'start'])->name('interviews.start');
+    Route::post('/camera-verify', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'verifyCamera'])->name('interviews.camera.verify');
+    Route::post('/questions/{question}/answer', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'saveAnswer'])->name('interviews.answer.save');
+    Route::post('/heartbeat', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'heartbeat'])->name('interviews.heartbeat');
+    Route::post('/submit', [\App\Http\Controllers\Interview\TakeInterviewController::class, 'submit'])->name('interviews.submit');
+});
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -289,6 +305,23 @@ Route::middleware('auth')->group(function () {
         // Admin Recruitment Management
         Route::prefix('recruitment')->name('recruitment.')->group(function () {
             Route::resource('jobs', \App\Http\Controllers\Admin\RecruitmentJobController::class);
+            Route::resource('interviews', \App\Http\Controllers\Admin\InterviewController::class);
+            Route::get('interviews/{interview}/results', [\App\Http\Controllers\Admin\InterviewController::class, 'results'])
+                ->name('interviews.results');
+            Route::get('interviews/{interview}/results/{session}', [\App\Http\Controllers\Admin\InterviewController::class, 'showResult'])
+                ->name('interviews.results.show');
+            Route::patch('interviews/{interview}/results/{session}/score-short', [\App\Http\Controllers\Admin\InterviewController::class, 'scoreShortAnswers'])
+                ->name('interviews.results.score-short');
+            Route::post('interviews/{interview}/questions', [\App\Http\Controllers\Admin\InterviewController::class, 'storeQuestion'])
+                ->name('interviews.questions.store');
+            Route::put('interviews/{interview}/questions/{question}', [\App\Http\Controllers\Admin\InterviewController::class, 'updateQuestion'])
+                ->name('interviews.questions.update');
+            Route::delete('interviews/{interview}/questions/{question}', [\App\Http\Controllers\Admin\InterviewController::class, 'destroyQuestion'])
+                ->name('interviews.questions.destroy');
+            Route::post('interviews/{interview}/invites', [\App\Http\Controllers\Admin\InterviewController::class, 'sendInvite'])
+                ->name('interviews.invites.send');
+            Route::patch('interviews/{interview}/invites/{invite}/revoke', [\App\Http\Controllers\Admin\InterviewController::class, 'revokeInvite'])
+                ->name('interviews.invites.revoke');
 
             Route::get('applications', [\App\Http\Controllers\Admin\RecruitmentApplicationController::class, 'index'])
                 ->name('applications.index');

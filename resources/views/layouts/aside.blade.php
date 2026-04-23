@@ -94,12 +94,18 @@
                     <span class="pc-mtext">Hires</span>
                   </a>
                 </li>
+                <li class="pc-item">
+                  <a href="{{ route('admin.recruitment.interviews.index') }}" class="pc-link">
+                    <span class="pc-micon"><i class="ti ti-writing"></i></span>
+                    <span class="pc-mtext">Interviews</span>
+                  </a>
+                </li>
               </ul>
             </li>
 
         <li class="pc-item">
           <a href="{{ route('admin.partnership-proposals.index') }}" class="pc-link">
-            <span class="pc-micon"><i class="ti ti-handshake"></i></span>
+            <span class="pc-micon"><i class="ti ti-key"></i></span>
             <span class="pc-mtext">Partnerships</span>
           </a>
         </li>

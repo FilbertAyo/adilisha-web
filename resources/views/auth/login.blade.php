@@ -1,74 +1,104 @@
-  <x-guest-layout>
+<x-guest-layout>
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/fonts/tabler-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/fonts/feather.css') }}">
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/fonts/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/fonts/material.css') }}">
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/css/style.css') }}" id="main-style-link">
+  <link rel="stylesheet" href="{{ asset('dashboard/dist/assets/css/style-preset.css') }}">
 
-    <section class="ftco-section">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-md-6 col-lg-5">
-            <div class="login-wrap p-4 p-md-5" style="background: #fff; border-radius: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
-              <div class="icon d-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background: #78d5ef; border-radius: 50%; margin: 0 auto 20px;">
-                <span class="icon-user" style="font-size: 40px; color: #fff;"></span>
-              </div>
-              <h3 class="text-center mb-4" style="color: #000; font-weight: 600;">Login</h3>
-              
-              <!-- Session Status -->
-              @if (session('status'))
-                <div class="alert alert-success mb-4" role="alert">
-                  {{ session('status') }}
-                </div>
+  <div class="auth-main">
+    <div class="auth-wrapper v3">
+      <div class="auth-form">
+        <div class="auth-header">
+          <a href="{{ url('/') }}">
+            <img src="{{ asset('front-end/images/logo/logo-dark.png') }}" alt="Logo" style="height: 50px;">
+          </a>
+        </div>
+
+        <div class="card my-5">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-end mb-4">
+              <h3 class="mb-0"><b>Login - Website</b></h3>
+              @if (Route::has('register'))
+                <a href="{{ route('register') }}" class="link-primary">Don't have an account?</a>
               @endif
-
-              <form method="POST" action="{{ route('login') }}" class="login-form">
-                @csrf
-
-                <!-- Email Address -->
-                <div class="form-group mb-4">
-                  <label for="email" style="color: #000; font-weight: 500; margin-bottom: 8px; display: block;">Email Address</label>
-                  <input 
-                    type="email" 
-                    class="form-control @error('email') is-invalid @enderror" 
-                    id="email" 
-                    name="email" 
-                    value="{{ old('email') }}" 
-                    required 
-                    autofocus 
-                    autocomplete="username"
-                    placeholder="Enter your email"
-                    style="height: 50px; border: 1px solid #e6e6e6; border-radius: 5px; padding: 10px 20px;">
-                  @error('email')
-                    <div class="invalid-feedback" style="display: block;">
-                      {{ $message }}
-                    </div>
-                  @enderror
-                </div>
-
-                <!-- Password -->
-                <div class="form-group mb-4">
-                  <label for="password" style="color: #000; font-weight: 500; margin-bottom: 8px; display: block;">Password</label>
-                  <input 
-                    type="password" 
-                    class="form-control @error('password') is-invalid @enderror" 
-                    id="password" 
-                    name="password" 
-                    required 
-                    autocomplete="current-password"
-                    placeholder="Enter your password"
-                    style="height: 50px; border: 1px solid #e6e6e6; border-radius: 5px; padding: 10px 20px;">
-                  @error('password')
-                    <div class="invalid-feedback" style="display: block;">
-                      {{ $message }}
-                    </div>
-                  @enderror
-                </div>
-
-
-                <div class="form-group">
-                  <button type="submit" class="form-control btn btn-primary" style="height: 50px; border-radius: 5px; font-weight: 600; font-size: 16px;">Login</button>
-                </div>
-              </form>
             </div>
+
+            @if (session('status'))
+              <div class="alert alert-success mb-3" role="alert">
+                {{ session('status') }}
+              </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+              @csrf
+
+              <div class="form-group mb-3">
+                <label class="form-label" for="email">Email Address</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  value="{{ old('email') }}"
+                  class="form-control @error('email') is-invalid @enderror"
+                  placeholder="Email Address"
+                  required
+                  autofocus
+                  autocomplete="username"
+                >
+                @error('email')
+                  <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="form-group mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  name="password"
+                  class="form-control @error('password') is-invalid @enderror"
+                  placeholder="Password"
+                  required
+                  autocomplete="current-password"
+                >
+                @error('password')
+                  <div class="invalid-feedback d-block">{{ $message }}</div>
+                @enderror
+              </div>
+
+              <div class="d-flex mt-1 justify-content-between">
+                <div class="form-check">
+                  <input
+                    id="remember_me"
+                    type="checkbox"
+                    class="form-check-input input-primary"
+                    name="remember"
+                    {{ old('remember') ? 'checked' : '' }}
+                  >
+                  <label class="form-check-label text-muted" for="remember_me">Keep me signed in</label>
+                </div>
+
+                @if (Route::has('password.request'))
+                  <a href="{{ route('password.request') }}" class="text-secondary f-w-400">Forgot Password?</a>
+                @endif
+              </div>
+
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary">Login</button>
+              </div>
+            </form>
+
           </div>
         </div>
-      </div>
-    </section>
 
+        <div class="auth-footer row">
+          <div class="col my-1">
+            <p class="m-0">Copyright &copy; <a href="{{ url('/') }}">Adilisha</a></p>
+          </div>
+         
+        </div>
+      </div>
+    </div>
+  </div>
 </x-guest-layout>

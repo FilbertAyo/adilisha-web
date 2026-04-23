@@ -55,6 +55,11 @@ class RecruitmentJob extends Model
         return $this->hasMany(RecruitmentApplication::class);
     }
 
+    public function interviews(): HasMany
+    {
+        return $this->hasMany(Interview::class);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

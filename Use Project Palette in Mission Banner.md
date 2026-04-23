@@ -12,11 +12,6 @@
   - Primary `#0077b6` → `rgb(0,119,182)` with alpha **0.62**
   - Secondary `#072649` → `rgb(7,38,73)` with alpha **0.66**
 
-### Exact intended result (shape)
-- Before (current):
-  - `linear-gradient(135deg, rgba(27, 45, 97, 0.62) 0%, rgba(76, 34, 130, 0.66) 100%), url('/front-end/images/impact-bg.jpg');`
-- After (only colors changed):
-  - `linear-gradient(135deg, rgba(0, 119, 182, 0.62) 0%, rgba(7, 38, 73, 0.66) 100%), url('/front-end/images/impact-bg.jpg');`
 
 ### Validation
 - Run lint check on: `resources/views/partials/impact.blade.php` using `ReadLints`.
