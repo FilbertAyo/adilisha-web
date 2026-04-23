@@ -16,12 +16,17 @@
     @endphp
 
     <div class="container-fluid py-3">
-        <div class="row mb-3 align-items-center">
-            <div class="col-md-8">
+        
+
+        <div class="row mb-3 align-items-center g-2 g-md-3">
+            <div class="col-12 col-md-3 text-center text-md-start">
+                <img src="{{ asset('front-end/images/logo/logo-dark.png') }}" alt="Logo" class="img-fluid" style="height: 50px; width: auto; max-width: 100%;">
+            </div>
+            <div class="col-12 col-md-6 text-center">
                 <h4 class="mb-1">{{ $interview->title ?? ($interviewTitle ?? 'Online Interview') }}</h4>
                 <p class="text-muted mb-0">Candidate: {{ $session->invite->candidate_name ?? ($candidateName ?? 'Candidate') }}</p>
             </div>
-            <div class="col-md-4 text-md-end">
+            <div class="col-12 col-md-3 text-center text-md-end">
                 <span class="badge bg-danger fs-6" id="timer-badge">{{ gmdate('i:s', (int) ($secondsLeft ?? (($durationMinutes ?? 0) * 60))) }}</span>
             </div>
         </div>
