@@ -35,6 +35,7 @@
                             <select name="type" class="form-select">
                                 <option value="mcq">Multiple Choice</option>
                                 <option value="short">Short Answer</option>
+                                <option value="long">Long Answer (essay)</option>
                             </select>
                         </div>
                         <div class="col-md-4">
@@ -54,7 +55,7 @@
                             <input type="text" name="correct_option" class="form-control">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Expected Answer (Short)</label>
+                            <label class="form-label">Expected Answer (short / long, optional)</label>
                             <input type="text" name="expected_answer" class="form-control">
                         </div>
                         <div class="col-12">
@@ -79,6 +80,7 @@
                                     <select name="type" class="form-select">
                                         <option value="mcq" @selected($question->type === 'mcq')>MCQ</option>
                                         <option value="short" @selected($question->type === 'short')>Short</option>
+                                        <option value="long" @selected($question->type === 'long')>Long</option>
                                     </select>
                                 </div>
                                 <div class="col-md-2">

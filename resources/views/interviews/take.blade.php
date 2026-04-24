@@ -74,10 +74,11 @@
                         <div class="list-group list-group-flush" id="question-list-desktop">
                             @foreach($questionItems as $index => $question)
                                 <button type="button"
-                                        class="list-group-item list-group-item-action question-nav-item"
+                                        class="list-group-item list-group-item-action question-nav-item text-start py-2"
                                         data-question-id="{{ $question->id }}"
                                         data-index="{{ $index }}">
-                                    <strong>Q{{ $index + 1 }}.</strong> {{ \Illuminate\Support\Str::limit($question->prompt, 45) }}
+                                    <strong>Q{{ $index + 1 }}.</strong>
+                                    <span class="small text-muted d-block">{{ \Illuminate\Support\Str::limit($question->prompt, 48) }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -94,11 +95,12 @@
                     <div class="list-group list-group-flush" id="question-list-mobile">
                         @foreach($questionItems as $index => $question)
                             <button type="button"
-                                    class="list-group-item list-group-item-action question-nav-item"
+                                    class="list-group-item list-group-item-action question-nav-item text-start py-2"
                                     data-question-id="{{ $question->id }}"
                                     data-index="{{ $index }}"
                                     data-bs-dismiss="offcanvas">
-                                <strong>Q{{ $index + 1 }}.</strong> {{ \Illuminate\Support\Str::limit($question->prompt, 45) }}
+                                <strong>Q{{ $index + 1 }}.</strong>
+                                <span class="small text-muted d-block">{{ \Illuminate\Support\Str::limit($question->prompt, 48) }}</span>
                             </button>
                         @endforeach
                     </div>
@@ -140,6 +142,14 @@
                                                     <label class="form-check-label">{{ $option }}</label>
                                                 </div>
                                             @endforeach
+                                        @elseif($question->type === \App\Models\InterviewQuestion::TYPE_LONG)
+                                            <p class="small text-muted mb-2">Use the toolbar below for formatting (like a word processor).</p>
+                                            <textarea id="long-editor-{{ $question->id }}"
+                                                      class="form-control answer-input long-answer-tinymce"
+                                                      rows="10"
+                                                      data-question-id="{{ $question->id }}"
+                                                      data-answer-type="long"
+                                                      placeholder="Write your answer…">{!! $saved?->answer_text ?? '' !!}</textarea>
                                         @else
                                             <textarea class="form-control answer-input"
                                                       rows="5"
@@ -167,6 +177,7 @@
     </div>
 
     @push('scripts')
+        <script src="{{ asset('admin/js/plugins/tinymce/tinymce.min.js') }}"></script>
         <script>
             (function () {
                 const sessionId = @json($session->id ?? null);
@@ -180,6 +191,61 @@
                 let interviewLive = @json($hasStarted && $canProceedWithoutCameraGate && ! $isSubmitted);
                 const cameraRequired = @json($cameraRequired);
                 let cameraVerified = @json($cameraVerified);
+                let tabSwitchGuardAt = 0;
+                const tinymceBaseUrl = @json(rtrim(asset('admin/js/plugins/tinymce'), '/'));
+
+                const getLongAnswerHtml = (questionId) => {
+                    const editorId = 'long-editor-' + questionId;
+                    const ed = window.tinymce?.get(editorId);
+                    if (ed && !ed.removed) {
+                        return ed.getContent();
+                    }
+                    const ta = document.getElementById(editorId);
+                    return ta ? ta.value : '';
+                };
+
+                const initLongEditorIfNeeded = (index) => {
+                    if (!interviewLive || typeof window.tinymce === 'undefined') {
+                        return;
+                    }
+                    const pane = panes[index];
+                    const ta = pane?.querySelector('textarea.long-answer-tinymce');
+                    if (!ta || !ta.id) {
+                        return;
+                    }
+                    const qid = Number(ta.dataset.questionId);
+                    if (window.tinymce.get(ta.id)) {
+                        return;
+                    }
+
+                    window.tinymce.init({
+                        target: ta,
+                        base_url: tinymceBaseUrl,
+                        suffix: '.min',
+                        height: 360,
+                        menubar: false,
+                        branding: false,
+                        promotion: false,
+                        plugins: 'lists link autoresize wordcount',
+                        toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | link | removeformat',
+                        content_style: 'body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; font-size: 15px; line-height: 1.5; }',
+                        setup: function (editor) {
+                            editor.on('Change KeyUp', function () {
+                                if (!interviewLive || finalized) {
+                                    return;
+                                }
+                                draftAnswers[qid] = editor.getContent();
+                            });
+                        },
+                        init_instance_callback: function (editor) {
+                            ta.setAttribute('data-tinymce-ready', '1');
+                            const draft = typeof draftAnswers[qid] === 'string' ? draftAnswers[qid] : '';
+                            if (draft) {
+                                editor.setContent(draft);
+                            }
+                        },
+                    });
+                };
 
                 const navItems = Array.from(document.querySelectorAll('.question-nav-item'));
                 const panes = Array.from(document.querySelectorAll('.question-pane'));
@@ -248,14 +314,30 @@
                     const activePane = panes[index];
                     if (activeQuestionId && activePane) {
                         const textArea = activePane.querySelector('textarea.answer-input');
-                        if (textArea && typeof draftAnswers[activeQuestionId] === 'string') {
-                            textArea.value = draftAnswers[activeQuestionId];
+                        if (textArea) {
+                            const draft = typeof draftAnswers[activeQuestionId] === 'string' ? draftAnswers[activeQuestionId] : '';
+                            if (textArea.classList.contains('long-answer-tinymce')) {
+                                const ed = window.tinymce?.get(textArea.id);
+                                if (ed && !ed.removed) {
+                                    ed.setContent(draft);
+                                } else {
+                                    textArea.value = draft;
+                                }
+                            } else if (typeof draftAnswers[activeQuestionId] === 'string') {
+                                textArea.value = draftAnswers[activeQuestionId];
+                            }
                         }
                     }
 
                     if (progressText) progressText.textContent = `${index + 1} / ${panes.length}`;
                     markNav();
                     updateNavButtons();
+
+                    if (interviewLive) {
+                        window.requestAnimationFrame(function () {
+                            initLongEditorIfNeeded(index);
+                        });
+                    }
                 };
 
                 const postJson = async (url, payload) => {
@@ -295,14 +377,19 @@
                     let answerText = null;
 
                     if (textArea) {
-                        answerText = textArea.value;
+                        if (textArea.classList.contains('long-answer-tinymce')) {
+                            answerText = getLongAnswerHtml(questionId);
+                        } else {
+                            answerText = textArea.value;
+                        }
                         draftAnswers[questionId] = answerText;
                     } else {
                         const selected = pane.querySelector('input[type="radio"]:checked');
                         selectedOption = selected ? selected.value : null;
                     }
 
-                    answerStates[questionId] = (selectedOption || answerText) ? 'answered' : 'pending';
+                    const hasText = answerText && (typeof answerText === 'string') && answerText.replace(/<[^>]*>/g, '').trim().length > 0;
+                    answerStates[questionId] = (selectedOption || hasText) ? 'answered' : 'pending';
                     markNav();
 
                     await postJson(`{{ url('/interviews/session') }}/${sessionId}/questions/${questionId}/answer`, {
@@ -368,6 +455,9 @@
                 });
 
                 document.querySelectorAll('.answer-input').forEach((input) => {
+                    if (input.classList.contains('long-answer-tinymce')) {
+                        return;
+                    }
                     if (input.tagName === 'TEXTAREA') {
                         input.addEventListener('input', (e) => {
                             const questionId = Number(e.target.dataset.questionId);
@@ -415,13 +505,15 @@
                 });
 
                 document.addEventListener('visibilitychange', async () => {
+                    const now = Date.now();
+                    if (now - tabSwitchGuardAt < 1200) {
+                        return;
+                    }
+
                     if (document.hidden && !finalized && interviewLive) {
+                        tabSwitchGuardAt = now;
                         await submitInterview('tab_switch');
                     }
-                });
-
-                window.addEventListener('blur', async () => {
-                    if (!finalized && interviewLive) await submitInterview('tab_switch');
                 });
 
                 setInterval(async () => {
@@ -436,6 +528,11 @@
                     if (finalized || !interviewLive) return;
                     event.preventDefault();
                     event.returnValue = '';
+                });
+
+                document.querySelectorAll('textarea.answer-input').forEach((ta) => {
+                    const id = Number(ta.dataset.questionId);
+                    if (id) draftAnswers[id] = ta.value;
                 });
 
                 showQuestion(0);

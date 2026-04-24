@@ -119,9 +119,11 @@ class TakeInterviewController extends Controller
             return response()->json(['ok' => false, 'message' => 'Interview already finalized.'], 422);
         }
 
+        $maxText = $question->type === InterviewQuestion::TYPE_LONG ? 50000 : 10000;
+
         $request->validate([
             'selected_option' => ['nullable', 'string', 'max:2000'],
-            'answer_text' => ['nullable', 'string', 'max:10000'],
+            'answer_text' => ['nullable', 'string', 'max:'.$maxText],
         ]);
 
         $session->answers()->updateOrCreate(

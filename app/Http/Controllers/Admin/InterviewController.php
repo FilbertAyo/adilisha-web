@@ -109,7 +109,7 @@ class InterviewController extends Controller
     public function storeQuestion(Request $request, Interview $interview)
     {
         $validated = $request->validate([
-            'type' => ['required', Rule::in([InterviewQuestion::TYPE_MCQ, InterviewQuestion::TYPE_SHORT])],
+            'type' => ['required', Rule::in(InterviewQuestion::questionTypes())],
             'prompt' => ['required', 'string'],
             'marks' => ['required', 'integer', 'min:1', 'max:100'],
             'options' => ['nullable', 'string'],
@@ -149,7 +149,7 @@ class InterviewController extends Controller
         abort_unless($question->interview_id === $interview->id, 404);
 
         $validated = $request->validate([
-            'type' => ['required', Rule::in([InterviewQuestion::TYPE_MCQ, InterviewQuestion::TYPE_SHORT])],
+            'type' => ['required', Rule::in(InterviewQuestion::questionTypes())],
             'prompt' => ['required', 'string'],
             'marks' => ['required', 'integer', 'min:1', 'max:100'],
             'display_order' => ['required', 'integer', 'min:1'],
@@ -273,7 +273,7 @@ class InterviewController extends Controller
 
         $scores = $validated['scores'] ?? [];
         foreach ($session->answers as $answer) {
-            if ($answer->question?->type !== InterviewQuestion::TYPE_SHORT) {
+            if (! in_array($answer->question?->type, InterviewQuestion::manuallyGradedTypes(), true)) {
                 continue;
             }
 
@@ -293,7 +293,7 @@ class InterviewController extends Controller
 
         return redirect()
             ->route('admin.recruitment.interviews.results.show', [$interview, $session])
-            ->with('success', 'Short-answer scoring updated.');
+            ->with('success', 'Written-answer scores saved.');
     }
 
     protected function recalculateSessionScores(InterviewSession $session): void
@@ -317,7 +317,7 @@ class InterviewController extends Controller
                 continue;
             }
 
-            if ($question->type === InterviewQuestion::TYPE_SHORT && $answer->awarded_marks !== null) {
+            if (in_array($question->type, InterviewQuestion::manuallyGradedTypes(), true) && $answer->awarded_marks !== null) {
                 $scoreShort += (int) $answer->awarded_marks;
             }
         }

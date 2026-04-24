@@ -1,4 +1,69 @@
 <x-app-layout>
+    @push('styles')
+        <style>
+            .interview-answer-html {
+                background: #fff;
+                line-height: 1.6;
+                font-size: 0.95rem;
+            }
+
+            .interview-answer-html p {
+                margin-bottom: 0.75rem;
+            }
+
+            .interview-answer-html h1,
+            .interview-answer-html h2,
+            .interview-answer-html h3,
+            .interview-answer-html h4,
+            .interview-answer-html h5,
+            .interview-answer-html h6 {
+                margin-top: 0.5rem;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+            }
+
+            .interview-answer-html ul,
+            .interview-answer-html ol {
+                list-style-position: outside;
+                margin-left: 1.25rem;
+                padding-left: 0.5rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .interview-answer-html li {
+                margin-bottom: 0.25rem;
+            }
+
+            .interview-answer-html a {
+                text-decoration: underline;
+            }
+
+            .interview-answer-html blockquote {
+                border-left: 3px solid #dfe3e8;
+                margin: 0.75rem 0;
+                padding-left: 0.75rem;
+                color: #6c757d;
+            }
+
+            .interview-answer-html table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 0.75rem;
+            }
+
+            .interview-answer-html th,
+            .interview-answer-html td {
+                border: 1px solid #e9ecef;
+                padding: 0.45rem;
+            }
+
+            .interview-answer-html img {
+                max-width: 100%;
+                height: auto;
+            }
+        </style>
+    @endpush
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h5 class="mb-0">Review Interview Session</h5>
@@ -39,7 +104,13 @@
                             <div><strong>{{ $question->correct_option ?: '-' }}</strong></div>
                         @else
                             <div class="small text-muted">Candidate answer:</div>
-                            <div class="border rounded p-2 mb-3" style="white-space: pre-wrap;">{{ $answer->answer_text ?: '-' }}</div>
+                            <div class="border rounded p-2 mb-3 interview-answer-html">
+                                @if($question->type === \App\Models\InterviewQuestion::TYPE_LONG)
+                                    {!! $answer->answer_text ?: '<p class="text-muted mb-0">-</p>' !!}
+                                @else
+                                    <span style="white-space: pre-wrap;">{{ $answer->answer_text ?: '-' }}</span>
+                                @endif
+                            </div>
                             <div class="row align-items-end">
                                 <div class="col-md-4">
                                     <label class="form-label">Awarded marks (0 - {{ $question->marks }})</label>
@@ -66,7 +137,7 @@
             </div>
         @endforelse
 
-        <button class="btn btn-primary">Save Short-Answer Scores</button>
+        <button class="btn btn-primary">Save written-answer scores</button>
     </form>
 </x-app-layout>
 
