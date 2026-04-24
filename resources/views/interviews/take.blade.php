@@ -213,19 +213,21 @@
                     return ta ? ta.value : '';
                 };
 
-                const initLongEditorIfNeeded = (index) => {
-                    if (!interviewLive || typeof window.tinymce === 'undefined') {
+                const initLongEditorByElement = (ta) => {
+                    if (!interviewLive || typeof window.tinymce === 'undefined' || !ta || !ta.id) {
                         return;
                     }
-                    const pane = panes[index];
-                    const ta = pane?.querySelector('textarea.long-answer-tinymce');
-                    if (!ta || !ta.id) {
-                        return;
-                    }
+
                     const qid = Number(ta.dataset.questionId);
                     if (window.tinymce.get(ta.id)) {
                         return;
                     }
+
+                    // Prevent duplicate in-flight init calls on rapid nav.
+                    if (ta.dataset.editorInitializing === '1') {
+                        return;
+                    }
+                    ta.dataset.editorInitializing = '1';
 
                     window.tinymce.init({
                         target: ta,
@@ -248,11 +250,27 @@
                         },
                         init_instance_callback: function (editor) {
                             ta.setAttribute('data-tinymce-ready', '1');
+                            ta.dataset.editorInitializing = '0';
                             const draft = typeof draftAnswers[qid] === 'string' ? draftAnswers[qid] : '';
                             if (draft) {
                                 editor.setContent(draft);
                             }
                         },
+                    });
+                };
+
+                const initLongEditorIfNeeded = (index) => {
+                    const pane = panes[index];
+                    const ta = pane?.querySelector('textarea.long-answer-tinymce');
+                    initLongEditorByElement(ta);
+                };
+
+                const initAllLongEditors = () => {
+                    if (!interviewLive || typeof window.tinymce === 'undefined') {
+                        return;
+                    }
+                    document.querySelectorAll('textarea.long-answer-tinymce').forEach((ta) => {
+                        initLongEditorByElement(ta);
                     });
                 };
 
@@ -510,6 +528,7 @@
                     interviewContent?.classList.remove('d-none');
                     showQuestion(0);
                     markNav();
+                    initAllLongEditors();
                     startTimer();
                 });
 
@@ -550,6 +569,7 @@
                 if (finalized) {
                     showSubmittedState();
                 } else if (interviewLive) {
+                    initAllLongEditors();
                     startTimer();
                 }
             })();
