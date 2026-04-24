@@ -223,12 +223,6 @@
                         return;
                     }
 
-                    // Prevent duplicate in-flight init calls on rapid nav.
-                    if (ta.dataset.editorInitializing === '1') {
-                        return;
-                    }
-                    ta.dataset.editorInitializing = '1';
-
                     window.tinymce.init({
                         target: ta,
                         base_url: tinymceBaseUrl,
@@ -250,7 +244,6 @@
                         },
                         init_instance_callback: function (editor) {
                             ta.setAttribute('data-tinymce-ready', '1');
-                            ta.dataset.editorInitializing = '0';
                             const draft = typeof draftAnswers[qid] === 'string' ? draftAnswers[qid] : '';
                             if (draft) {
                                 editor.setContent(draft);
@@ -263,15 +256,6 @@
                     const pane = panes[index];
                     const ta = pane?.querySelector('textarea.long-answer-tinymce');
                     initLongEditorByElement(ta);
-                };
-
-                const initAllLongEditors = () => {
-                    if (!interviewLive || typeof window.tinymce === 'undefined') {
-                        return;
-                    }
-                    document.querySelectorAll('textarea.long-answer-tinymce').forEach((ta) => {
-                        initLongEditorByElement(ta);
-                    });
                 };
 
                 const navItems = Array.from(document.querySelectorAll('.question-nav-item'));
@@ -528,7 +512,6 @@
                     interviewContent?.classList.remove('d-none');
                     showQuestion(0);
                     markNav();
-                    initAllLongEditors();
                     startTimer();
                 });
 
@@ -569,7 +552,6 @@
                 if (finalized) {
                     showSubmittedState();
                 } else if (interviewLive) {
-                    initAllLongEditors();
                     startTimer();
                 }
             })();
