@@ -1,6 +1,11 @@
 <x-app-layout>
     @push('styles')
         <style>
+            .interview-question-prompt {
+                white-space: pre-wrap;
+                line-height: 1.55;
+            }
+
             .interview-answer-html {
                 background: #fff;
                 line-height: 1.6;
@@ -95,7 +100,7 @@
                         <span class="badge bg-light-primary text-primary">Marks: {{ $question->marks }}</span>
                     </div>
                     <div class="card-body">
-                        <p class="mb-3">{{ $question->prompt }}</p>
+                        <p class="mb-3 interview-question-prompt">{{ $question->prompt }}</p>
 
                         @if($question->type === \App\Models\InterviewQuestion::TYPE_MCQ)
                             <div class="small text-muted">Candidate answer:</div>
