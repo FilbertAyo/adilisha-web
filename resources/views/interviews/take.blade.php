@@ -1,4 +1,13 @@
 <x-layouts.interview :title="$interview->title ?? 'Online Interview'">
+    @push('styles')
+        <style>
+            .question-prompt-text {
+                white-space: pre-wrap;
+                line-height: 1.55;
+            }
+        </style>
+    @endpush
+
     @php
         $questionItems = $questions ?? collect();
         $currentIndex = 0;
@@ -128,7 +137,7 @@
                                         $saved = $answers[$question->id] ?? null;
                                     @endphp
                                     <div class="question-pane {{ $index === 0 ? '' : 'd-none' }}" data-question-pane="{{ $question->id }}">
-                                        <h5 class="mb-3">{{ $question->prompt }}</h5>
+                                        <h5 class="mb-3 question-prompt-text">{{ $question->prompt }}</h5>
                                         <div class="small text-muted mb-3">Marks: {{ $question->marks }}</div>
                                         @if($question->type === 'mcq')
                                             @foreach(($question->options ?? []) as $option)
