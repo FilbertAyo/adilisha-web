@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
     {
         // Create admin user
         User::firstOrCreate(
-            ['email' => 'filbertayo@adilisha.or.tz'],
+            ['email' => 'admin@example.com'],
             [
                 'name' => 'Filbert Ayo',
-                'email' => 'filbertayo@adilisha.or.tz',
-                'password' => Hash::make('Filbert@2026'),
+                'email' => 'admin@example.com',
+                'password' => Hash::make('12345678'),
                 'email_verified_at' => now(),
             ]
         );

@@ -58,13 +58,14 @@
                                         </td>
                                         <td>
                                             <div class="btn-group" role="group">
-                                                <button type="button" class="btn btn-sm btn-info" 
-                                                    onclick="editTeam({{ $team->id }})"
+                                                <button type="button" class="btn btn-sm btn-info js-edit-team"
+                                                    data-team-id="{{ $team->id }}"
                                                     title="Edit">
                                                     <i class="ti ti-edit"></i>
                                                 </button>
-                                                <button type="button" class="btn btn-sm btn-danger" 
-                                                    onclick="confirmDeactivate({{ $team->id }}, '{{ $team->name }}')"
+                                                <button type="button" class="btn btn-sm btn-danger js-deactivate-team"
+                                                    data-team-id="{{ $team->id }}"
+                                                    data-team-name="{{ $team->name }}"
                                                     title="Deactivate">
                                                     <i class="ti ti-trash"></i>
                                                 </button>
@@ -283,10 +284,42 @@
         </div>
     </div>
 
+    <script id="team-data-json" type="application/json">@json($teams->keyBy('id'))</script>
+
     @push('scripts')
     <script>
         // Team data for editing
-        let teamData = @json($teams->keyBy('id'));
+        let teamData = JSON.parse(
+            document.getElementById('team-data-json')?.textContent || '{}'
+        );
+        document.addEventListener('click', function (event) {
+            const editBtn = event.target.closest('.js-edit-team');
+            if (editBtn) {
+                editTeam(editBtn.dataset.teamId);
+                return;
+            }
+
+            const deactivateBtn = event.target.closest('.js-deactivate-team');
+            if (deactivateBtn) {
+                confirmDeactivate(deactivateBtn.dataset.teamId, deactivateBtn.dataset.teamName);
+            }
+        });
+
+        const showNotifier = (title, message, variant = 'info', timeout = 4000) => {
+            if (window.notifier && typeof window.notifier.show === 'function') {
+                window.notifier.show(title, message, variant, '', timeout);
+                return;
+            }
+            alert(`${title}: ${message}`);
+        };
+        const hideModalById = (id) => {
+            const modalEl = document.getElementById(id);
+            if (!modalEl || !window.bootstrap) return;
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) {
+                modal.hide();
+            }
+        };
 
         // Create Team
         document.getElementById('createTeamForm').addEventListener('submit', function(e) {
@@ -312,9 +345,11 @@
             })
             .then(data => {
                 if (data.success) {
-                    location.reload();
+                    hideModalById('createTeamModal');
+                    showNotifier('Success', data.message || 'Team member created successfully.', 'success', 2200);
+                    setTimeout(() => location.reload(), 1400);
                 } else {
-                    alert('Error: ' + (data.message || 'Failed to create team member'));
+                    showNotifier('Error', data.message || 'Failed to create team member', 'danger');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Create Team Member';
                 }
@@ -325,9 +360,9 @@
                     Object.keys(error.errors).forEach(key => {
                         errorMsg += error.errors[key][0] + '\n';
                     });
-                    alert(errorMsg);
+                    showNotifier('Validation Error', errorMsg, 'warning');
                 } else {
-                    alert('Error: ' + (error.message || 'Failed to create team member'));
+                    showNotifier('Error', error.message || 'Failed to create team member', 'danger');
                 }
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Create Team Member';
@@ -338,7 +373,7 @@
         function editTeam(id) {
             const team = teamData[id];
             if (!team) {
-                alert('Team member not found');
+                showNotifier('Error', 'Team member not found', 'danger');
                 return;
             }
 
@@ -390,9 +425,11 @@
             })
             .then(data => {
                 if (data.success) {
-                    location.reload();
+                    hideModalById('editTeamModal');
+                    showNotifier('Success', data.message || 'Team member updated successfully.', 'success', 2200);
+                    setTimeout(() => location.reload(), 1400);
                 } else {
-                    alert('Error: ' + (data.message || 'Failed to update team member'));
+                    showNotifier('Error', data.message || 'Failed to update team member', 'danger');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Update Team Member';
                 }
@@ -403,9 +440,9 @@
                     Object.keys(error.errors).forEach(key => {
                         errorMsg += error.errors[key][0] + '\n';
                     });
-                    alert(errorMsg);
+                    showNotifier('Validation Error', errorMsg, 'warning');
                 } else {
-                    alert('Error: ' + (error.message || 'Failed to update team member'));
+                    showNotifier('Error', error.message || 'Failed to update team member', 'danger');
                 }
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Update Team Member';
@@ -440,16 +477,18 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    location.reload();
+                    hideModalById('deactivateTeamModal');
+                    showNotifier('Success', data.message || 'Team member deactivated successfully.', 'success', 2200);
+                    setTimeout(() => location.reload(), 1400);
                 } else {
-                    alert('Error: ' + (data.message || 'Failed to deactivate team member'));
+                    showNotifier('Error', data.message || 'Failed to deactivate team member', 'danger');
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Deactivate Team Member';
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('An error occurred while deactivating the team member');
+                showNotifier('Error', 'An error occurred while deactivating the team member', 'danger');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Deactivate Team Member';
             });

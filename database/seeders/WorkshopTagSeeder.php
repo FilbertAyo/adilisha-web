@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\WorkshopTag;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class WorkshopTagSeeder extends Seeder
 {
@@ -36,7 +37,12 @@ class WorkshopTagSeeder extends Seeder
         ];
 
         foreach ($tags as $tagName) {
-            WorkshopTag::firstOrCreate(['name' => $tagName]);
+            $slug = Str::slug($tagName);
+
+            WorkshopTag::firstOrCreate(
+                ['slug' => $slug],
+                ['name' => $tagName]
+            );
         }
     }
 }

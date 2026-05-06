@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('admin/fonts/material.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}" id="main-style-link">
     <link rel="stylesheet" href="{{ asset('admin/css/style-preset.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/plugins/notifier.css') }}">
 
 </head>
 
@@ -60,6 +61,7 @@
     <script src="{{ asset('admin/js/plugins/popper.min.js') }}"></script>
     <script src="{{ asset('admin/js/plugins/simplebar.min.js') }}"></script>
     <script src="{{ asset('admin/js/plugins/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('admin/js/plugins/notifier.js') }}"></script>
     <script src="{{ asset('admin/js/fonts/custom-font.js') }}"></script>
     <script src="{{ asset('admin/js/pcoded.js') }}"></script>
     <script src="{{ asset('admin/js/plugins/feather.min.js') }}"></script>

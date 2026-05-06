@@ -66,7 +66,7 @@ Route::get('/our-team', function () {
         return \App\Models\Team::active()->teamMembers()->ordered()->get();
     });
 
-    return view('landing.about.team', compact('teams'));
+    return view('landing.about.team.team', compact('teams'));
 })->name('our-team');
 
 Route::get('/board-of-directors', function () {
@@ -74,8 +74,14 @@ Route::get('/board-of-directors', function () {
         return \App\Models\Team::active()->boardMembers()->ordered()->get();
     });
 
-    return view('landing.about.board', compact('boards'));
+    return view('landing.about.team.board', compact('boards'));
 })->name('board-of-directors');
+
+Route::get('/our-team/{team:name}', function (\App\Models\Team $team) {
+    abort_unless($team->active, 404);
+
+    return view('landing.about.team.show', compact('team'));
+})->name('our-team.show');
 
 Route::get('/agenda-2049', function () {
     return view('landing.about.agenda');

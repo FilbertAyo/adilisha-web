@@ -7,6 +7,28 @@
                 @endif
             @endforeach
         @endif
+        <style>
+          .team-card-clickable {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+          }
+          .team-card-clickable:hover,
+          .team-card-clickable:focus {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(18, 108, 191, 0.12);
+          }
+          .team-description-preview {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: pre-line;
+            text-overflow: ellipsis;
+            min-height: 4.5em;
+          }
+        </style>
     @endpush
 
     <div class="hero-wrap2" style="background-image: url('front-end/images/hero_bg.jpg');" data-stellar-background-ratio="0.5">
@@ -27,7 +49,12 @@
         <div class="row">
           @forelse($boards as $board)
             <div class="col-lg-4 col-md-6 d-flex mb-4 ftco-animate">
-              <div class="staff w-100">
+              <div
+                class="staff w-100 team-card-clickable js-team-card"
+                role="button"
+                tabindex="0"
+                data-url="{{ route('our-team.show', $board) }}"
+              >
                 <div class="img mb-4" style="position: relative; overflow: hidden; aspect-ratio: 1/1; background-color: #f8f9fa;">
                   <img 
                     src="{{ $board->profile_image ? asset('storage/' . $board->profile_image) : asset('front-end/images/person_1.jpg') }}" 
@@ -43,19 +70,19 @@
                   <span class="position">{{ $board->position }}</span>
                   @if($board->description)
                     <div class="text mt-3">
-                      <p>{{ $board->description }}</p>
+                      <p class="team-description-preview">{{ $board->description }}</p>
                     </div>
                   @endif
                   @if($board->instagram || $board->linkedin || $board->email)
                     <div class="mt-3">
                       @if($board->email)
-                        <a href="mailto:{{ $board->email }}" class="mx-2" title="Email"><span class="icon-envelope"></span></a>
+                        <a href="mailto:{{ $board->email }}" class="mx-2 js-card-action" title="Email"><span class="icon-envelope"></span></a>
                       @endif
                       @if($board->instagram)
-                        <a href="{{ str_starts_with($board->instagram, 'http') ? $board->instagram : 'https://instagram.com/' . ltrim($board->instagram, '@') }}" target="_blank" class="mx-2" title="Instagram"><span class="icon-instagram"></span></a>
+                        <a href="{{ str_starts_with($board->instagram, 'http') ? $board->instagram : 'https://instagram.com/' . ltrim($board->instagram, '@') }}" target="_blank" class="mx-2 js-card-action" title="Instagram"><span class="icon-instagram"></span></a>
                       @endif
                       @if($board->linkedin)
-                        <a href="{{ str_starts_with($board->linkedin, 'http') ? $board->linkedin : 'https://linkedin.com/in/' . $board->linkedin }}" target="_blank" class="mx-2" title="LinkedIn"><span class="icon-linkedin"></span></a>
+                        <a href="{{ str_starts_with($board->linkedin, 'http') ? $board->linkedin : 'https://linkedin.com/in/' . $board->linkedin }}" target="_blank" class="mx-2 js-card-action" title="LinkedIn"><span class="icon-linkedin"></span></a>
                       @endif
                     </div>
                   @endif
@@ -70,5 +97,31 @@
         </div>
       </div>
     </section>
-		
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const cards = document.querySelectorAll('.js-team-card');
+
+        cards.forEach((card) => {
+          card.addEventListener('click', function (event) {
+            if (event.target.closest('.js-card-action')) {
+              return;
+            }
+            if (card.dataset.url) {
+              window.location.href = card.dataset.url;
+            }
+          });
+
+          card.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              if (card.dataset.url) {
+                window.location.href = card.dataset.url;
+              }
+            }
+          });
+        });
+      });
+    </script>
+
 </x-landing-layout>
