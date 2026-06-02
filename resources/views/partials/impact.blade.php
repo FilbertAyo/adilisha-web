@@ -115,7 +115,7 @@
       <div class="col-12 ftco-animate">
         <div class="impact-mission-card">
           <div class="impact-mission-content">
-            <h3 class="impact-mission-title">We have improved equitable access to quality STEM education,</h3>
+            <h3 class="impact-mission-title pt-5 mt-5">We have improved equitable access to quality STEM education,</h3>
             <p class="impact-mission-copy">
               leading to higher STEM career participation, innovation, and sustainable development.
             </p>

@@ -43,7 +43,7 @@
       <!-- Image -->
       <div class="col-md-6 ftco-animate">
         <div class="img img-about align-self-stretch rounded"
-             style="background-image: url(front-end/images/about_img.jpg); width: 100%; height: 100%; min-height: 420px;">
+             style="background-image: url(front-end/images/about_img2.jpg); width: 100%; height: 100%; min-height: 420px;">
         </div>
       </div>
 
@@ -54,7 +54,7 @@
 
 
 <section class="ftco-section">
-  <div class="container">
+  <div class="container-fluid">
 
     <div class="row">
       <div class="col-md-12 ftco-animate">

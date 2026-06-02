@@ -32,7 +32,7 @@
                 <div class="col-md-6 pl-md-5 ftco-animate">
                     <h1 class="mb-3 text-dark" >Vision and Goal</h1>
                     <p class="lead text-justify">
-                        Empowering young Tanzanians especially girls—by expanding STEM access. By 2049, our goal is STEM clubs and labs in all 3,904 government secondary schools, shaping the future workforce and tackling poverty, gender inequality, and tech advancement.
+                        Empowering young Tanzanians especially girls by expanding STEM access. By 2049, our goal is STEM clubs and labs in all 3,904 government secondary schools, shaping the future workforce and tackling poverty, gender inequality, and tech advancement.
                     </p>
                     
                     <p class="font-weight-bold text-primary text-justify"  style="font-size: 1.4rem; font-weight: 300; line-height: 1.6;">
@@ -80,7 +80,7 @@
                         </h3>
 
                         <p class="text-justify" style="font-size: 1.25rem;">
-                            Building STEM clubs and labs will foster problem-solving skills, creativity, and innovation in students, giving them the tools to contribute to national development and global challenges.
+                            Building STEM clubs and labs will foster problem solving skills, creativity, and innovation in students, giving them the tools to contribute to national development and global challenges.
 
                         </p>
                         <p class="text-justify" style="font-size: 1.25rem;">

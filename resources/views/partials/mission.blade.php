@@ -11,8 +11,7 @@
           <div class="media-body pl-4">
             <h2 class="heading text-white">Our Mission</h2>
             <p class="text-white" style="font-size: 1.25rem; line-height: 1.8;">
-              To empower children—especially girls—with practical STEM skills,
-              leadership, and confidence to thrive in education and future careers.
+            Empowering Girls through Access to Quality STEM Education.
             </p>
           </div>
         </div>      
@@ -27,8 +26,7 @@
           <div class="media-body pl-4">
             <h2 class="heading text-white">Our Vision</h2>
             <p class="text-white" style="font-size: 1.25rem; line-height: 1.8;">
-              A world where technology creation and use is gender-neutral,
-              and every child has equal opportunity to learn, innovate, and lead.
+            Adilisha envisions a world where the use and creation of technology is gender neutral. 
             </p>
           </div>
         </div>      
