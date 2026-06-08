@@ -20,7 +20,7 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-3 mb-lg-0">
           <div class="img img-about align-self-stretch"
-               style="background-image: url({{ asset('front-end/images/impact-bg.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
+               style="background-image: url({{ asset('front-end/images/stem-lab.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
           </div>
         </div>
         <div class="col-lg-6 pl-lg-5">

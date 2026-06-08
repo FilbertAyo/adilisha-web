@@ -20,7 +20,7 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <div class="img img-about align-self-stretch rounded shadow-lg"
-               style="background-image: url({{ asset('front-end/images/stem-club.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
+               style="background-image: url({{ asset('front-end/images/tot.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
           </div>
         </div>
         <div class="col-lg-6 pl-lg-5">
@@ -39,7 +39,7 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0 order-lg-2">
           <div class="img img-about align-self-stretch"
-               style="background-image: url({{ asset('front-end/images/stem-clubs3.png') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
+               style="background-image: url({{ asset('front-end/images/tot2.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
           </div>
         </div>
         <div class="col-lg-6 pr-lg-5 order-lg-1">
@@ -58,7 +58,7 @@
       <div class="row align-items-center">
         <div class="col-lg-6 mb-5 mb-lg-0">
           <div class="img img-about align-self-stretch"
-               style="background-image: url({{ asset('front-end/images/stem-clubs2.png') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
+               style="background-image: url({{ asset('front-end/images/tot3.jpg') }}); width: 100%; height: 100%; min-height: 500px; background-size: cover; background-position: center;">
           </div>
         </div>
         <div class="col-lg-6 pl-lg-5">
