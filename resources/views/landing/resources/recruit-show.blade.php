@@ -68,6 +68,11 @@
                   <strong>This position has been filled.</strong> We are no longer accepting applications for this role.
                   <span class="d-block mt-2 mb-0"><a href="{{ route('resources.recruit') }}" class="text-primary font-weight-bold">Browse other openings</a></span>
                 </div>
+              @elseif($job->isDeadlinePassed())
+                <div class="alert alert-warning mb-0">
+                  <strong>The application deadline has passed.</strong> We are no longer accepting applications for this role.
+                  <span class="d-block mt-2 mb-0"><a href="{{ route('resources.recruit') }}" class="text-primary font-weight-bold">Browse other openings</a></span>
+                </div>
               @else
 
               <form action="{{ route('resources.recruit.apply', $job->slug) }}" method="POST" enctype="multipart/form-data">

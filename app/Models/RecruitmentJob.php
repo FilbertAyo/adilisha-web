@@ -70,12 +70,24 @@ class RecruitmentJob extends Model
      */
     public function scopeAcceptingApplications($query)
     {
-        return $query->whereNull('position_filled_at');
+        return $query
+            ->whereNull('position_filled_at')
+            ->where(function ($q) {
+                $q->whereNull('deadline')
+                    ->orWhereDate('deadline', '>=', now());
+            });
+    }
+
+    public function isDeadlinePassed(): bool
+    {
+        return $this->deadline !== null && $this->deadline->lt(today());
     }
 
     public function isAcceptingApplications(): bool
     {
-        return $this->is_active && $this->position_filled_at === null;
+        return $this->is_active
+            && $this->position_filled_at === null
+            && ! $this->isDeadlinePassed();
     }
 
     public function getActivitylogOptions(): LogOptions

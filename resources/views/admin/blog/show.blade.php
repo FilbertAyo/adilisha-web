@@ -65,7 +65,13 @@
 
                     <div class="mb-3">
                         <h5>Content:</h5>
-                        <div style="white-space: pre-wrap;">{{ $blog->content }}</div>
+                        <div class="blog-content">
+                            @if($blog->content !== strip_tags($blog->content))
+                                {!! $blog->content !!}
+                            @else
+                                {!! nl2br(e($blog->content)) !!}
+                            @endif
+                        </div>
                     </div>
 
                     <div class="mt-4 pt-3 border-top">

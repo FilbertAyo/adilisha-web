@@ -31,7 +31,13 @@
               <p class="lead">{{ $blog->excerpt }}</p>
             @endif
 
-            <div style="white-space: pre-wrap;">{{ $blog->content }}</div>
+            <div class="blog-content">
+              @if($blog->content !== strip_tags($blog->content))
+                {!! $blog->content !!}
+              @else
+                {!! nl2br(e($blog->content)) !!}
+              @endif
+            </div>
             
             <div class="about-author d-flex p-5 bg-light mt-5">
               @if($blog->author_image)
@@ -84,5 +90,57 @@
         </div>
       </div>
     </section> <!-- .section -->
+
+    <style>
+      .blog-content {
+        line-height: 1.8;
+        color: #4a4a4a;
+      }
+      .blog-content h2,
+      .blog-content h3,
+      .blog-content h4 {
+        margin-top: 1.75rem;
+        margin-bottom: 1rem;
+        color: #1a1a1a;
+      }
+      .blog-content p {
+        margin-bottom: 1.25rem;
+      }
+      .blog-content ul,
+      .blog-content ol {
+        margin-bottom: 1.25rem;
+        padding-left: 1.5rem;
+      }
+      .blog-content li {
+        margin-bottom: 0.5rem;
+      }
+      .blog-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 6px;
+        margin: 1rem 0;
+      }
+      .blog-content blockquote {
+        border-left: 4px solid #0d78b8;
+        padding-left: 1rem;
+        margin: 1.5rem 0;
+        color: #555;
+        font-style: italic;
+      }
+      .blog-content a {
+        color: #0d78b8;
+        text-decoration: underline;
+      }
+      .blog-content table {
+        width: 100%;
+        margin-bottom: 1.25rem;
+        border-collapse: collapse;
+      }
+      .blog-content table td,
+      .blog-content table th {
+        border: 1px solid #dee2e6;
+        padding: 0.5rem 0.75rem;
+      }
+    </style>
 
  </x-landing-layout>

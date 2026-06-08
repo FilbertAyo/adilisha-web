@@ -39,7 +39,7 @@
                         <div class="mb-3">
                             <label for="content" class="form-label">Content <span class="text-danger">*</span></label>
                             <textarea class="form-control @error('content') is-invalid @enderror" 
-                                      id="content" name="content" rows="15" required>{{ old('content') }}</textarea>
+                                      id="content" name="content" rows="15">{{ old('content') }}</textarea>
                             @error('content')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -144,6 +144,7 @@
     </div>
 
     @push('scripts')
+    @include('admin.blog.partials.tinymce-content')
     <script>
         // Toggle author sections
         document.querySelectorAll('input[name="author_type"]').forEach(radio => {
