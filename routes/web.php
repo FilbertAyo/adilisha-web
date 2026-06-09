@@ -120,14 +120,23 @@ Route::prefix('resources')->group(function () {
 
     Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('resources.reports');
 
-    Route::get('/publications', function () {
-        return view('landing.resources.publications');
-    })->name('resources.publications');
+    Route::redirect('/publications', '/resources/reports')->name('resources.publications');
 });
 
-// Reports routes
+// Publications / Reports routes
 Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
-Route::get('/reports/{report}/download', [\App\Http\Controllers\ReportController::class, 'download'])->name('reports.download');
+
+Route::post('/publications/{report}/request-access', [\App\Http\Controllers\PublicationAccessRequestController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('publications.request-access');
+
+Route::get('/publications/access/{token}', [\App\Http\Controllers\PublicationAccessController::class, 'download'])
+    ->name('publications.access.download');
+Route::get('/publications/access/{token}/view', [\App\Http\Controllers\PublicationAccessController::class, 'view'])
+    ->name('publications.access.view');
+
+Route::get('/publications/{report}/download', [\App\Http\Controllers\PublicationAccessController::class, 'openDownload'])
+    ->name('publications.download');
 
 Route::prefix('what-we-do')->group(function () {
     Route::get('/stem-labs', function () {
@@ -176,7 +185,19 @@ Route::get('/dashboard', function () {
         'partnership_proposals_total' => \App\Models\PartnershipProposal::count(),
         'partnership_proposals_pending' => \App\Models\PartnershipProposal::query()->where('status', 'submitted')->count(),
         'partnership_proposals_approved' => \App\Models\PartnershipProposal::query()->where('status', 'approved')->count(),
+        'publications_total' => \App\Models\Report::count(),
+        'publications_published' => \App\Models\Report::published()->count(),
+        'publication_requests_total' => \App\Models\PublicationAccessRequest::count(),
+        'publication_requests_pending' => \App\Models\PublicationAccessRequest::query()->where('status', 'pending')->count(),
+        'publication_requests_approved' => \App\Models\PublicationAccessRequest::query()->where('status', 'approved')->count(),
+        'publication_requests_rejected' => \App\Models\PublicationAccessRequest::query()->where('status', 'rejected')->count(),
     ];
+
+    $mostRequestedPublications = \App\Models\Report::query()
+        ->where('request_count', '>', 0)
+        ->orderByDesc('request_count')
+        ->limit(5)
+        ->get();
 
     // Recent items
     $recentBlogs = \App\Models\Blog::with('user')
@@ -260,6 +281,7 @@ Route::get('/dashboard', function () {
         'recentRecruitmentApplications' => $recentRecruitmentApplications,
         'shortlistedApplications' => $shortlistedApplications,
         'recentPartnershipProposals' => $recentPartnershipProposals,
+        'mostRequestedPublications' => $mostRequestedPublications,
         'activeUsers' => $activeUsers,
         'viewsLabels' => $viewsLabels,
         'viewsData' => $viewsData,
@@ -305,8 +327,29 @@ Route::middleware('auth')->group(function () {
         // Admin Blog Management
         Route::resource('blog', \App\Http\Controllers\Admin\BlogController::class);
 
-        // Admin Reports Management
+        // Admin Publications Management
+        Route::get('reports/{report}/download-document', [\App\Http\Controllers\Admin\ReportController::class, 'downloadDocument'])
+            ->name('reports.download-document');
+        Route::get('reports/{report}/view-document', [\App\Http\Controllers\Admin\ReportController::class, 'viewDocument'])
+            ->name('reports.view-document');
         Route::resource('reports', \App\Http\Controllers\Admin\ReportController::class);
+
+        Route::prefix('publication-access-requests')->name('publication-access-requests.')->group(function () {
+            Route::get('/', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'index'])
+                ->name('index');
+            Route::get('{publicationAccessRequest}', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'show'])
+                ->name('show');
+            Route::patch('{publicationAccessRequest}/status', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'updateStatus'])
+                ->name('status');
+            Route::patch('{publicationAccessRequest}/notes', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'updateNotes'])
+                ->name('notes');
+            Route::post('{publicationAccessRequest}/resend-link', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'resendAccessLink'])
+                ->name('resend-link');
+            Route::post('{publicationAccessRequest}/revoke-token', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'revokeToken'])
+                ->name('revoke-token');
+            Route::get('{publicationAccessRequest}/custom-document', [\App\Http\Controllers\Admin\PublicationAccessRequestController::class, 'downloadCustomDocument'])
+                ->name('custom-document');
+        });
 
         // Admin Recruitment Management
         Route::prefix('recruitment')->name('recruitment.')->group(function () {

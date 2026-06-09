@@ -118,8 +118,11 @@
                         <div class="card-body">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div>
-                                    <p class="text-muted mb-1 small">Reports</p>
-                                    <h4 class="mb-0">{{ $stats['reports_total'] }}</h4>
+                                    <p class="text-muted mb-1 small">Publications</p>
+                                    <h4 class="mb-0">{{ $stats['publications_total'] ?? $stats['reports_total'] }}</h4>
+                                    <small class="text-success">
+                                        <i class="ti ti-eye"></i> {{ $stats['publications_published'] ?? 0 }} Published
+                                    </small>
                                 </div>
                                 <div class="avatar-lg bg-light-primary rounded-circle d-flex align-items-center justify-content-center">
                                     <i class="ti ti-file-text text-primary" style="font-size: 24px;"></i>
@@ -253,6 +256,22 @@
                 </div>
             @endif
 
+            @if(($stats['publication_requests_pending'] ?? 0) > 0)
+                <div class="mb-3">
+                    <div class="alert alert-info alert-dismissible fade show d-flex align-items-center" role="alert">
+                        <i class="ti ti-lock-access fs-4 me-3 flex-shrink-0"></i>
+                        <div class="flex-grow-1">
+                            <strong>Publication access</strong> —
+                            {{ $stats['publication_requests_pending'] }} pending
+                            {{ Str::plural('request', $stats['publication_requests_pending']) }} waiting for review.
+                            <a href="{{ route('admin.publication-access-requests.index', ['status' => 'pending']) }}"
+                               class="alert-link fw-semibold">Open queue</a>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+
             <div class="row mb-4">
                 <div class="col-md-6 col-xl-4">
                     <div class="card border shadow-none mb-3">
@@ -303,6 +322,60 @@
                                     <i class="ti ti-rosette-discount-check text-success" style="font-size: 26px;"></i>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6 col-xl-2">
+                    <div class="card border shadow-none mb-3">
+                        <div class="card-body">
+                            <p class="text-muted mb-1 small">Access Requests</p>
+                            <h4 class="mb-0">{{ $stats['publication_requests_total'] ?? 0 }}</h4>
+                            <small class="text-muted">All time</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-2">
+                    <div class="card border shadow-none mb-3">
+                        <div class="card-body">
+                            <p class="text-muted mb-1 small">Pending</p>
+                            <h4 class="mb-0">{{ $stats['publication_requests_pending'] ?? 0 }}</h4>
+                            <small class="text-warning"><i class="ti ti-clock"></i> Awaiting review</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-2">
+                    <div class="card border shadow-none mb-3">
+                        <div class="card-body">
+                            <p class="text-muted mb-1 small">Approved</p>
+                            <h4 class="mb-0">{{ $stats['publication_requests_approved'] ?? 0 }}</h4>
+                            <small class="text-success"><i class="ti ti-check"></i> Granted</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-2">
+                    <div class="card border shadow-none mb-3">
+                        <div class="card-body">
+                            <p class="text-muted mb-1 small">Rejected</p>
+                            <h4 class="mb-0">{{ $stats['publication_requests_rejected'] ?? 0 }}</h4>
+                            <small class="text-danger"><i class="ti ti-x"></i> Declined</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-xl-4">
+                    <div class="card border shadow-none mb-3 h-100">
+                        <div class="card-body">
+                            <p class="text-muted mb-2 small">Most Requested Publications</p>
+                            @forelse($mostRequestedPublications ?? [] as $publication)
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small text-truncate me-2">{{ $publication->title }}</span>
+                                    <span class="badge bg-primary">{{ $publication->request_count }}</span>
+                                </div>
+                            @empty
+                                <span class="text-muted small">No requests yet</span>
+                            @endforelse
                         </div>
                     </div>
                 </div>

@@ -61,7 +61,14 @@
             <li class="pc-item">
               <a href="{{ route('admin.reports.index') }}" class="pc-link">
                 <span class="pc-micon"><i class="ti ti-file-text"></i></span>
-                <span class="pc-mtext">Reports</span>
+                <span class="pc-mtext">Publications</span>
+              </a>
+            </li>
+
+            <li class="pc-item">
+              <a href="{{ route('admin.publication-access-requests.index') }}" class="pc-link">
+                <span class="pc-micon"><i class="ti ti-lock-access"></i></span>
+                <span class="pc-mtext">Access Requests</span>
               </a>
             </li>
 

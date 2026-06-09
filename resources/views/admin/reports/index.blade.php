@@ -3,30 +3,28 @@
         <div class="col-md-12 col-xl-12">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h5 class="mb-0">Reports & Documents Management</h5>
-                    <p class="text-muted mb-0">Manage annual reports, documents, and publications</p>
+                    <h5 class="mb-0">Publications Management</h5>
+                    <p class="text-muted mb-0">Manage publications and gated document access</p>
                 </div>
                 <a href="{{ route('admin.reports.create') }}" class="btn btn-primary">
-                    <i class="ti ti-plus me-1"></i> Upload New Report
+                    <i class="ti ti-plus me-1"></i> Upload Publication
                 </a>
             </div>
 
-        
             <div class="card">
                 <div class="card-body">
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover" id="reportsTable">
                             <thead>
                                 <tr>
-                                    <th style="width: 5%;">ID</th>
-                                    <th style="width: 25%;">Title</th>
-                                    <th style="width: 10%;">Category</th>
-                                    <th style="width: 8%;">Year</th>
-                                    <th style="width: 10%;">File Size</th>
-                                    <th style="width: 10%;">Downloads</th>
-                                    <th style="width: 8%;">Featured</th>
-                                    <th style="width: 12%;">Published</th>
-                                    <th style="width: 12%;">Actions</th>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Requests</th>
+                                    <th>Downloads</th>
+                                    <th>Published</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -36,8 +34,8 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 @if($report->thumbnail_path)
-                                                    <img src="{{ asset('storage/' . $report->thumbnail_path) }}" 
-                                                         alt="{{ $report->title }}" 
+                                                    <img src="{{ asset('storage/' . $report->thumbnail_path) }}"
+                                                         alt="{{ $report->title }}"
                                                          style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px; margin-right: 12px;">
                                                 @else
                                                     <i class="ti ti-file-type-pdf text-danger me-2" style="font-size: 24px;"></i>
@@ -51,37 +49,42 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="badge bg-info">{{ ucfirst($report->category) }}</span>
-                                        </td>
-                                        <td>{{ $report->year ?? 'N/A' }}</td>
-                                        <td>{{ $report->file_size }}</td>
-                                        <td>
-                                            <span class="badge bg-secondary">{{ $report->download_count }}</span>
+                                            <span class="badge bg-info">{{ $report->category_label }}</span>
                                         </td>
                                         <td>
-                                            @if($report->is_featured)
-                                                <span class="badge bg-warning">Featured</span>
+                                            @if($report->status === \App\Models\Report::STATUS_PUBLISHED)
+                                                <span class="badge bg-success">Published</span>
                                             @else
-                                                <span class="badge bg-light text-dark">No</span>
+                                                <span class="badge bg-secondary">Draft</span>
+                                            @endif
+                                            <br>
+                                            @if($report->isOpen())
+                                                <span class="badge bg-light text-dark mt-1"><i class="ti ti-lock-open"></i> Open</span>
+                                            @else
+                                                <span class="badge bg-light text-dark mt-1"><i class="ti ti-lock"></i> Restricted</span>
                                             @endif
                                         </td>
+                                        <td><span class="badge bg-primary">{{ $report->request_count }}</span></td>
+                                        <td><span class="badge bg-secondary">{{ $report->download_count }}</span></td>
                                         <td>{{ $report->published_date ? $report->published_date->format('M d, Y') : 'N/A' }}</td>
                                         <td>
                                             <div class="btn-group" role="group">
-                                                <a href="{{ asset('storage/' . $report->file_path) }}" 
-                                                   target="_blank"
-                                                   class="btn btn-sm btn-success" 
-                                                   title="View PDF">
-                                                    <i class="ti ti-eye"></i>
-                                                </a>
-                                                <a href="{{ route('admin.reports.edit', $report->id) }}" 
-                                                   class="btn btn-sm btn-info" 
+                                                @if($report->file_path)
+                                                    <a href="{{ route('admin.reports.view-document', $report) }}"
+                                                       target="_blank"
+                                                       class="btn btn-sm btn-success"
+                                                       title="View PDF">
+                                                        <i class="ti ti-eye"></i>
+                                                    </a>
+                                                @endif
+                                                <a href="{{ route('admin.reports.edit', $report->id) }}"
+                                                   class="btn btn-sm btn-info"
                                                    title="Edit">
                                                     <i class="ti ti-edit"></i>
                                                 </a>
-                                                <button type="button" 
-                                                        class="btn btn-sm btn-danger" 
-                                                        onclick="confirmDelete({{ $report->id }}, '{{ $report->title }}')"
+                                                <button type="button"
+                                                        class="btn btn-sm btn-danger"
+                                                        onclick="confirmDelete({{ $report->id }}, '{{ addslashes($report->title) }}')"
                                                         title="Delete">
                                                     <i class="ti ti-trash"></i>
                                                 </button>
@@ -90,7 +93,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="9" class="text-center">No reports found</td>
+                                        <td colspan="8" class="text-center">No publications found</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -107,7 +110,6 @@
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -139,7 +141,6 @@
             new bootstrap.Modal(document.getElementById('deleteModal')).show();
         }
 
-        // Initialize DataTable if available
         $(document).ready(function() {
             if ($.fn.DataTable) {
                 $('#reportsTable').DataTable({
@@ -154,4 +155,3 @@
     </script>
     @endpush
 </x-app-layout>
-
