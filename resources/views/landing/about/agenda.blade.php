@@ -137,5 +137,59 @@
     </section>
 
    
+    <section class="ftco-section pt-0 mt-5">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12 ftco-animate text-center">
+                    <h2 class="mb-3">Read the Full Agenda</h2>
+                
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12 ftco-animate">
+                    <div id="agenda-flipbook"
+                         class="agenda-flipbook"
+                         tabindex="0"
+                         role="region"
+                         aria-label="Adilisha Agenda 2049 interactive document"
+                         data-pdf-url="{{ route('agenda-2049.document') }}"
+                         data-download-url="{{ route('agenda-2049.document') }}"
+                         data-worker-url="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
+
+                        {{-- Stage: the book only (controls/thumbnails intentionally hidden) --}}
+                        <div class="agenda-flipbook__stage" style="display:none;">
+                            <div class="agenda-flipbook__book-area">
+                                <div class="agenda-flipbook__zoom">
+                                    <div id="agenda-book"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Loading / fallback --}}
+                        <div class="agenda-flipbook__status" role="status" aria-live="polite">
+                            <div class="spinner" aria-hidden="true"></div>
+                            <p class="agenda-flipbook__progress">Loading document…</p>
+                        </div>
+                    </div>
+
+               
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @push('head')
+        <link rel="stylesheet" href="{{ asset('front-end/css/agenda-flipbook.css') }}">
+    @endpush
+
+    @push('scripts')
+        {{-- PDF rendering engine (renders pages to canvas on demand) --}}
+        <script defer src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+        {{-- Realistic page-turn engine --}}
+        <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+        {{-- Viewer logic (must load after the two libraries above) --}}
+        <script defer src="{{ asset('front-end/js/agenda-flipbook.js') }}"></script>
+    @endpush
 
 </x-landing-layout>

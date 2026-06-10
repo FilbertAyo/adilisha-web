@@ -2,10 +2,10 @@
 
 use App\Http\Controllers\Landing\ContactController;
 use App\Http\Controllers\Landing\PartnershipController;
-use App\Mail\ContactMail;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SitemapController;
+use App\Mail\ContactMail;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 
@@ -86,6 +86,11 @@ Route::get('/our-team/{team:name}', function (\App\Models\Team $team) {
 Route::get('/agenda-2049', function () {
     return view('landing.about.agenda');
 })->name('agenda-2049');
+
+// Secure inline stream of the Agenda 2049 PDF (powers the flipbook viewer).
+Route::get('/agenda-2049/document', [\App\Http\Controllers\Landing\AgendaDocumentController::class, 'stream'])
+    ->middleware('throttle:60,1')
+    ->name('agenda-2049.document');
 
 Route::get('/blog', [\App\Http\Controllers\Landing\BlogController::class, 'index'])->name('blog');
 Route::get('/blog/{slug}', [\App\Http\Controllers\Landing\BlogController::class, 'show'])->name('blog.show');
