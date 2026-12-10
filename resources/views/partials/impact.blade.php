@@ -56,9 +56,51 @@
     font-size: 0.94rem;
   }
 
-  /* KPI cards (icon + centered number; no image) */
+  /* KPI cards with image + centered number */
+  .impact-kpi-card {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    margin-bottom: 0 !important;
+  }
+
+  .impact-kpi-card .impact-img-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    width: 100%;
+    background: #eef3f7;
+    border-bottom: 1px dashed #b7c6d6;
+    color: #6b7c8f;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .impact-kpi-card .impact-img-slot:hover {
+    color: #3d4f63;
+    text-decoration: none;
+  }
+
+  .impact-kpi-card .impact-img-slot__name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #3d4f63;
+    margin-bottom: 0.25rem;
+  }
+
+  .impact-kpi-card .impact-img-slot__hint {
+    font-size: 0.82rem;
+    color: #7a8b9c;
+  }
+
   .impact-kpi-card .text {
     text-align: center;
+  }
+
+  /* Tighten gap between impact cards and the video below */
+  section.ftco-section.impact-section {
+    padding-bottom: 1.5em;
   }
 
   @media (min-width: 768px) {
@@ -103,7 +145,7 @@
   }
 </style>
 
-<section class="ftco-section">
+<section class="ftco-section impact-section">
   <div class="container">
     <div class="row mb-4 pb-2">
       <div class="col-md-12 heading-section ftco-animate">
@@ -136,28 +178,26 @@
     <div class="row">
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="STEM Labs Established">
+            <span class="impact-img-slot__name">Image 1</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
             <div class="impact-kpi-number">4</div>
             <h3 class="heading">STEM Labs Established</h3>
-            <p class="impact-card-copy" >Physical spaces built to strengthen practical science and technology learning.</p>
+            <p class="impact-card-copy">Physical spaces built to strengthen practical science and technology learning.</p>
           </div>
         </div>
       </div>
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Active STEM Clubs">
+            <span class="impact-img-slot__name">Image 2</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
-            <div class="impact-kpi-number">146</div>
+            <div class="impact-kpi-number">200</div>
             <h3 class="heading">Active STEM Clubs</h3>
             <p class="impact-card-copy">School clubs driving regular student participation in applied STEM activities.</p>
           </div>
@@ -166,13 +206,12 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Students Mentored">
+            <span class="impact-img-slot__name">Image 3</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
-            <div class="impact-kpi-number">2,800</div>
+            <div class="impact-kpi-number">3,995</div>
             <h3 class="heading">Students Mentored</h3>
             <p class="impact-card-copy">Learners connected with mentors and career-focused STEM role models.</p>
           </div>
@@ -181,13 +220,12 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Community Members Reached">
+            <span class="impact-img-slot__name">Image 4</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
-            <div class="impact-kpi-number">5,000</div>
+            <div class="impact-kpi-number">7k+</div>
             <h3 class="heading">Community Members Reached</h3>
             <p class="impact-card-copy">Parents, leaders, and local stakeholders engaged through STEM initiatives.</p>
           </div>
@@ -196,13 +234,12 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Pupils Supported">
+            <span class="impact-img-slot__name">Image 5</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
-            <div class="impact-kpi-number">5,000</div>
+            <div class="impact-kpi-number">15k+</div>
             <h3 class="heading">Pupils Supported</h3>
             <p class="impact-card-copy">Children strengthened with essential foundational literacy and numeracy skills.</p>
           </div>
@@ -211,12 +248,11 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
+          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Increase in Girls' Participation">
+            <span class="impact-img-slot__name">Image 6</span>
+            <span class="impact-img-slot__hint">Place impact image here</span>
+          </a>
           <div class="text p-4 d-block">
-            <a href="{{ route('impact.stories') }}" class="d-inline-block mb-2" aria-label="View impact details">
-              <div class="border border-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width:34px;height:34px;">
-                <span class="icon-check text-primary" style="font-size:16px;"></span>
-              </div>
-            </a>
             <div class="impact-kpi-number">60%</div>
             <h3 class="heading">Increase in Girls' Participation</h3>
             <p class="impact-card-copy">Progress in advancing gender equity across STEM learning opportunities.</p>

@@ -1,3 +1,22 @@
+<style>
+  .ftco-intro .block-18.color-3 {
+    border-top-left-radius: 18px;
+    border-bottom-left-radius: 18px;
+  }
+
+  .ftco-intro .block-18.color-1 {
+    border-top-right-radius: 18px;
+    border-bottom-right-radius: 18px;
+  }
+
+  @media (max-width: 767.98px) {
+    .ftco-intro .block-18.color-3,
+    .ftco-intro .block-18.color-1 {
+      border-radius: 18px;
+    }
+  }
+</style>
+
 <section class="ftco-counter ftco-intro" id="section-counter">
         <div class="container">
             <div class="row no-gutters">
