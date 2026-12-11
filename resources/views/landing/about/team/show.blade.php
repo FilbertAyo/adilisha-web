@@ -3,14 +3,18 @@
         <style>
             .team-show-image-wrap {
                 background: #f8f9fa;
-                border-radius: 10px;
+                border-radius: 12px;
                 overflow: hidden;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+                max-width: 380px;
+                margin: 0 auto;
             }
             .team-show-image {
+                display: block;
                 width: 100%;
-                aspect-ratio: 1/1;
+                aspect-ratio: 4 / 5;
                 object-fit: cover;
-                object-position: center;
+                object-position: center 20%;
             }
             .team-show-description {
                 white-space: pre-line;

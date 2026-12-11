@@ -10,13 +10,16 @@
         <style>
           .team-card-clickable {
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #e2e8f0;
+            box-shadow: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
             height: 100%;
           }
           .team-card-clickable:hover,
           .team-card-clickable:focus {
             transform: translateY(-4px);
-            box-shadow: 0 8px 22px rgba(18, 108, 191, 0.12);
+            border-color: #126cbf;
+            box-shadow: none;
           }
           .team-description-preview {
             display: -webkit-box;
@@ -62,7 +65,7 @@
                     loading="lazy"
                     data-fallback="{{ asset('front-end/images/person_1.jpg') }}"
                     class="team-profile-img"
-                    style="width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0;"
+                    style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%; opacity: 0;"
                   >
                 </div>
                 <div class="info text-center">

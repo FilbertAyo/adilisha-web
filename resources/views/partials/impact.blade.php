@@ -82,6 +82,15 @@
     text-decoration: none;
   }
 
+  .impact-kpi-card .impact-img-media {
+    display: block;
+    height: 200px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
   .impact-kpi-card .impact-img-slot__name {
     font-size: 1.05rem;
     font-weight: 700;
@@ -178,10 +187,7 @@
     <div class="row">
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="STEM Labs Established">
-            <span class="impact-img-slot__name">Image 1</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-labs.jpg') }}');" aria-label="STEM Labs Established"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">4</div>
             <h3 class="heading">STEM Labs Established</h3>
@@ -192,10 +198,7 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Active STEM Clubs">
-            <span class="impact-img-slot__name">Image 2</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-clubs.jpg') }}');" aria-label="Active STEM Clubs"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">200</div>
             <h3 class="heading">Active STEM Clubs</h3>
@@ -206,10 +209,7 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Students Mentored">
-            <span class="impact-img-slot__name">Image 3</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-mentored.jpg') }}');" aria-label="Students Mentored"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">3,995</div>
             <h3 class="heading">Students Mentored</h3>
@@ -220,10 +220,7 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Community Members Reached">
-            <span class="impact-img-slot__name">Image 4</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-community.jpg') }}');" aria-label="Community Members Reached"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">7k+</div>
             <h3 class="heading">Community Members Reached</h3>
@@ -234,10 +231,7 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Pupils Supported">
-            <span class="impact-img-slot__name">Image 5</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-pupils.jpg') }}');" aria-label="Pupils Supported"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">15k+</div>
             <h3 class="heading">Pupils Supported</h3>
@@ -248,10 +242,7 @@
 
       <div class="col-sm-6 col-lg-4 d-flex mb-4 ftco-animate">
         <div class="blog-entry align-self-stretch w-100 impact-kpi-card">
-          <a href="{{ route('impact.stories') }}" class="impact-img-slot" aria-label="Increase in Girls' Participation">
-            <span class="impact-img-slot__name">Image 6</span>
-            <span class="impact-img-slot__hint">Place impact image here</span>
-          </a>
+          <a href="{{ route('impact.stories') }}" class="impact-img-media" style="background-image: url('{{ asset('front-end/images/impact-girls.jpg') }}');" aria-label="Increase in Girls' Participation"></a>
           <div class="text p-4 d-block">
             <div class="impact-kpi-number">60%</div>
             <h3 class="heading">Increase in Girls' Participation</h3>

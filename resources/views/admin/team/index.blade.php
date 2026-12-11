@@ -34,7 +34,7 @@
                                         <td>
                                             @if($team->profile_image)
                                                 <img src="{{ asset('storage/' . $team->profile_image) }}" alt="{{ $team->name }}" 
-                                                     style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                                                     style="width: 48px; height: 60px; object-fit: cover; object-position: center 20%; border-radius: 4px;">
                                             @else
                                                 <span class="text-muted">No image</span>
                                             @endif
@@ -148,7 +148,7 @@
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="mb-3">
-                            <label for="create_profile_image" class="form-label">Profile Image (Square, Recommended: 500x500px)</label>
+                            <label for="create_profile_image" class="form-label">Profile Image (4:5 Portrait, Recommended: 1080x1350px)</label>
                             <input type="file" class="form-control" id="create_profile_image" name="profile_image" accept="image/*">
                             <small class="text-muted">Accepted formats: JPG, PNG, GIF. Max size: 2MB</small>
                             <div class="invalid-feedback"></div>
@@ -236,7 +236,7 @@
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="mb-3">
-                            <label for="edit_profile_image" class="form-label">Profile Image (Square, Recommended: 500x500px)</label>
+                            <label for="edit_profile_image" class="form-label">Profile Image (4:5 Portrait, Recommended: 1080x1350px)</label>
                             <input type="file" class="form-control" id="edit_profile_image" name="profile_image" accept="image/*">
                             <small class="text-muted">Leave empty to keep current image. Accepted formats: JPG, PNG, GIF. Max size: 2MB</small>
                             <div id="edit_current_image" class="mt-2"></div>
@@ -391,7 +391,7 @@
             // Show current image
             const currentImageDiv = document.getElementById('edit_current_image');
             if (team.profile_image) {
-                currentImageDiv.innerHTML = `<img src="{{ asset('storage') }}/${team.profile_image}" alt="Current image" style="max-width: 150px; max-height: 150px; object-fit: cover; border-radius: 4px;">`;
+                currentImageDiv.innerHTML = `<img src="{{ asset('storage') }}/${team.profile_image}" alt="Current image" style="width: 120px; height: 150px; object-fit: cover; object-position: center 20%; border-radius: 6px;">`;
             } else {
                 currentImageDiv.innerHTML = '<span class="text-muted">No image</span>';
             }

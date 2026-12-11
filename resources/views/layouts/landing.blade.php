@@ -76,8 +76,7 @@
         
         /* Optimize image rendering */
         .staff .img img {
-            image-rendering: -webkit-optimize-contrast;
-            image-rendering: crisp-edges;
+            image-rendering: auto;
             will-change: opacity;
         }
     </style>

@@ -163,6 +163,15 @@
     color: #7a8b9c;
   }
 
+  .stem-img-media {
+    min-height: 200px;
+    width: 100%;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
   /* Club visits video template */
   .stem-visits-template {
     border: 2px dashed #c5d3e0;
@@ -321,7 +330,7 @@
   </section>
 
   <!-- VutaMdogo — text first, collage below -->
-  <section class="stem-page-section bg-light">
+  <section id="vutamdogo" class="stem-page-section bg-light" style="scroll-margin-top: 90px;">
     <div class="container">
       <div class="stem-vuta__header">
         <span class="stem-intro__kicker">Primary STEM Model</span>
@@ -342,7 +351,7 @@
   </section>
 
   <!-- Chomoza STEM Project -->
-  <section class="stem-page-section">
+  <section id="chomoza" class="stem-page-section" style="scroll-margin-top: 90px;">
     <div class="container">
       <div class="row align-items-start mb-4">
         <div class="col-lg-5 mb-4 mb-lg-0 pr-lg-4">
@@ -358,68 +367,60 @@
         </div>
       </div>
 
-      {{-- Replace these slots with Chomoza images later --}}
       <div class="row">
         <div class="col-md-4 mb-3 mb-md-0">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 1</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-1.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 1"></div>
         </div>
         <div class="col-md-4 mb-3 mb-md-0">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 2</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-2.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 2"></div>
         </div>
         <div class="col-md-4">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 3</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-3.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 3"></div>
         </div>
       </div>
       <div class="row mt-3">
         <div class="col-md-4 mb-3 mb-md-0">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 4</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-4.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 4"></div>
         </div>
         <div class="col-md-4 mb-3 mb-md-0">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 5</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-5.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 5"></div>
         </div>
         <div class="col-md-4">
-          <div class="stem-img-slot">
-            <span class="stem-img-slot__name">Image 6</span>
-            <span class="stem-img-slot__hint">Place Chomoza image here</span>
-          </div>
+          <div class="stem-img-media"
+               style="background-image: url('{{ asset('front-end/images/chomoza-6.jpg') }}');"
+               role="img" aria-label="Chomoza STEM Club activity 6"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Club visits video template -->
+  <!-- Club visits video section -->
   <section class="stem-page-section stem-page-section--tight bg-light">
     <div class="container">
       <div class="stem-visits-template">
-        <span class="stem-visits-template__label">Template · STEM Club Visits</span>
+        <span class="stem-visits-template__label">STEM Club Visits</span>
         <div class="stem-visits-layout">
-          <div class="stem-video-slot" role="img" aria-label="Club visit video placeholder">
+          <div class="stem-video-slot" role="img" aria-label="STEM club visits highlight video">
             {{-- Replace this slot with a click-to-play video later --}}
             <div class="stem-video-slot__play" aria-hidden="true"></div>
             <div class="stem-video-slot__caption">
-              Short video slot, click to play club visit footage
+              Highlights from our STEM club visits across partner schools
             </div>
           </div>
           <div>
             <h2 class="stem-page-title">Club Visits</h2>
             <p class="stem-page-copy mb-0">
-              {{-- Replace this copy with visit story text later --}}
-              Add a short story here about visits to STEM clubs, what students are building, moments from the field, and highlights from the sessions.
+              Through regular visits to our partner schools, our team works directly with students and teachers to guide hands-on experiments, robotics builds, and collaborative problem-solving sessions—bringing STEM learning to life in every club.
             </p>
           </div>
         </div>

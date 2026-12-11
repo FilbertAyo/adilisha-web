@@ -7435,8 +7435,9 @@ h1, h2, h3, h4, h5,
     top: 0;
     margin-top: -130px;
     background: #fff !important;
-    -webkit-box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1); }
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
     .ftco-navbar-light.scrolled .nav-item.active > a {
       color: #0077b6 !important; }
     .ftco-navbar-light.scrolled .nav-item.cta > a {
@@ -7549,8 +7550,8 @@ h1, h2, h3, h4, h5,
 
 .hero-wrap2 {
   width: 100%;
-  height: 400px;
-  min-height: 400px;
+  height: 260px;
+  min-height: 260px;
   position: relative; }
   .hero-wrap2 .overlay {
     position: absolute;
@@ -7563,8 +7564,8 @@ h1, h2, h3, h4, h5,
     background: #000; }
   @media (max-width: 767.98px) {
     .hero-wrap2 {
-      height: 300px;
-      min-height: 300px; } }
+      height: 200px;
+      min-height: 200px; } }
 
 .slider-text {
   color: #fff;
@@ -7578,10 +7579,20 @@ h1, h2, h3, h4, h5,
       height: 540px;
       min-height: 320px; } }
   .hero-wrap2 .slider-text {
-    height: 400px; }
+    height: 260px; }
     @media (max-width: 767.98px) {
       .hero-wrap2 .slider-text {
-        height: 300px; } }
+        height: 200px; } }
+  .hero-wrap2 .slider-text .breadcrumbs {
+    font-size: 11px;
+    margin-bottom: 10px; }
+  .hero-wrap2 .slider-text h1,
+  .hero-wrap2 .slider-text .bread {
+    font-size: 38px; }
+    @media (max-width: 991.98px) {
+      .hero-wrap2 .slider-text h1,
+      .hero-wrap2 .slider-text .bread {
+        font-size: 28px; } }
   .slider-text h1 {
     font-size: 60px;
     color: #fff;
@@ -7964,13 +7975,12 @@ h1, h2, h3, h4, h5,
 .staff {
   padding: 25px;
   background: #fff;
-  -webkit-box-shadow: 0px 3px 66px -24px rgba(0, 0, 0, 0.2);
-  -moz-box-shadow: 0px 3px 66px -24px rgba(0, 0, 0, 0.2);
-  box-shadow: 0px 3px 66px -24px rgba(0, 0, 0, 0.2);
-  -webkit-border-radius: 4px;
-  -moz-border-radius: 4px;
-  -ms-border-radius: 4px;
-  border-radius: 4px; }
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  border-radius: 8px; }
   @media (max-width: 767.98px) {
     .staff {
       margin-bottom: 30px; } }
@@ -8016,10 +8026,12 @@ h1, h2, h3, h4, h5,
 
 /* Team Card Vertical Layout */
 .staff.w-100 .img {
-  width: 150px;
-  height: 150px;
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
   margin: 0 auto 20px;
-  border: 4px solid #f0f0f0;
+  border: 5px solid #f0f0f0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
   -ms-border-radius: 50%;
