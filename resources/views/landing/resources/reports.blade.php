@@ -40,30 +40,20 @@
         <div class="row mt-5">
           @foreach($reports as $report)
             <div class="col-md-6 col-lg-4 ftco-animate mb-4">
-              <div class="card border-0 shadow-sm h-100 publication-card">
+              <div class="card h-100 publication-card" style="border: 1px solid #e5e7eb; box-shadow: none; border-radius: 4px;">
                 @if($report->thumbnail_path)
-                  <div style="height: 220px; overflow: hidden; border-radius: 8px 8px 0 0;">
+                  <div style="height: 220px; overflow: hidden; border-radius: 4px 4px 0 0;">
                     <img src="{{ $report->thumbnail_url }}"
                          alt="{{ $report->title }}"
                          style="width: 100%; height: 100%; object-fit: cover;">
                   </div>
                 @else
-                  <div class="bg-primary" style="height: 220px; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center;">
+                  <div class="bg-primary" style="height: 220px; border-radius: 4px 4px 0 0; display: flex; align-items: center; justify-content: center;">
                     <i class="icon-file-text text-white" style="font-size: 64px; opacity: 0.8;"></i>
                   </div>
                 @endif
 
                 <div class="card-body d-flex flex-column">
-                  <div class="mb-2">
-                    <span class="badge badge-info" style="font-size: 11px;">{{ $report->category_label }}</span>
-                    @if($report->year)
-                      <span class="badge badge-secondary ml-1" style="font-size: 11px;">{{ $report->year }}</span>
-                    @endif
-                    @if($report->is_featured)
-                      <span class="badge badge-warning ml-1" style="font-size: 10px;">Featured</span>
-                    @endif
-                  </div>
-
                   <h5 class="mb-2">{{ $report->title }}</h5>
 
                   <small class="text-muted d-block mb-2">

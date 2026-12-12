@@ -15,26 +15,6 @@
     
     <section class="ftco-section">
       <div class="container">
-        
-        <!-- Filter Section -->
-        <div class="row mb-4">
-          <div class="col-md-12">
-            <div class="mb-3">
-              <a href="{{ route('events') }}" class="btn btn-sm {{ !request('status') ? 'btn-primary' : 'btn-dark' }} mr-2">
-                All ({{ $counts['all'] }})
-              </a>
-              <a href="{{ route('events', ['status' => 'upcoming']) }}" class="btn btn-sm {{ request('status') == 'upcoming' ? 'btn-primary' : 'btn-dark' }} mr-2">
-                Upcoming ({{ $counts['upcoming'] }})
-              </a>
-              <a href="{{ route('events', ['status' => 'completed']) }}" class="btn btn-sm {{ request('status') == 'completed' ? 'btn-primary' : 'btn-dark' }}">
-                Completed ({{ $counts['completed'] }})
-              </a>
-            </div>
-            
-        
-          </div>
-        </div>
-
         <div class="row">
           @forelse($workshops as $workshop)
             <div class="col-md-4 d-flex ftco-animate">
@@ -45,17 +25,6 @@
                 <div class="text p-4 d-block">
                   <div class="meta mb-3">
                     <div><a href="#">{{ $workshop->formatted_date }}</a></div>
-                    <div>
-                      @if($workshop->type)
-                        <span class="badge badge-info">{{ ucfirst($workshop->type) }}</span>
-                      @endif
-                      @if($workshop->source)
-                        <span class="badge badge-{{ $workshop->source == 'internal' ? 'primary' : 'warning' }}">
-                          {{ $workshop->source == 'internal' ? 'Internal' : 'External' }}
-                        </span>
-                      @endif
-                      <span class="badge badge-{{ $workshop->status_badge_class }}">{{ ucfirst($workshop->status) }}</span>
-                    </div>
                   </div>
                   <h3 class="heading mb-4">
                     <a href="{{ route('events.show', $workshop->slug) }}">{{ $workshop->title }}</a>
