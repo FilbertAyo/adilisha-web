@@ -14,7 +14,7 @@
 
           <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-4">
             <li class="ftco-animate">
-              <a href="https://www.instagram.com/adilishatz/" target="_blank" rel="noopener">
+              <a href="https://www.instagram.com/adilishatz/" target="_blank" rel="noopener" aria-label="Instagram">
                 <span class="icon-instagram"></span>
               </a>
             </li>
@@ -28,8 +28,18 @@
               </a>
             </li>
             <li class="ftco-animate">
-              <a href="https://www.linkedin.com/company/78853309/admin/dashboard/" target="_blank" rel="noopener">
+              <a href="https://www.linkedin.com/company/78853309/" target="_blank" rel="noopener" aria-label="LinkedIn">
                 <span class="icon-linkedin"></span>
+              </a>
+            </li>
+            <li class="ftco-animate">
+              <a href="https://www.youtube.com/@THESTEMPODCAST-ll5xf" target="_blank" rel="noopener" aria-label="The STEM Podcast on YouTube">
+                <span class="icon-youtube-play"></span>
+              </a>
+            </li>
+            <li class="ftco-animate">
+              <a href="https://www.youtube.com/@STEMTV-AFRICA" target="_blank" rel="noopener" aria-label="STEM TV Africa on YouTube">
+                <span class="icon-youtube"></span>
               </a>
             </li>
           </ul>
