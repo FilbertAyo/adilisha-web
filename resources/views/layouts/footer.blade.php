@@ -33,13 +33,21 @@
               </a>
             </li>
             <li class="ftco-animate">
-              <a href="https://www.youtube.com/@THESTEMPODCAST-ll5xf" target="_blank" rel="noopener" aria-label="The STEM Podcast on YouTube">
-                <span class="icon-youtube-play"></span>
+              <a href="https://www.youtube.com/@THESTEMPODCAST-ll5xf" target="_blank" rel="noopener" aria-label="The STEM Podcast on YouTube" title="The STEM Podcast">
+                <span style="display: inline-flex; align-items: center; justify-content: center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.2 3.5-6.2 3.5z"/>
+                  </svg>
+                </span>
               </a>
             </li>
             <li class="ftco-animate">
-              <a href="https://www.youtube.com/@STEMTV-AFRICA" target="_blank" rel="noopener" aria-label="STEM TV Africa on YouTube">
-                <span class="icon-youtube"></span>
+              <a href="https://www.youtube.com/@STEMTV-AFRICA" target="_blank" rel="noopener" aria-label="STEM TV Africa on YouTube" title="STEM TV Africa">
+                <span style="display: inline-flex; align-items: center; justify-content: center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.2 3.5-6.2 3.5z"/>
+                  </svg>
+                </span>
               </a>
             </li>
           </ul>
