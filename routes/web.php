@@ -159,6 +159,10 @@ Route::prefix('what-we-do')->group(function () {
     Route::get('/teacher-training', function () {
         return view('landing.programs.teacher-training');
     })->name('what-we-do.teacher-training');
+
+    Route::get('/stem-fellowship', function () {
+        return view('landing.programs.stem-fellowship');
+    })->name('what-we-do.stem-fellowship');
 });
 
 Route::prefix('impact')->group(function () {

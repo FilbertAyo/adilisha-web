@@ -201,7 +201,10 @@
     position: relative;
     min-height: 280px;
     border-radius: 10px;
-    background: #1a2330;
+    background-color: #1a2330;
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
     border: 1px dashed #6b7c8f;
     display: flex;
     align-items: center;
@@ -410,7 +413,10 @@
       <div class="stem-visits-template">
         <span class="stem-visits-template__label">STEM Club Visits</span>
         <div class="stem-visits-layout">
-          <div class="stem-video-slot" role="img" aria-label="STEM club visits highlight video">
+          <div class="stem-video-slot"
+               style="background-image: url('{{ asset('front-end/images/club-visits.jpg') }}');"
+               role="img"
+               aria-label="A group of attentive school students sitting together during a STEM club visit">
             {{-- Replace this slot with a click-to-play video later --}}
             <div class="stem-video-slot__play" aria-hidden="true"></div>
             <div class="stem-video-slot__caption">

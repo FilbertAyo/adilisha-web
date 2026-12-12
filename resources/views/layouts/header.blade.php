@@ -173,6 +173,7 @@
             <a class="dropdown-item" href="{{ route('what-we-do.stem-labs') }}">Building STEM Labs</a>
             <a class="dropdown-item" href="{{ route('what-we-do.teacher-training') }}">Teachers Training</a>
             <a class="dropdown-item" href="{{ route('what-we-do.stem-podcast') }}">The STEM Podcast</a>
+            <a class="dropdown-item" href="{{ route('what-we-do.stem-fellowship') }}">STEM Fellowship</a>
           </div>
         </li>
 

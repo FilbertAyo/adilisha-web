@@ -10,7 +10,6 @@
             <span class="mr-2"><a href="#">Resources</a></span>
           </p>
           <h1 class="mb-3 bread" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Publications</h1>
-          <p class="text-white-50">Browse our document library. Request access to view and download publications.</p>
         </div>
       </div>
     </div>
