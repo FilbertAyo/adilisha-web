@@ -180,7 +180,7 @@
 
     <div class="row mb-4">
       <div class="col-12 ftco-animate">
-        <p class="text-muted mb-0" style="font-size: 1.25rem; ">Tangible reach delivered through our programs over the last decade.</p>
+        <p class="text-muted mb-0" style="font-size: 1.25rem; ">Tangible reach delivered through our programs over the last decade, from our offices in Mwanza and Dar es Salaam. <a href="{{ route('about-us') }}#our-reach">See the schools we have reached</a>.</p>
       </div>
     </div>
 

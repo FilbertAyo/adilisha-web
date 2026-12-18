@@ -62,7 +62,7 @@
             <div class="media block-6 d-flex services p-4 py-4 d-block" style="background: #fff; border-radius: 4px; box-shadow: 0px 3px 66px -24px rgba(0,0,0,0.2); height: 100%;">
               <div class="media-body">
                 <h3 class="heading mb-4">Education & Training</h3>
-                <p class="mb-4">STEM educators, workshop facilitators, curriculum developers, and teacher trainers. Help deliver our VUTAMDOGO and CHOMOZA programs across Tanzania.</p>
+                <p class="mb-4">STEM educators, workshop facilitators, curriculum developers, and teacher trainers. Help deliver our VUTAMDOGO and CHOMOZA programs from our Mwanza and Dar es Salaam offices.</p>
                 <ul class="list-unstyled">
                   <li class="mb-2"><span class="icon-check text-primary mr-2"></span> STEM Teachers</li>
                   <li class="mb-2"><span class="icon-check text-primary mr-2"></span> Workshop Facilitators</li>

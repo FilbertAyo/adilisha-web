@@ -102,7 +102,15 @@
               <li>
                 <span class="icon icon-map-marker"></span>
                 <span class="text">
+                  <strong class="d-block">Mwanza Office</strong>
                   Bondeni Street, Mwanza, Tanzania
+                </span>
+              </li>
+              <li>
+                <span class="icon icon-map-marker"></span>
+                <span class="text">
+                  <strong class="d-block">Dar es Salaam Office</strong>
+                  Sandbox Office Spaces, Dar Village Mall, Dar es Salaam, Tanzania
                 </span>
               </li>
               <li>

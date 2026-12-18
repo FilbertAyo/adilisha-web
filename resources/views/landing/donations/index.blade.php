@@ -18,7 +18,7 @@
     		<div class="row d-md-flex justify-content-center">
     			<div class="col-md-10 volunteer pl-md-5 ftco-animate">
     				<h3 class="mb-4">Support STEM Education in Tanzania</h3>
-    				<p class="mb-4" style="color: rgba(255,255,255,.9);">Your generous donation helps us equip schools with STEM labs, provide learning resources, and empower thousands of children—especially girls—with quality STEM education. Every contribution makes a difference in building Tanzania's future.</p>
+    				<p class="mb-4" style="color: rgba(255,255,255,.9);">Your generous donation helps us equip schools with STEM labs, provide learning resources, and empower thousands of children—especially girls—with quality STEM education. Your support reaches schools in Mwanza, the wider Lake Zone and Dar es Salaam. Every contribution makes a difference in building Tanzania's future.</p>
     				
     				<form action="#" class="volunter-form">
     					<!-- Donation Amount Section -->

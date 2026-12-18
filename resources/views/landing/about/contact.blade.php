@@ -21,8 +21,14 @@
 
                 <div class="col-md-3">
                     <p>
-                        <span>Address:</span><br>
+                        <span>Mwanza Office:</span><br>
                         Bondeni Street, Mwanza, Tanzania
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <p>
+                        <span>Dar es Salaam Office:</span><br>
+                        Sandbox Office Spaces, Dar Village Mall, Dar es Salaam, Tanzania
                     </p>
                 </div>
 
@@ -118,11 +124,13 @@
 
                 <!-- Map Column -->
                 <div class="col-md-6">
-                    <div class="map-wrap mb-5">
+                    <h5 class="mb-2">Mwanza Office</h5>
+                    <div class="map-wrap mb-4">
                         <iframe
+                            title="Adilisha Mwanza office map"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3986.028861059142!2d32.89901417575713!3d-2.497376797481241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19ce7b9bb66764f1%3A0x5be3a3a8049dc0fb!2sAdilisha%20CHOMOZA%20S.T.E.M%20Labs!5e0!3m2!1sen!2stz!4v1767868313149!5m2!1sen!2stz"
                             width="100%"
-                            height="450"
+                            height="300"
                             style="border:0;"
                             allowfullscreen=""
                             loading="lazy"
@@ -130,6 +138,19 @@
                         </iframe>
                     </div>
 
+                    <h5 class="mb-2">Dar es Salaam Office</h5>
+                    <div class="map-wrap mb-5">
+                        <iframe
+                            title="Adilisha Dar es Salaam office map"
+                            src="https://maps.google.com/maps?q=Dar+Village+Mall,+Dar+es+Salaam,+Tanzania&z=15&output=embed"
+                            width="100%"
+                            height="300"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
                 </div>
             </div>
         </div>

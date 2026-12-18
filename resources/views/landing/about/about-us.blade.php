@@ -28,6 +28,8 @@
           Adilisha Child and Youth Development Organization is a Tanzania-based NGO
           dedicated to empowering children and youth especially girls through
           inclusive STEM education and leadership development.
+          With offices in <strong>Mwanza</strong> and <strong>Dar es Salaam</strong>, we serve
+          schools across the Lake Zone and the coast.
         </p>
 
         <p style="font-size: 1.25rem; line-height: 1.6;" class="text-justify">
@@ -106,6 +108,8 @@
 
 
  @include('partials.mission')
+
+ @include('partials.our-reach')
 
 
 </x-landing-layout>
